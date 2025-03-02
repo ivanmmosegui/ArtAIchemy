@@ -2,6 +2,7 @@ from flask import Flask, jsonify
 from flask_cors import CORS
 from options.nst import apply_nst
 from options.upscaling import apply_upscaling
+from options.bg_removing import bg_remove
 import os
 import base64
 
@@ -18,6 +19,8 @@ def main(option):
         apply_nst(images["Hedgehog.jpg"], images["Kandinsky.jpg"])
     elif (option == "ups"):
         apply_upscaling(images["hand.jpg"])
+    elif (option == "bg_remove"):
+        bg_remove(images["Hedgehog.jpg"])
 
 
 def load_images_from_folder(folder):
@@ -29,4 +32,4 @@ def load_images_from_folder(folder):
 
 if __name__ == '__main__':
     # app.run(debug=True, port=5000)
-    main("ups")
+    main("bg_remove")
