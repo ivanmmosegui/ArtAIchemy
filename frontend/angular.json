@@ -91,6 +91,9 @@
               }
             ],
             "styles": [
+              "https://unpkg.com/primeng/resources/themes/saga-blue/theme.css",
+              "https://unpkg.com/primeng/resources/primeng.min.css",
+              "https://unpkg.com/primeicons/primeicons.css",
               "src/styles.scss"
             ],
             "scripts": []

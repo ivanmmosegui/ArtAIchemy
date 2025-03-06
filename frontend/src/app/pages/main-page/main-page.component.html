@@ -1,0 +1,15 @@
+<div id="container">
+  <div *ngIf="!imageBase64">
+    <app-file-upload
+      [uploadUrl]="'https://www.primefaces.org/cdn/api/upload.php'"
+      [accept]="'image/*'"
+      [maxFileSize]="1000000"
+      [autoUpload]="true"
+      (onUploadSuccess)="handleFileUpload($event)"
+      (onUploadError)="handleUploadError($event)">
+    </app-file-upload>
+  </div>
+  <div *ngIf="imageBase64">
+    <app-workspace></app-workspace>
+  </div>
+</div>

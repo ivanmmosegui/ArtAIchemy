@@ -1,0 +1,12 @@
+<p-fileUpload
+    mode="basic"
+    name="demo[]"
+    chooseIcon="pi pi-upload"
+    [url]="uploadUrl"
+    [accept]="accept"
+    [maxFileSize]="maxFileSize"
+    (onUpload)="onBasicUploadAuto($event)"
+    (onError)="onUploadFail($event)"
+    [auto]="autoUpload"
+    chooseLabel="Browse">
+</p-fileUpload>
