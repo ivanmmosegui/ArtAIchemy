@@ -1,4 +1,4 @@
-from flask import Flask, jsonify
+from flask import Flask, jsonify, request
 from flask_cors import CORS
 from options.nst import apply_nst
 from options.upscaling import apply_upscaling
@@ -12,6 +12,19 @@ CORS(app)
 @app.route('/api/data')
 def get_data():
     return jsonify({'message': 'Hello from Python backend!'})
+
+@app.route('/api/<option>', methods=['POST'])
+def api_route(option):
+    data = request.get_json()
+    if not data or 'image' not in data:
+        return jsonify({'error': 'No image data provided'}), 400
+
+    image_base64 = data['image'].split(",")[1]
+    if option == "bg_remove":
+        result = bg_remove(image_base64)
+        return jsonify({'base64': data['image'].split(",")[0] + "," + result})
+    else:
+        return jsonify({'error': 'Invalid option'}), 400
 
 def main(option):
     images = load_images_from_folder('images')
@@ -31,5 +44,4 @@ def load_images_from_folder(folder):
     return images
 
 if __name__ == '__main__':
-    # app.run(debug=True, port=5000)
-    main("bg_remove")
+    app.run(debug=True, port=5000)

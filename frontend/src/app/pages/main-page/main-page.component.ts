@@ -24,7 +24,8 @@ export class MainPageComponent implements OnInit, AfterViewChecked {
 	}
 
 	ngAfterViewChecked() {
-		if (this.workspace) {
+		if (this.workspace && this.isFileLoaded) {
+			this.isFileLoaded = false;
 			this.workspace.loadImage(this.imageBase64);
 		}
 	}
