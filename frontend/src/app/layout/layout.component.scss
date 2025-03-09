@@ -1,2 +1,16 @@
-@use 'header/header.component';
-@use 'footer/footer.component';
+@use 'header/header.component.scss';
+@use 'footer/footer.component.scss';
+
+.layout-main-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100vh;
+}
+
+.layout-main {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}

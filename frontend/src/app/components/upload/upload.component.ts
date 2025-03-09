@@ -1,3 +1,4 @@
+import { CommonModule } from '@angular/common';
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { MessageService } from 'primeng/api';
 import { FileUploadModule } from 'primeng/fileupload';
@@ -7,7 +8,7 @@ import { FileUploadModule } from 'primeng/fileupload';
     templateUrl: './upload.component.html',
     providers: [MessageService],
     standalone: true,
-    imports: [FileUploadModule]
+    imports: [FileUploadModule, CommonModule]
 })
 export class UploadComponent implements OnInit {
 

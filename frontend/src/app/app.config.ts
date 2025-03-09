@@ -2,9 +2,9 @@ import { ApplicationConfig, importProvidersFrom, provideZoneChangeDetection } fr
 import { provideRouter } from '@angular/router';
 import { providePrimeNG } from 'primeng/config';
 import { routes } from './app.routes';
-import Aura from '@primeng/themes/aura';
 import { HttpClientModule } from '@angular/common/http';
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
+import MyPreset from './assets/theme/main-preset';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -15,9 +15,9 @@ export const appConfig: ApplicationConfig = {
       ripple: true,
       inputVariant: 'outlined',
       theme: {
-          preset: Aura,
+          preset: MyPreset,
           options: {
-            darkModeSelector: false || 'none'
+            darkModeSelector: 'none'
           }
       },
       zIndex: {

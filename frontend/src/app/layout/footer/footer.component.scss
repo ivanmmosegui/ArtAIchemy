@@ -1,5 +1,9 @@
 footer {
     display: flex;
+    background-color: var(--p-primary-400);
+    color: var(--p-primary-50);
+    padding: 1vh 2vh;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
 }
