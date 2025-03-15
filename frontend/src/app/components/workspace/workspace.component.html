@@ -1,13 +1,15 @@
 <div id="workspace">
+
   <div id="image-container">
     <p-progressBar id="progress-overlay" *ngIf="loading" mode="indeterminate"></p-progressBar>
-    <p-image id="image" [src]="currentBase64" alt="Image" width="250" [preview]="true" />
+    <img id="image" [src]="currentBase64" alt="Image" class="workspace-image" />
+    <!-- <p-image id="image" [src]="currentBase64" alt="Image" imageClass="workspace-image" [preview]="true" /> -->
   </div>
   <p-menu [model]="items"></p-menu>
+
   <p-popover #nstPopover [dismissable]="true">
     <div class="flex flex-col gap-4">
       <div>
-        <span class="font-medium block mb-2">Subir imagen</span>
         <app-file-upload
           [uploadUrl]="'https://www.primefaces.org/cdn/api/upload.php'"
           [accept]="'image/*'"
@@ -18,4 +20,5 @@
       </div>
     </div>
   </p-popover>
+  
 </div>

@@ -7,7 +7,7 @@ import { WorkspaceComponent } from '../../components/workspace/workspace.compone
 @Component({
   selector: 'app-main-page',
   templateUrl: './main-page.component.html',
-  styleUrls: [],
+  styleUrls: ["./main-page.component.scss"],
   imports: [CommonModule, UploadModule, WorkspaceModule]
 })
 export class MainPageComponent implements OnInit, AfterViewChecked {

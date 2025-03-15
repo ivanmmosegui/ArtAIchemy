@@ -8,10 +8,12 @@ import { ProgressBarModule } from 'primeng/progressbar';
 import { CommonModule } from '@angular/common';
 import { Popover, PopoverModule } from 'primeng/popover';
 import { UploadModule } from "../upload/upload.module";
+import { Image } from '../../models/image.model';
 
 @Component({
   selector: 'app-workspace',
   templateUrl: './workspace.component.html',
+  styleUrls: ['./workspace.component.scss'],
   imports: [ButtonModule, ImageModule, Menu, ProgressBarModule, CommonModule, PopoverModule, UploadModule]
 })
 export class WorkspaceComponent implements OnInit {
@@ -32,18 +34,24 @@ export class WorkspaceComponent implements OnInit {
   ngOnInit() {
     this.items = [
       {
-        label: 'Quitar fondo', 
-        icon: 'pi pi-fw pi-trash', 
-        command: () => {
-          this.removeBackground();
-        }
-      },
-      {
-        label: 'NST', 
-        icon: 'pi pi-arrows-h', 
-        command: (event) => {
-          this.nstPopover.toggle(event.originalEvent);
-        }
+        label: 'Opciones',
+        items: [
+          {
+            label: 'Quitar fondo', 
+            icon: 'pi pi-fw pi-trash', 
+            command: () => {
+              this.removeBackground();
+            }
+
+          },
+          {
+            label: 'NST', 
+            icon: 'pi pi-arrows-h', 
+            command: (event) => {
+              this.nstPopover.toggle(event.originalEvent);
+            }
+          }
+        ]
       }
     ]
   }
@@ -53,15 +61,17 @@ export class WorkspaceComponent implements OnInit {
     this.cdr.detectChanges(); 
   }
 
+  private handleImageResponse(response: Image) {
+    this.loading = false;
+    if (response.base64) {
+      this.loadImage(response.base64);
+    }
+  }
+
   removeBackground() {
     this.loading = true;
     this.imageService.getCroppedImage(this.currentBase64).subscribe(
-      (response) => {
-        this.loading = false;
-        if (response.base64) {
-          this.loadImage(response.base64);
-        }
-      }
+      (response) => this.handleImageResponse(response)
     );
   }
 
@@ -69,12 +79,7 @@ export class WorkspaceComponent implements OnInit {
     this.loading = true;
     const nstImageBase64 = event.imageBase64;
     this.imageService.getNSTImage(this.currentBase64, nstImageBase64).subscribe(
-      (response) => {
-        this.loading = false;
-        if (response.base64) {
-          this.loadImage(response.base64);
-        }
-      }
+      (response) => this.handleImageResponse(response)
     );
   }
 
