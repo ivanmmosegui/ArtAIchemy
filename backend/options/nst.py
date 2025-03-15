@@ -1,15 +1,23 @@
 
 
 import numpy as np
-import matplotlib.pyplot as plt
 import tensorflow as tf
 import tensorflow_hub as hub
-import cv2
 import base64
 from io import BytesIO
 from PIL import Image
+import os
+import shutil
+
+# Especificar la carpeta de cache para TensorFlow Hub (path relativo al directorio actual, mas facil para despliegue)
+cache_dir = os.path.join(os.path.dirname(__file__), 'tfhub_modules')
+os.environ['TFHUB_CACHE_DIR'] = cache_dir
 
 def apply_nst(content: str, style: str):
+    
+    # Borrar cache de TensorFlow Hub antes de usar (para evitar errores de versiones)
+    if os.path.exists(cache_dir):
+        shutil.rmtree(cache_dir)
 
     # Obtener tensores a partir de los base64 de las imagenes recibidas como parametros
     content_tensor = load_img(content)
@@ -22,25 +30,14 @@ def apply_nst(content: str, style: str):
     outputs = hub_module(tf.constant(content_tensor), tf.constant(style_tensor))
     stylized_image = outputs[0]
 
-    # Visualizar las imágenes (inputs y resultado)
-    plt.figure(figsize=(10, 10))
+    # Convertir el resultado a base64
+    stylized_image_np = stylized_image[0].numpy()
+    stylized_image_pil = Image.fromarray((stylized_image_np * 255).astype(np.uint8))
+    buffered = BytesIO()
+    stylized_image_pil.save(buffered, format="JPEG")
+    stylized_image_base64 = base64.b64encode(buffered.getvalue()).decode("utf-8")
 
-    plt.subplot(1, 3, 1)
-    plt.imshow(content_tensor[0] * 0.5 + 0.5)
-    plt.title("Content Image")
-
-    plt.subplot(1, 3, 2)
-    plt.imshow(style_tensor[0] * 0.5 + 0.5)
-    plt.title("Style Image")
-
-    plt.subplot(1, 3, 3)
-    plt.imshow(stylized_image[0] * 0.5 + 0.5)
-    plt.title("NST Result")
-
-    plt.show()
-
-    # Descargar el resultado
-    cv2.imwrite('nst-result.jpg', cv2.cvtColor(np.array(stylized_image[0] * 255, np.uint8), cv2.COLOR_RGB2BGR))
+    return stylized_image_base64
 
 def load_img(base64_img):
   # Convertir la imagen base64 a un array NumPy

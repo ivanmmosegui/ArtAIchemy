@@ -12,6 +12,10 @@ export class ImageService {
   constructor(private http: HttpClient) {}
 
   getCroppedImage(image: string): Observable<Image> {
-    return this.http.post<Image>(environment.apiUrl + '/bg_remove', { image: image });
+    return this.http.post<Image>(environment.apiUrl + '/bg_remove', { mainImage: image });
+  }
+
+  getNSTImage(baseImage: string, styleImage: string): Observable<Image> {
+    return this.http.post<Image>(environment.apiUrl + '/nst', { mainImage: baseImage, styleImage: styleImage });
   }
 }

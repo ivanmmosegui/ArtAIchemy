@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit, ViewChild } from '@angular/core';
 import { ButtonModule } from 'primeng/button';
 import { ImageService } from '../../services/image.service';
 import { ImageModule } from 'primeng/image';
@@ -6,12 +6,13 @@ import { MenuItem } from 'primeng/api';
 import { Menu } from 'primeng/menu';
 import { ProgressBarModule } from 'primeng/progressbar';
 import { CommonModule } from '@angular/common';
+import { Popover, PopoverModule } from 'primeng/popover';
+import { UploadModule } from "../upload/upload.module";
 
 @Component({
   selector: 'app-workspace',
   templateUrl: './workspace.component.html',
-  styleUrls: ['./workspace.component.scss'],
-  imports : [ButtonModule, ImageModule, Menu, ProgressBarModule, CommonModule]
+  imports: [ButtonModule, ImageModule, Menu, ProgressBarModule, CommonModule, PopoverModule, UploadModule]
 })
 export class WorkspaceComponent implements OnInit {
 
@@ -19,6 +20,7 @@ export class WorkspaceComponent implements OnInit {
   imageService: ImageService;
   currentBase64: string = '';
   loading: boolean = false;
+  @ViewChild('nstPopover') nstPopover!: Popover;
 
   constructor(
     imageService: ImageService,
@@ -39,25 +41,11 @@ export class WorkspaceComponent implements OnInit {
       {
         label: 'NST', 
         icon: 'pi pi-arrows-h', 
-        command: () => {
-          console.log("NST");
+        command: (event) => {
+          this.nstPopover.toggle(event.originalEvent);
         }
       }
     ]
-  }
-
-  removeBackground() {
-    console.log("removeBackground");
-    this.loading = true;
-    this.imageService.getCroppedImage(this.currentBase64).subscribe(
-      (response) => {
-        this.loading = false;
-        if (response.base64) {
-          console.log("response.base64");
-          this.loadImage(response.base64);
-        }
-      }
-    );
   }
 
   loadImage(imageBase64: string) {
@@ -65,6 +53,29 @@ export class WorkspaceComponent implements OnInit {
     this.cdr.detectChanges(); 
   }
 
+  removeBackground() {
+    this.loading = true;
+    this.imageService.getCroppedImage(this.currentBase64).subscribe(
+      (response) => {
+        this.loading = false;
+        if (response.base64) {
+          this.loadImage(response.base64);
+        }
+      }
+    );
+  }
 
+  onNSTFileUpload(event: any) {
+    this.loading = true;
+    const nstImageBase64 = event.imageBase64;
+    this.imageService.getNSTImage(this.currentBase64, nstImageBase64).subscribe(
+      (response) => {
+        this.loading = false;
+        if (response.base64) {
+          this.loadImage(response.base64);
+        }
+      }
+    );
+  }
 
 }

@@ -9,6 +9,9 @@ import base64
 app = Flask(__name__)
 CORS(app)
 
+MAIN_IMAGE_NAME = 'mainImage'
+NST_IMAGE_NAME = 'styleImage'
+
 @app.route('/api/data')
 def get_data():
     return jsonify({'message': 'Hello from Python backend!'})
@@ -16,13 +19,20 @@ def get_data():
 @app.route('/api/<option>', methods=['POST'])
 def api_route(option):
     data = request.get_json()
-    if not data or 'image' not in data:
+    if not data or MAIN_IMAGE_NAME not in data:
         return jsonify({'error': 'No image data provided'}), 400
 
-    image_base64 = data['image'].split(",")[1]
+    main_image_base64 = data[MAIN_IMAGE_NAME].split(",")[1]
+    style_image_base64 = ""
+    if NST_IMAGE_NAME in data:
+        style_image_base64 = data[NST_IMAGE_NAME].split(",")[1]
+    
     if option == "bg_remove":
-        result = bg_remove(image_base64)
-        return jsonify({'base64': data['image'].split(",")[0] + "," + result})
+        result = bg_remove(main_image_base64)
+        return jsonify({'base64': data[MAIN_IMAGE_NAME].split(",")[0] + "," + result})
+    elif option == "nst":
+        result = apply_nst(main_image_base64, style_image_base64)
+        return jsonify({'base64': data[MAIN_IMAGE_NAME].split(",")[0] + "," + result})
     else:
         return jsonify({'error': 'Invalid option'}), 400
 
@@ -45,3 +55,4 @@ def load_images_from_folder(folder):
 
 if __name__ == '__main__':
     app.run(debug=True, port=5000)
+    # main("nst")
