@@ -1,5 +1,6 @@
 from flask import Flask, jsonify, request
 from flask_cors import CORS
+from options.stickers import stickers
 from options.nst import apply_nst
 from options.upscaling import apply_upscaling
 from options.bg_removing import bg_remove
@@ -33,6 +34,10 @@ def api_route(option):
     elif option == "nst":
         result = apply_nst(main_image_base64, style_image_base64)
         return jsonify({'base64': data[MAIN_IMAGE_NAME].split(",")[0] + "," + result})
+    elif option == "ups":
+        result = apply_upscaling(main_image_base64)
+    elif option == "stickers":
+        result = stickers(main_image_base64, data["sam_checkpoint"])
     else:
         return jsonify({'error': 'Invalid option'}), 400
 
@@ -44,6 +49,8 @@ def main(option):
         apply_upscaling(images["hand.jpg"])
     elif (option == "bg_remove"):
         bg_remove(images["Hedgehog.jpg"])
+    elif (option == "stickers"):
+        stickers(images["Hedgehog.jpg"])
 
 
 def load_images_from_folder(folder):
@@ -54,5 +61,5 @@ def load_images_from_folder(folder):
     return images
 
 if __name__ == '__main__':
-    app.run(debug=True, port=5000)
-    # main("nst")
+    # app.run(debug=True, port=5000)
+    main("stickers")

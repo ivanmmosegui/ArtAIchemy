@@ -1,10 +1,7 @@
-import torch
-from diffusers.utils import load_image
-from diffusers import FluxControlNetModel
-from diffusers.pipelines import FluxControlNetPipeline
+
 import base64
 from io import BytesIO
-from PIL import Image, ImageEnhance
+from PIL import Image
 import numpy as np
 import cv2
 import matplotlib.pyplot as plt
