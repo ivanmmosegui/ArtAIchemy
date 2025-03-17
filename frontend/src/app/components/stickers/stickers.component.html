@@ -1,0 +1,15 @@
+<p-dialog [modal]="true" [(visible)]="display" [style]="{width: '50vw'}">
+  <ng-template #header>
+    <h3>Stickers</h3>
+  </ng-template>
+  <app-canvas *ngIf="imageBase64" #canvas [imageBase64]="imageBase64">
+    <p-dock [model]="items" position="top">
+      <ng-template #item let-item>
+        <p-button [icon]="item.icon" aria-label="item.label" />
+      </ng-template>
+    </p-dock>
+  </app-canvas>
+  <ng-template #footer>
+    <p-button label="Close" (click)="display = false" />
+  </ng-template>
+</p-dialog>

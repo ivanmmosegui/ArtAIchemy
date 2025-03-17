@@ -9,12 +9,13 @@ import { CommonModule } from '@angular/common';
 import { Popover, PopoverModule } from 'primeng/popover';
 import { UploadModule } from "../upload/upload.module";
 import { Image } from '../../models/image.model';
+import { StickersComponent } from "../stickers/stickers.component";
 
 @Component({
   selector: 'app-workspace',
   templateUrl: './workspace.component.html',
   styleUrls: ['./workspace.component.scss'],
-  imports: [ButtonModule, ImageModule, Menu, ProgressBarModule, CommonModule, PopoverModule, UploadModule]
+  imports: [ButtonModule, ImageModule, Menu, ProgressBarModule, CommonModule, PopoverModule, UploadModule, StickersComponent]
 })
 export class WorkspaceComponent implements OnInit {
 
@@ -23,6 +24,7 @@ export class WorkspaceComponent implements OnInit {
   currentBase64: string = '';
   loading: boolean = false;
   @ViewChild('nstPopover') nstPopover!: Popover;
+  @ViewChild('stickersDialog') stickersDialog!: StickersComponent;
 
   constructor(
     imageService: ImageService,
@@ -49,6 +51,13 @@ export class WorkspaceComponent implements OnInit {
             icon: 'pi pi-arrows-h', 
             command: (event) => {
               this.nstPopover.toggle(event.originalEvent);
+            }
+          },
+          {
+            label: 'Stickers', 
+            icon: 'pi pi-images', 
+            command: () => {
+              this.stickersDialog.showStickersDialog(this.currentBase64);
             }
           }
         ]

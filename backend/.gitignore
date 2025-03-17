@@ -4,3 +4,4 @@ images/
 misc/
 tfhub_modules/
 checkpoints/
+*.png
