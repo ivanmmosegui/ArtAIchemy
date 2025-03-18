@@ -9,12 +9,9 @@ import {Canvas, Rect, Point, FabricImage} from 'fabric';
 })
 export class CanvasComponent implements AfterViewInit {
   
-  @ViewChild('canvas', { static: true }) canvasRef!: ElementRef<HTMLCanvasElement>;
-  private image! : FabricImage; //Imagen a cargar en el canvas
+  @ViewChild('canvas', { static: false }) canvasRef!: ElementRef<HTMLCanvasElement>;
   private canvas!: Canvas; // Objeto del Canvas
   @Input() imageBase64!: string; // Imagen en base64
-  @Input() width!: number;
-  @Input() height!: number;
 
   points: Point[] = [];
   boxes: Rect[] = [];
@@ -23,17 +20,22 @@ export class CanvasComponent implements AfterViewInit {
 
   ngAfterViewInit() {
     const canvasElement = this.canvasRef.nativeElement;
-    this.canvas = new Canvas(canvasElement, {width: canvasElement.width, height: canvasElement.height});
-    this.loadImage();
+    const parentElement = canvasElement.parentElement;
+    if (parentElement) {
+      this.canvas = new Canvas(canvasElement, {width: parentElement.clientWidth, height: parentElement.clientHeight});
+      this.loadImage();
+    }
   }
 
   loadImage() {
     console.log(this.imageBase64);
     FabricImage.fromURL(this.imageBase64).then((img) => {
+      img.set({selectable: false});
       img.scaleToWidth(this.canvas.width);
       img.scaleToHeight(this.canvas.height);
       this.canvas.add(img);
       this.canvas.sendObjectToBack(img);
+      this.canvas.centerObject(img);
     });
   }
 
