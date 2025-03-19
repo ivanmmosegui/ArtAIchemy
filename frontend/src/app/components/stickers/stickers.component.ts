@@ -19,13 +19,14 @@ export class StickersComponent implements OnInit {
   imageBase64: string = "";
   items: MenuItem[] = [];
   @ViewChild('stickers_canvas', { static: false }) stickersCanvas!: ElementRef<HTMLDivElement>;
+  @ViewChild(CanvasComponent, { static: false }) canvasComponent!: CanvasComponent;
 
   constructor() { }
 
   ngOnInit() {
     this.items = [
-      { label: 'Dibujar puntos', icon: 'pi pi-pencil' },
-      { label: 'Dibujar cajas', icon: 'pi pi-stop' }
+      { label: 'Dibujar puntos', icon: 'pi pi-pencil', command: () => this.canvasComponent.isPointsMode = true },
+      { label: 'Dibujar cajas', icon: 'pi pi-stop', command: () => this.canvasComponent.isPointsMode = false }
     ];
   }
 
@@ -33,5 +34,7 @@ export class StickersComponent implements OnInit {
     this.imageBase64 = imageBase64;
     this.display = true;
   }
+
+
 
 }
