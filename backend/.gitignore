@@ -5,3 +5,5 @@ misc/
 tfhub_modules/
 checkpoints/
 *.png
+options/sam2_utils.py
+options/test.py

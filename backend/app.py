@@ -37,7 +37,11 @@ def api_route(option):
     elif option == "ups":
         result = apply_upscaling(main_image_base64)
     elif option == "stickers":
-        result = stickers(main_image_base64, data["sam_checkpoint"])
+        print(data['boxes'])
+        print(data['greenPoints'])
+        print(data['redPoints'])
+        result = stickers(main_image_base64, data['boxes'], data['greenPoints'], data['redPoints'])
+        return jsonify({'base64': 'done'})
     else:
         return jsonify({'error': 'Invalid option'}), 400
 
@@ -61,5 +65,5 @@ def load_images_from_folder(folder):
     return images
 
 if __name__ == '__main__':
-    # app.run(debug=True, port=5000)
-    main("stickers")
+    app.run(debug=True, port=5000)
+    # main("stickers")

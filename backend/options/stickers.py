@@ -4,8 +4,12 @@ import cv2
 from PIL import Image, ImageFilter
 import base64
 from io import BytesIO
-import subprocess
 import os
+from flask import send_file
+import matplotlib
+import matplotlib.pyplot as plt
+
+from sam2_utils import show_points, show_mask, show_box, show_masks
 
 from sam2.build_sam import build_sam2
 from sam2.sam2_image_predictor import SAM2ImagePredictor
@@ -47,11 +51,13 @@ def set_refdir():
     if not current_refdir:
         os.environ["REFDIR"] = default_refdir
 
-def stickers(imageBase64):
+def stickers(imageBase64, boxes, greenPoints, redPoints):
     """
         Versión de stickers que utiliza SAM2 sin puntos de referencia
         (no funciona en la versión actual de SAM2)
     """
+    matplotlib.use('Agg')
+    print("hi")
     set_refdir() # Definir REFDIR (solo para localhost)
 
     device = set_device() # cuda o cpu
@@ -71,19 +77,59 @@ def stickers(imageBase64):
     # Crear predictor con la imagen 
     predictor = SAM2ImagePredictor(sam2_model)
     predictor.set_image(img)
+    num_green_points = len(greenPoints)
+    num_red_points = len(redPoints)
+
+    if num_green_points > 0 and num_red_points > 0:
+        input_points = np.concatenate((greenPoints, redPoints), axis=0)
+        labels = np.concatenate((np.ones(num_green_points), np.zeros(num_red_points)), axis=0)
+    elif num_green_points > 0:
+        input_points = greenPoints
+        labels = np.ones(num_green_points)
+    elif num_red_points > 0:
+        input_points = redPoints
+        labels = np.zeros(num_red_points)
+    else:
+        input_points = np.empty((0, 2))
+        labels = np.empty((0,))
 
     # Calcular máscaras con puntuacion de confianza
-    masks, scores, _ = predictor.predict()
+    masks, scores, _ = predictor.predict(
+        point_coords=input_points if len(input_points) > 0 else None,
+        point_labels=labels,
+        box=boxes if len(boxes) > 0 else None,
+        multimask_output=False,
+    )
+    input_boxes = np.array(boxes)
+    print("hi")
 
     # Scar PNGs de las mascaras (para luego utilizarlas en combinacion con la imagen original
     # para crear stickers)
-    for i, (mask, score) in enumerate(zip(masks, scores)):
-        # Crear imagen a partir de la mascara
-        sticker = Image.fromarray((mask * 255).astype(np.uint8), mode="L")
-        sticker = sticker.convert("RGBA")
+    # for i, (mask, score) in enumerate(zip(masks, scores)):
+    #     # Crear imagen a partir de la mascara
+    #     sticker = Image.fromarray((mask * 255).astype(np.uint8), mode="L")
+    #     sticker = sticker.convert("RGBA")
         
-        # Guardar imagen
-        sticker_path = f"sticker_{i}.png"
-        sticker.save(sticker_path, format="PNG")
+    #     # Guardar imagen
+    #     sticker_path = f"sticker_{i}.png"
+    #     sticker.save(sticker_path, format="PNG")
 
-        print(f"Sticker {i} - {score}")
+    #     print(f"Sticker {i} - {score}")
+    plt.figure(figsize=(10, 10))
+    plt.imshow(img)
+    # show_masks(img, masks, scores, input_points, input_boxes, labels, borders=True)
+    for mask in masks:
+        show_mask(mask, plt.gca(), random_color=True)
+    show_points(input_points, labels, plt.gca())
+    for box in input_boxes:
+        show_box(box, plt.gca())
+    plt.axis('off')
+    # plt.show()
+
+    img_buf = BytesIO()
+    plt.savefig(img_buf, format='PNG', bbox_inches='tight', pad_inches=0)
+    plt.close()
+    img_buf.seek(0)
+    with open("output_image.png", "wb") as f:
+        f.write(img_buf.getvalue())
+    return send_file(img_buf, mimetype='image/png')

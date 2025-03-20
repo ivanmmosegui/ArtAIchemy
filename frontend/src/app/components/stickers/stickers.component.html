@@ -15,6 +15,7 @@
     </div>
   </ng-template>
   <ng-template #footer>
-    <p-button label="Close" (click)="display = false" />
+    <p-button label="Cancelar" severity="secondary" (click)="display = false" />
+    <p-button label="Confirmar" (click)="generateStickers(); display = false" />
   </ng-template>
 </p-dialog>
