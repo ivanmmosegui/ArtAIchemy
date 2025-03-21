@@ -9,10 +9,10 @@ from flask import send_file
 import matplotlib
 import matplotlib.pyplot as plt
 
-from sam2_utils import show_points, show_mask, show_box, show_masks
-
 from sam2.build_sam import build_sam2
 from sam2.sam2_image_predictor import SAM2ImagePredictor
+
+from stickers_utils.cropper import crop
 
 
 def set_device():
@@ -57,7 +57,6 @@ def stickers(imageBase64, boxes, greenPoints, redPoints):
         (no funciona en la versión actual de SAM2)
     """
     matplotlib.use('Agg')
-    print("hi")
     set_refdir() # Definir REFDIR (solo para localhost)
 
     device = set_device() # cuda o cpu
@@ -101,35 +100,18 @@ def stickers(imageBase64, boxes, greenPoints, redPoints):
         multimask_output=False,
     )
     input_boxes = np.array(boxes)
-    print("hi")
 
     # Scar PNGs de las mascaras (para luego utilizarlas en combinacion con la imagen original
     # para crear stickers)
-    # for i, (mask, score) in enumerate(zip(masks, scores)):
-    #     # Crear imagen a partir de la mascara
-    #     sticker = Image.fromarray((mask * 255).astype(np.uint8), mode="L")
-    #     sticker = sticker.convert("RGBA")
-        
-    #     # Guardar imagen
-    #     sticker_path = f"sticker_{i}.png"
-    #     sticker.save(sticker_path, format="PNG")
+    for i, (mask, score) in enumerate(zip(masks, scores)):
+        # Crear imagen a partir de la mascara
+        image_mask = Image.fromarray((mask * 255) # Valores 0-1 a 0-255
+                                  .astype(np.uint8), # Convertir a uint8 (formato tipico de pixeles de imagenes)
+                                  mode="L") # Modo "luminance" (para imágenes en blanco y negro)
 
-    #     print(f"Sticker {i} - {score}")
-    plt.figure(figsize=(10, 10))
-    plt.imshow(img)
-    # show_masks(img, masks, scores, input_points, input_boxes, labels, borders=True)
-    for mask in masks:
-        show_mask(mask, plt.gca(), random_color=True)
-    show_points(input_points, labels, plt.gca())
-    for box in input_boxes:
-        show_box(box, plt.gca())
-    plt.axis('off')
-    # plt.show()
+        # Convertir a RGBA imagen y mascara para poder hacer el recorte
+        final_img = crop(img.convert('RGBA'), image_mask.convert("RGBA"), i)
 
-    img_buf = BytesIO()
-    plt.savefig(img_buf, format='PNG', bbox_inches='tight', pad_inches=0)
-    plt.close()
-    img_buf.seek(0)
-    with open("output_image.png", "wb") as f:
-        f.write(img_buf.getvalue())
-    return send_file(img_buf, mimetype='image/png')
+        # Guardar imagen
+        image_mask_path = f"FinalSticker_{i}.png"
+        final_img.save(image_mask_path, format="PNG")
