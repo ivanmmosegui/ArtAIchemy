@@ -1,5 +1,6 @@
 from flask import Flask, jsonify, request
 from flask_cors import CORS
+from options.stereo import generate_stereo
 from options.stickers import stickers
 from options.nst import apply_nst
 from options.upscaling import apply_upscaling
@@ -37,11 +38,11 @@ def api_route(option):
     elif option == "ups":
         result = apply_upscaling(main_image_base64)
     elif option == "stickers":
-        print(data['boxes'])
-        print(data['greenPoints'])
-        print(data['redPoints'])
         result = stickers(main_image_base64, data['boxes'], data['greenPoints'], data['redPoints'])
         return jsonify({'base64': 'done'})
+    elif option == "stereoscopy":
+        result = generate_stereo(main_image_base64)
+        return jsonify({'base64': data[MAIN_IMAGE_NAME].split(",")[0] + "," + result})
     else:
         return jsonify({'error': 'Invalid option'}), 400
 
@@ -55,6 +56,8 @@ def main(option):
         bg_remove(images["Hedgehog.jpg"])
     elif (option == "stickers"):
         stickers(images["Hedgehog.jpg"])
+    elif (option == "stereoscopy"):
+        generate_stereo(images["Hedgehog.jpg"])
 
 
 def load_images_from_folder(folder):
@@ -65,5 +68,5 @@ def load_images_from_folder(folder):
     return images
 
 if __name__ == '__main__':
-    app.run(debug=True, port=5000)
-    # main("stickers")
+    # app.run(debug=True, port=5000)
+    main("stereoscopy")
