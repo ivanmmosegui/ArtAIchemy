@@ -5,4 +5,6 @@ misc/
 tfhub_modules/
 checkpoints/
 *.png
+*.jpg
 stickers_utils/sam2_utils.py
+gpu-settings/*
