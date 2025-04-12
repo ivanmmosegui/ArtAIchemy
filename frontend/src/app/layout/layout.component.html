@@ -1,7 +1,7 @@
-<div class="layout-main-container">
-  <app-header></app-header>
-  <main>
-      <router-outlet></router-outlet>
+<div class="flex">
+  <main class="h-full flex flex-col justify-start items-stretch m-0 min-h-[100vh] overflow-hidden flex-grow order-2 flex-[0_1_85%]">
+    <app-header class="flex-grow-0 flex-shrink-0 basis-1/8 border-b border-white/20"></app-header>
+    <router-outlet></router-outlet>
   </main>
-  <app-footer></app-footer>
+  <app-sidebar class="order-1 h-[100vh] flex-[0_0_15%]"></app-sidebar>
 </div>

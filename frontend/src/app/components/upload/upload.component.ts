@@ -7,7 +7,6 @@ import { FileUploadModule } from 'primeng/fileupload';
     selector: 'app-file-upload',
     templateUrl: './upload.component.html',
     providers: [MessageService],
-    standalone: true,
     imports: [FileUploadModule, CommonModule]
 })
 export class UploadComponent implements OnInit {

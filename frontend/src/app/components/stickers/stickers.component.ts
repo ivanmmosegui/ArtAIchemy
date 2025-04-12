@@ -10,7 +10,6 @@ import { StickersService } from '../../services/stickers.service';
 @Component({
   selector: 'app-stickers',
   templateUrl: './stickers.component.html',
-  standalone: true,
   styleUrls: ['./stickers.component.scss'],
   imports: [DialogModule, DockModule, ButtonModule, CanvasComponent, CommonModule]
 })

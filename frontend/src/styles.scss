@@ -1,9 +1,19 @@
-@import "../node_modules/primeicons/primeicons.css";
+@import './styles/variables';
+@import "primeicons/primeicons.css";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
 body {
     font-family: 'Roboto', sans-serif;
     background-color: var(--p-primary-200);
     color: var(--text-color);
     margin: 0;
-    padding: 0;
+    overflow: hidden;
+}
+
+:root {
+  --primary-color: #{$primary-color};
+  --secondary-color: #{$secondary-color};
+  --text-color: #{$text-color};
 }
