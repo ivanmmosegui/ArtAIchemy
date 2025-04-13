@@ -7,17 +7,18 @@ import { Menu } from 'primeng/menu';
 import { ProgressBarModule } from 'primeng/progressbar';
 import { CommonModule } from '@angular/common';
 import { Popover, PopoverModule } from 'primeng/popover';
-import { UploadModule } from "../upload/upload.module";
 import { Image } from '../../models/image.model';
-import { StickersComponent } from "../stickers/stickers.component";
+import { StickersComponent } from "../../components/stickers/stickers.component";
+import { UploadComponent } from '../../components/upload/upload.component';
+import { FormsModule } from '@angular/forms';
 
 @Component({
-  selector: 'app-workspace',
-  templateUrl: './workspace.component.html',
-  styleUrls: ['./workspace.component.scss'],
-  imports: [ButtonModule, ImageModule, Menu, ProgressBarModule, CommonModule, PopoverModule, UploadModule, StickersComponent]
+  selector: 'app-editor',
+  templateUrl: './editor.component.html',
+  styleUrls: ['./editor.component.scss'],
+  imports: [ButtonModule, ImageModule, Menu, ProgressBarModule, CommonModule, FormsModule, PopoverModule, UploadComponent, StickersComponent]
 })
-export class WorkspaceComponent implements OnInit {
+export class EditorComponent implements OnInit {
 
   items: MenuItem[] | undefined;;
   imageService: ImageService;

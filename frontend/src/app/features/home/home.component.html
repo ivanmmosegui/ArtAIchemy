@@ -7,5 +7,5 @@
     (onUploadSuccess)="handleFileUpload($event)"
     (onUploadError)="handleUploadError($event)">
   </app-file-upload>
-  <app-workspace *ngIf="imageBase64"></app-workspace>
+  <app-editor *ngIf="imageBase64"></app-editor>
 </div>

@@ -1,18 +1,18 @@
 import { AfterViewChecked, Component, OnInit, ViewChild } from '@angular/core';
 import { UploadModule } from "../../components/upload/upload.module";
-import { WorkspaceModule } from '../../components/workspace/workspace.module';
 import { CommonModule } from '@angular/common';
-import { WorkspaceComponent } from '../../components/workspace/workspace.component';
+import { EditorComponent } from '../editor/editor.component';
+import { HeaderComponent } from '../../layout/header/header.component';
 
 @Component({
-  selector: 'app-main-page',
-  templateUrl: './main-page.component.html',
-  styleUrls: ["./main-page.component.scss"],
-  imports: [CommonModule, UploadModule, WorkspaceModule]
+  selector: 'app-home',
+  templateUrl: './home.component.html',
+  styleUrls: ["./home.component.scss"],
+  imports: [CommonModule, UploadModule, EditorComponent]
 })
-export class MainPageComponent implements OnInit, AfterViewChecked {
+export class HomeComponent implements OnInit, AfterViewChecked {
 
-	@ViewChild(WorkspaceComponent) workspace!: WorkspaceComponent;
+	@ViewChild(EditorComponent) workspace!: EditorComponent;
   
 	imageBase64 : string = "";
 	imageName!: string;

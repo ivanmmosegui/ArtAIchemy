@@ -1,13 +1,13 @@
 import { CommonModule } from '@angular/common';
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { MessageService } from 'primeng/api';
-import { FileUploadModule } from 'primeng/fileupload';
+import { FileUpload } from 'primeng/fileupload';
 
 @Component({
     selector: 'app-file-upload',
     templateUrl: './upload.component.html',
     providers: [MessageService],
-    imports: [FileUploadModule, CommonModule]
+    imports: [FileUpload, CommonModule]
 })
 export class UploadComponent implements OnInit {
 
@@ -27,7 +27,6 @@ export class UploadComponent implements OnInit {
 
 	onBasicUploadAuto(event: any) {
 		const imageFile = event.files[0];
-    	//console.log('File uploaded:', imageFile);
 		const reader = new FileReader();
 		reader.onload = (e: any) => {
 			const imageBase64 = e.target.result;

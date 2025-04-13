@@ -9,41 +9,53 @@
                 <h2 class="nav-section-title">Favoritos</h2>
                 <ul>
                     <li>
-                        <a href="#" class="nav-link">
-                            <span class="pi pi-home"></span>
-                            Página Principal
-                        </a>
+                        <app-sidebar-link
+                            routerLink="/home"
+                            icon="pi pi-home"
+                            label="Página Principal"
+                        ></app-sidebar-link>
                     </li>
                     <li>
-                        <a href="#" class="nav-link">
-                            <span class="pi pi-info-circle"></span>
-                            About
-                        </a>
+                        <app-sidebar-link
+                            routerLink="/about"
+                            icon="pi pi-info-circle"
+                            label="About"
+                        ></app-sidebar-link>
+                    </li>
+                    <li>
+                        <app-sidebar-link
+                            routerLink="/editor"
+                            icon="pi pi-image"
+                            label="Editor de fotos"
+                        ></app-sidebar-link>
                     </li>
                 </ul>
             </section>
-
-            <!-- Operaciones Section -->
+        
+                <!-- Operaciones Section -->
             <section>
-                <h2 class="nav-section-title">Operaciones</h2>
+                <h2 class="nav-section-title">Operaciones con IA</h2>
                 <ul>
                     <li>
-                        <a href="#" class="nav-link">
-                            <span class="pi pi-image"></span>
-                            Stickers
-                        </a>
+                        <app-sidebar-link
+                            routerLink="/stickers"
+                            icon="pi pi-image"
+                            label="Stickers"
+                        ></app-sidebar-link>
                     </li>
                     <li>
-                        <a href="#" class="nav-link">
-                            <span class="pi pi-camera"></span>
-                            Estereografía
-                        </a>
+                        <app-sidebar-link
+                            routerLink="/estereografia"
+                            icon="pi pi-camera"
+                            label="Estereografía"
+                        ></app-sidebar-link>
                     </li>
                     <li>
-                        <a href="#" class="nav-link">
-                            <span class="pi pi-user"></span>
-                            Animar Retratos
-                        </a>
+                        <app-sidebar-link
+                            routerLink="/animar-retratos"
+                            icon="pi pi-user"
+                            label="Animar Retratos"
+                        ></app-sidebar-link>
                     </li>
                 </ul>
             </section>
