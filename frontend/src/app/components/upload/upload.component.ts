@@ -6,15 +6,13 @@ import { FileUpload } from 'primeng/fileupload';
 @Component({
     selector: 'app-file-upload',
     templateUrl: './upload.component.html',
+  	styleUrl: './upload.component.scss',
     providers: [MessageService],
     imports: [FileUpload, CommonModule]
 })
 export class UploadComponent implements OnInit {
 
-	@Input() uploadUrl: string = '';
 	@Input() accept: string = 'image/*';
-	@Input() maxFileSize: number = 1000000;
-	@Input() autoUpload: boolean = true;
 
 	@Output() onUploadSuccess = new EventEmitter<any>();
 	@Output() onUploadError = new EventEmitter<any>();

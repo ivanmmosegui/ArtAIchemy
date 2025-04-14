@@ -1,12 +1,12 @@
-<p-fileUpload
+<p-fileUpload 
     mode="basic"
     name="demo[]"
     chooseIcon="pi pi-upload"
-    [url]="uploadUrl"
+    url="https://www.primefaces.org/cdn/api/upload.php"
+    auto="true"
+    maxFileSize="1000000"
     [accept]="accept"
-    [maxFileSize]="maxFileSize"
     (onUpload)="onBasicUploadAuto($event)"
     (onError)="onUploadFail($event)"
-    [auto]="autoUpload"
     chooseLabel="Subir imagen">
 </p-fileUpload>

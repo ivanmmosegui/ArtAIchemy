@@ -1,0 +1,151 @@
+<p-splitter [panelSizes]="[75, 25]" class="w-full h-full block mb-8">
+    <ng-template #panel>
+        <div class="flex items-center justify-center h-full">Panel 1</div>
+    </ng-template>
+    <ng-template #panel>
+        <p-stepper [value]="1" [linear]="true" [style]="{ width: '100%' }">
+            <p-step-item [value]="1">
+                <p-step>Header I</p-step>
+                <!-- Step 1: Basic Settings -->
+                <p-step-panel>
+                    <ng-template #content let-activateCallback="activateCallback">
+                        <form class="step-form" [formGroup]="form">
+                            <label for="fileType">File Type</label>
+                            <p-select
+                                inputId="fileType"
+                                [options]="[
+                                { label: 'Side-by-Side', value: 'side-by-side' },
+                                { label: 'Anaglyph', value: 'anaglyph' },
+                                { label: 'Wiggly GIF', value: 'wiggly-gif' }
+                                ]"
+                                formControlName="fileType"
+                                optionLabel="label"
+                            ></p-select>
+
+                            <label for="outputFilename">Output Filename</label>
+                            <input id="outputFilename" type="text" pInputText formControlName="outputFilename" />
+
+                            <label for="outputFormat">Output Format</label>
+                            <p-select
+                                inputId="outputFormat"
+                                [options]="[
+                                { label: 'PNG', value: 'png' },
+                                { label: 'JPG', value: 'jpg' },
+                                { label: 'GIF', value: 'gif' }
+                                ]"
+                                formControlName="outputFormat"
+                            ></p-select>
+
+                            <label for="borderColor">Border Color (RGBA)</label>
+                            <input id="borderColor" type="text" pInputText formControlName="borderColor" />
+                            
+                            <label for="borderWidth">Border Width (px)</label>
+                            <p-inputnumber inputId="borderWidth" mode="decimal" [min]="0" [max]="5" formControlName="borderWidth" />
+                        </form>
+                        <div class="py-6">
+                            <p-button label="Next" (onClick)="activateCallback(2)" />
+                        </div>
+                    </ng-template>
+                </p-step-panel>
+            </p-step-item>
+          
+            <p-step-item [value]="2">
+                <p-step>Format-Specific Options</p-step>
+                <!-- Step 2: Conditional Settings -->
+                    <p-step-panel header="Format-Specific Options">
+                        <ng-template #content let-activateCallback="activateCallback">
+                            <!-- Side-by-Side Options -->
+                             <p>{{form.get('fileType')?.value.value}}</p>
+                            <div *ngIf="form.get('fileType')?.value.value === 'side-by-side'" [formGroup]="sideBySideGroup">
+                                <form class="step-form">
+                                    <label>View Type</label>
+                                    <p-select
+                                    [options]="[
+                                        { label: 'Cross-eye', value: 'cross-eye' },
+                                        { label: 'Parallel', value: 'parallel' },
+                                        { label: 'Over/Under', value: 'over/under' },
+                                        { label: 'Under/Over', value: 'under/over' }
+                                    ]"
+                                    formControlName="type"
+                                    ></p-select>
+                                    
+                                    <label>Squash</label><br />
+                                    <p-checkbox binary="true" formControlName="squash"></p-checkbox>
+
+                                    <label>Divider Width</label>
+                                    <input type="number" pInputText formControlName="dividerWidth" />
+                                </form>
+                            </div>
+                        
+                            <!-- Anaglyph Options -->
+                            <div *ngIf="form.get('fileType')?.value.value === 'anaglyph'" [formGroup]="sideBySideGroup">
+                                <form class="step-form">
+                                    <label>Method</label>
+                                    <p-select
+                                    [options]="[
+                                        { label: 'Gray', value: 'gray' },
+                                        { label: 'Color', value: 'color' },
+                                        { label: 'Half-color', value: 'half-color' },
+                                        { label: 'Wimmer', value: 'wimmer' },
+                                        { label: 'Dubois', value: 'dubois' }
+                                    ]"
+                                    formControlName="method"
+                                    ></p-select>
+                                    
+                                    <label>Color Scheme</label>
+                                    <p-select
+                                    [options]="[
+                                        { label: 'Red-Green', value: 'red-green' },
+                                        { label: 'Red-Blue', value: 'red-blue' },
+                                        { label: 'Red-Cyan', value: 'red-cyan' },
+                                        { label: 'Green-Magenta', value: 'green-magenta' },
+                                        { label: 'Amber-Blue', value: 'amber-blue' },
+                                        { label: 'Magenta-Cyan', value: 'magenta-cyan' }
+                                    ]"
+                                    formControlName="colorScheme"
+                                    ></p-select>
+
+                                    <label>Luma Coding</label>
+                                    <p-select
+                                    [options]="[
+                                        { label: 'RGB', value: 'rgb' },
+                                        { label: 'Rec-601', value: 'rec-601' },
+                                        { label: 'Rec709', value: 'rec709' }
+                                    ]"
+                                    formControlName="lumaCoding"
+                                    ></p-select>
+                                </form>
+                            </div>
+                        
+                            <!-- Wiggly GIF Options -->
+                            <div *ngIf="form.get('fileType')?.value.value === 'wiggly-gif'" [formGroup]="wiggleGifGroup">
+                                <form class="step-form">
+                                    <label>Duration (ms)</label>
+                                    <input type="number" pInputText formControlName="duration" />
+                                </form>
+                            </div>
+                            <div class="flex py-6 gap-2">
+                                <p-button label="Back" severity="secondary" (onClick)="activateCallback(1)" />
+                                <p-button label="Next" (onClick)="activateCallback(3)" />
+                            </div>
+                        </ng-template>
+                    </p-step-panel>
+            </p-step-item>
+            <p-step-item [value]="3">
+                <p-step>Review & Submit</p-step>
+                <!-- Step 3: Review and Submit -->
+                <p-step-panel header="Review & Submit">
+                    <ng-template #content let-activateCallback="activateCallback">
+                        <p><strong>Review your settings before generating:</strong></p>
+                        <pre>{{ form.value | json }}</pre>
+                        <button pButton type="button" label="Generate" (click)="submit()"></button>
+                        <div class="py-6">
+                            <p-button label="Back" severity="secondary" (onClick)="activateCallback(2)" />
+                        </div>
+                    </ng-template>
+                </p-step-panel>
+            </p-step-item>
+        </p-stepper>
+    </ng-template>
+</p-splitter>
+

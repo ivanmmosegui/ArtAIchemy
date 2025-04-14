@@ -23,10 +23,11 @@ export const routes: Routes = [
           path: 'stickers',
           loadComponent: () => import('./features/editor/editor.component').then(m => m.EditorComponent)
         },
-        // {
-        //   path: 'estereografia',
-        //   loadComponent: () => import('./features/estereografia/estereografia.component').then(m => m.EstereografiaComponent)
-        // },
+        {
+          path: 'stereoscopy',
+          loadComponent: () => import('./features/stereoscopy/stereoscopy.component').then(m => m.StereoscopyComponent),
+          data: { title: 'Estereoscopia' }
+        },
         // {
         //   path: 'animar-retratos',
         //   loadComponent: () => import('./features/animar-retratos/animar-retratos.component').then(m => m.AnimarRetratosComponent)

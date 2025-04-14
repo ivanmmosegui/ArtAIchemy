@@ -11,12 +11,14 @@ import { Image } from '../../models/image.model';
 import { StickersComponent } from "../../components/stickers/stickers.component";
 import { UploadComponent } from '../../components/upload/upload.component';
 import { FormsModule } from '@angular/forms';
+import { ImageContainerComponent } from "../../components/image-container/image-container.component";
+import { Observable } from 'rxjs';
 
 @Component({
   selector: 'app-editor',
   templateUrl: './editor.component.html',
   styleUrls: ['./editor.component.scss'],
-  imports: [ButtonModule, ImageModule, Menu, ProgressBarModule, CommonModule, FormsModule, PopoverModule, UploadComponent, StickersComponent]
+  imports: [ImageContainerComponent, ButtonModule, ImageModule, Menu, ProgressBarModule, CommonModule, FormsModule, PopoverModule, UploadComponent, StickersComponent, ImageContainerComponent]
 })
 export class EditorComponent implements OnInit {
 
@@ -26,6 +28,15 @@ export class EditorComponent implements OnInit {
   loading: boolean = false;
   @ViewChild('nstPopover') nstPopover!: Popover;
   @ViewChild('stickersDialog') stickersDialog!: StickersComponent;
+  @ViewChild('imageContainer') imageContainer!: ImageContainerComponent;
+  
+  removeBackground = (imageBase64: string): Observable<Image> => {
+    return this.imageService.getCroppedImage(imageBase64);
+  };
+
+  getNSTImage = (imageBase64: string, nstImageBase64: string): Observable<Image> => {
+    return this.imageService.getNSTImage(imageBase64, nstImageBase64);
+  };
 
   constructor(
     imageService: ImageService,
@@ -43,7 +54,7 @@ export class EditorComponent implements OnInit {
             label: 'Quitar fondo', 
             icon: 'pi pi-fw pi-trash', 
             command: () => {
-              this.removeBackground();
+              this.imageContainer.updateImage(this.removeBackground);
             }
 
           },
@@ -71,26 +82,9 @@ export class EditorComponent implements OnInit {
     this.cdr.detectChanges(); 
   }
 
-  private handleImageResponse(response: Image) {
-    this.loading = false;
-    if (response.base64) {
-      this.loadImage(response.base64);
-    }
-  }
-
-  removeBackground() {
-    this.loading = true;
-    this.imageService.getCroppedImage(this.currentBase64).subscribe(
-      (response) => this.handleImageResponse(response)
-    );
-  }
-
   onNSTFileUpload(event: any) {
-    this.loading = true;
     const nstImageBase64 = event.imageBase64;
-    this.imageService.getNSTImage(this.currentBase64, nstImageBase64).subscribe(
-      (response) => this.handleImageResponse(response)
-    );
+    this.imageContainer.updateImage(this.getNSTImage, nstImageBase64);
   }
 
 }

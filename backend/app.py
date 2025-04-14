@@ -27,6 +27,7 @@ def api_route(option):
     main_image_base64 = data[MAIN_IMAGE_NAME].split(",")[1]
     style_image_base64 = ""
     if NST_IMAGE_NAME in data:
+        print("Style image:" , style_image_base64[:10])
         style_image_base64 = data[NST_IMAGE_NAME].split(",")[1]
     
     if option == "bg_remove":
@@ -68,5 +69,5 @@ def load_images_from_folder(folder):
     return images
 
 if __name__ == '__main__':
-    # app.run(debug=True, port=5000)
-    main("stereoscopy")
+    app.run(debug=True, port=5000)
+    # main("stereoscopy")

@@ -20,11 +20,12 @@ const MyPreset = definePreset(Aura, {
     },
     components: {
         menu: {
+            background: '{primary.500}',
             colorScheme: {
                 light: {
-                    // root: {
-                    //     background: '{primary.500}',
-                    // },
+                    root: {
+                        background: '{primary.500}',
+                    },
                     submenu: {
                         label: {
                             color: '{primary.50}'

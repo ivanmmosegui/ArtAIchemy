@@ -1,11 +1,6 @@
 <div id="container">
   <app-file-upload *ngIf="!imageBase64"
-    [uploadUrl]="'https://www.primefaces.org/cdn/api/upload.php'"
-    [accept]="'image/*'"
-    [maxFileSize]="1000000"
-    [autoUpload]="true"
-    (onUploadSuccess)="handleFileUpload($event)"
-    (onUploadError)="handleUploadError($event)">
+    (onUploadSuccess)="handleFileUpload($event)">
   </app-file-upload>
   <app-editor *ngIf="imageBase64"></app-editor>
 </div>

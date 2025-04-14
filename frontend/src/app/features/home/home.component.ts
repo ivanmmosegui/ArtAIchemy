@@ -1,14 +1,13 @@
 import { AfterViewChecked, Component, OnInit, ViewChild } from '@angular/core';
-import { UploadModule } from "../../components/upload/upload.module";
 import { CommonModule } from '@angular/common';
 import { EditorComponent } from '../editor/editor.component';
-import { HeaderComponent } from '../../layout/header/header.component';
+import { UploadComponent } from '../../components/upload/upload.component';
 
 @Component({
   selector: 'app-home',
   templateUrl: './home.component.html',
   styleUrls: ["./home.component.scss"],
-  imports: [CommonModule, UploadModule, EditorComponent]
+  imports: [CommonModule, UploadComponent, EditorComponent]
 })
 export class HomeComponent implements OnInit, AfterViewChecked {
 

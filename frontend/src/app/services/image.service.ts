@@ -15,7 +15,7 @@ export class ImageService {
     return this.http.post<Image>(environment.apiUrl + '/bg_remove', { mainImage: image });
   }
 
-  getNSTImage(baseImage: string, styleImage: string): Observable<Image> {
-    return this.http.post<Image>(environment.apiUrl + '/nst', { mainImage: baseImage, styleImage: styleImage });
+  getNSTImage(baseImage: string, nstImage: string): Observable<Image> {
+    return this.http.post<Image>(environment.apiUrl + '/nst', { mainImage: baseImage, styleImage: nstImage });
   }
 }
