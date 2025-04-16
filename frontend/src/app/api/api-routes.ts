@@ -1,0 +1,12 @@
+import { environment } from '../../environments/environment';
+
+const BASE_URL = `${environment.backendUrl}/api`;
+
+export const ApiRoutes = {
+  backgroundRemoval: () => `${BASE_URL}/bg_remove`,
+  neuralStyleTransfer: () => `${BASE_URL}/nst`,
+  upscaling: () => `${BASE_URL}/ups`,
+  stickers: () => `${BASE_URL}/stickers`,
+  stereoscopy: () => `${BASE_URL}/stereoscopy`,
+  getPing: () => `${BASE_URL}/data` // para testear conectividad
+};

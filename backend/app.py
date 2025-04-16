@@ -18,34 +18,60 @@ NST_IMAGE_NAME = 'styleImage'
 def get_data():
     return jsonify({'message': 'Hello from Python backend!'})
 
-@app.route('/api/<option>', methods=['POST'])
-def api_route(option):
+@app.route('/api/bg_remove', methods=['POST'])
+def api_bg_remove():
     data = request.get_json()
     if not data or MAIN_IMAGE_NAME not in data:
         return jsonify({'error': 'No image data provided'}), 400
 
     main_image_base64 = data[MAIN_IMAGE_NAME].split(",")[1]
-    style_image_base64 = ""
-    if NST_IMAGE_NAME in data:
-        print("Style image:" , style_image_base64[:10])
-        style_image_base64 = data[NST_IMAGE_NAME].split(",")[1]
-    
-    if option == "bg_remove":
-        result = bg_remove(main_image_base64)
-        return jsonify({'base64': data[MAIN_IMAGE_NAME].split(",")[0] + "," + result})
-    elif option == "nst":
-        result = apply_nst(main_image_base64, style_image_base64)
-        return jsonify({'base64': data[MAIN_IMAGE_NAME].split(",")[0] + "," + result})
-    elif option == "ups":
-        result = apply_upscaling(main_image_base64)
-    elif option == "stickers":
-        result = stickers(main_image_base64, data['boxes'], data['greenPoints'], data['redPoints'])
-        return jsonify({'base64': 'done'})
-    elif option == "stereoscopy":
-        result = generate_stereo(main_image_base64)
-        return jsonify({'base64': data[MAIN_IMAGE_NAME].split(",")[0] + "," + result})
-    else:
-        return jsonify({'error': 'Invalid option'}), 400
+    result = bg_remove(main_image_base64)
+    return jsonify({'base64': data[MAIN_IMAGE_NAME].split(",")[0] + "," + result})
+
+
+@app.route('/api/nst', methods=['POST'])
+def api_nst():
+    data = request.get_json()
+    if not data or MAIN_IMAGE_NAME not in data or NST_IMAGE_NAME not in data:
+        return jsonify({'error': 'No image data provided'}), 400
+
+    main_image_base64 = data[MAIN_IMAGE_NAME].split(",")[1]
+    style_image_base64 = data[NST_IMAGE_NAME].split(",")[1]
+    result = apply_nst(main_image_base64, style_image_base64)
+    return jsonify({'base64': data[MAIN_IMAGE_NAME].split(",")[0] + "," + result})
+
+
+@app.route('/api/ups', methods=['POST'])
+def api_upscaling():
+    data = request.get_json()
+    if not data or MAIN_IMAGE_NAME not in data:
+        return jsonify({'error': 'No image data provided'}), 400
+
+    main_image_base64 = data[MAIN_IMAGE_NAME].split(",")[1]
+    result = apply_upscaling(main_image_base64)
+    return jsonify({'base64': data[MAIN_IMAGE_NAME].split(",")[0] + "," + result})
+
+
+@app.route('/api/stickers', methods=['POST'])
+def api_stickers():
+    data = request.get_json()
+    if not data or MAIN_IMAGE_NAME not in data or 'boxes' not in data or 'greenPoints' not in data or 'redPoints' not in data:
+        return jsonify({'error': 'Invalid data provided'}), 400
+
+    main_image_base64 = data[MAIN_IMAGE_NAME].split(",")[1]
+    stickers(main_image_base64, data['boxes'], data['greenPoints'], data['redPoints'])
+    return jsonify({'base64': 'done'})
+
+
+@app.route('/api/stereoscopy', methods=['POST'])
+def api_stereoscopy():
+    data = request.get_json()
+    if not data or MAIN_IMAGE_NAME not in data:
+        return jsonify({'error': 'No image data provided'}), 400
+
+    main_image_base64 = data[MAIN_IMAGE_NAME].split(",")[1]
+    result = generate_stereo(main_image_base64)
+    return jsonify({'base64': data[MAIN_IMAGE_NAME].split(",")[0] + "," + result})
 
 def main(option):
     images = load_images_from_folder('images')
