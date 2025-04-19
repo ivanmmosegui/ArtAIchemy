@@ -15,3 +15,31 @@ export interface StickersRequest extends BaseImageRequest {
 export interface ImageResponse {
     base64: string;
 }
+
+export type FileTypeValue = 'side-by-side' | 'anaglyph' | 'wiggle-gif';
+
+export interface StereoscopyForm {
+  firstStep: {
+    fileType: { label: string; value: FileTypeValue };
+    borderColor: { r: number; g: number; b: number };
+    borderColorAlpha: number;
+    borderWidth: number;
+  };
+  sideBySide?: {
+    type: { label: string; value: string };
+    squash: boolean;
+    dividerWidth: number;
+  };
+  anaglyph?: {
+    method: string;
+    colorScheme: string;
+    lumaCoding: string;
+  };
+  wiggleGif?: {
+    duration: number;
+  };
+  finalStep: {
+    outputFilename: string;
+    outputFormat: string;
+  };
+}

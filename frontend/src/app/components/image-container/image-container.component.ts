@@ -22,6 +22,10 @@ export class ImageContainerComponent {
     this.cdr.detectChanges(); 
   }
 
+  getImage(): string {
+    return this.currentBase64; 
+  }
+
   updateImage(imageLoader: (...args: any[]) => Observable<Image>, ...args: any[]): void {
     console.log('Current Base64:', this.currentBase64);
     console.log('Args:', args);

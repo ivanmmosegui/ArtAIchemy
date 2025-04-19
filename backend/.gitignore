@@ -6,5 +6,6 @@ tfhub_modules/
 checkpoints/
 *.png
 *.jpg
+*.gif
 stickers_utils/sam2_utils.py
 gpu-settings/*

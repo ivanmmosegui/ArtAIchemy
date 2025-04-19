@@ -1,37 +1,150 @@
 import cv2
 import numpy as np
 import base64
-from PIL import Image
+from PIL import Image, ImageOps
 from io import BytesIO
 
-from stereoscopy import AnaglyphMethod
+from stereoscopy import AnaglyphMethod, create_side_by_side_image, fix_orientation, auto_align
 
-def generate_stereo(imageBase64):
+def generate_stereo(imageBase64, pair_image_base64, settings: dict):
     image_data = base64.b64decode(imageBase64)
     image = Image.open(BytesIO(image_data)).convert("RGB")
-    pair_image = create_stereo_pair(image)
-    final_image = merge_pair(image, pair_image)
+    pair_image_data = base64.b64decode(pair_image_base64)
+    pair_image = Image.open(BytesIO(pair_image_data)).convert("RGB")
+    final_image = merge_pair(image, pair_image, settings)
     return final_image
 
 
-def create_stereo_pair(image, shift_pixels=10):
+def create_stereo_pair(image, shift_ratio=0.01, vertical_shift_ratio=0.005):
     # Mover imagen a la izquierda
     image_np = np.array(image)
     rows, cols, _ = image_np.shape
+    shift_pixels = int(cols * shift_ratio)
+    vertical_shift_pixels = int(rows * vertical_shift_ratio) 
     # Matriz de transformacion (Open CV requiere 2x3 para simplificar, ya que la ultima fila no afecta)
-    M = np.float32([[1, 0, -shift_pixels], [0, 1, 0]])
+    M = np.float32([[1, 0, -shift_pixels], [0, 1, -vertical_shift_pixels]])
     # Aplicar transformacion (tamaño de la imagen es igual al original)
-    right_image_np = cv2.warpAffine(image_np, M, (cols, rows))
+    right_image_np = cv2.warpAffine(image_np, M, (cols, rows), borderMode=cv2.BORDER_REPLICATE)
     right_image = Image.fromarray(right_image_np)
 
     return right_image
 
-def merge_pair(left_image : Image, right_image : Image):
-    anaglyph_instance = AnaglyphMethod(AnaglyphMethod._DUBOIS["red-cyan"])
-    anaglyph_image = anaglyph_instance.createAnaglyph(images=(left_image, right_image))
-    anaglyph_image.save("final_image.png", format="PNG")
+def merge_pair(left_image : Image, right_image : Image, settings: dict):
+    result: Image = None
+    fileType = settings.get("fileType")
+
+    images = [left_image, right_image]
+
+    for i in range(len(images)):
+        images[i] = fix_orientation(images[i])
+		
+        if images[i].mode not in ("RGB", "RGBA"):
+            images[i] = images[i].convert("RGBA")
+
+    if fileType == "side-by-side":
+        div_width = settings.get("dividerWidth", 0)
+        is_horizontal = settings.get("mode") in ["cross-eye", "parallel"]
+        squash = settings.get("squash", False)
+        border = settings.get("border")
+        borderWidth = border['width']
+        borderColor = border['color']
+        borderColorRGBA = (borderColor['r'], borderColor['g'], borderColor['b'], int(borderColor['a'] * 255))
+
+        if squash:
+            for image in arg_images:
+                image = squash(image, is_horizontal)
+                        
+        mode = settings.get("mode")
+        result = create_divided_side_by_side_image(images, mode, div_width, borderColorRGBA)
+        
+    elif fileType == "anaglyph":
+        method = settings.get("method")
+        colorScheme = settings.get("colorScheme")
+        lumaCoding = settings.get("lumaCoding")
+        anaglyph_instance = AnaglyphMethod(AnaglyphMethod._DUBOIS[colorScheme])
+        anaglyph_image = anaglyph_instance.createAnaglyph(images=(left_image, right_image))
+        
+        buffered = BytesIO()
+        anaglyph_image.save(buffered, format="PNG")
+        anaglyph_image_base64 = base64.b64encode(buffered.getvalue()).decode("utf-8")
+        return anaglyph_image_base64
     
+    else: # wiggly-gif
+        duration = settings.get("duration")
+        arg_images: list[Image.Image] = list(arg_images[1:]) + list(reversed(arg_images[1:-1]))
+
+        images = auto_align(images)
+
+        crop_box = get_common_crop_box(images)
+        images = [image.crop(crop_box) for image in images]
+        for i in range(len(images)):
+            images[i].save(f"image_{i}.png", format="PNG")
+        images += list(reversed(images))
+
+
+        gif_buffer = BytesIO()
+        images[0].save(gif_buffer, format="GIF", save_all=True, loop=0,
+                        duration=duration,
+                        append_images=images[1:])
+        gif_buffer.seek(0)
+        gif_base64 = base64.b64encode(gif_buffer.getvalue()).decode("utf-8")
+        with open("test.gif", "wb") as f:
+            f.write(gif_buffer.getvalue())
+        return gif_base64
+    
+    result = ImageOps.expand(result, borderWidth, fill=borderColorRGBA)
+    background_image = Image.new(
+        "RGBA", result.size, borderColorRGBA)
+    if result.mode != "RGBA":
+        result = result.convert("RGBA")
+    result = Image.alpha_composite(background_image, result)
+
     buffered = BytesIO()
-    anaglyph_image.save(buffered, format="PNG")
-    anaglyph_image_base64 = base64.b64encode(buffered.getvalue()).decode("utf-8")
-    return anaglyph_image_base64
+    result.save(buffered, format="PNG")
+    result_base64 = base64.b64encode(buffered.getvalue()).decode("utf-8")
+    return result_base64
+
+def create_divided_side_by_side_image(images, mode, div_width, borderColorRGBA):
+    expand_border = (0,0,0,0)
+    arg_images = images.copy()
+    reverse = True
+    arg_horizontal = True
+    if mode == "cross-eye":
+        expand_border = (0, 0, div_width, 0)
+        arg_horizontal = True
+        reverse = True
+    elif mode == "parallel":
+        expand_border = (div_width, 0, 0, 0)
+        arg_horizontal = True
+        reverse = False
+    elif mode == "over-under":
+        expand_border = (0, div_width, 0, 0)
+        arg_horizontal = False
+        reverse = False
+    elif mode == "under-over":
+        expand_border = (0, 0, 0, div_width)
+        arg_horizontal = False
+        reverse = True
+    arg_images[-1] = ImageOps.expand(arg_images[-1], expand_border, fill=borderColorRGBA)
+    arg_images[-1].save(f"image_1.png", format="PNG")
+    arg_images = arg_images[::-1] if reverse else arg_images
+    result = create_side_by_side_image(images=arg_images, horizontal=arg_horizontal)
+    return result
+
+def get_common_crop_box(images):
+
+    common_mask = np.ones_like(np.array(images[0].convert('L')), dtype=bool)
+
+    for img in images:
+        gray = np.array(img.convert('L'))
+        mask = gray > 0
+        common_mask &= mask
+
+    coords = np.argwhere(common_mask)
+    if coords.size == 0:
+        raise ValueError("Las imagenes no tienen regiones comunes")
+
+    y0, x0 = coords.min(axis=0)
+    y1, x1 = coords.max(axis=0) + 1
+
+    return (x0, y0, x1, y1)

@@ -6,8 +6,10 @@ import {
   BaseImageRequest,
   ImageResponse,
   NSTRequest,
+  StereoscopyForm,
   StickersRequest,
 } from '../api/types';
+import { mapStereoscopyFormToDto } from '../features/stereoscopy/stereoscopy.mapper';
 
 @Injectable({
   providedIn: 'root'
@@ -34,10 +36,12 @@ export class ImageService {
     return this.http.post<ImageResponse>(ApiRoutes.stickers(), req);
   }
 
-  generateStereoscopy(image: string): Observable<ImageResponse> {
-    const body: BaseImageRequest = { mainImage: image };
-    return this.http.post<ImageResponse>(ApiRoutes.stereoscopy(), body);
+  generateStereoscopy(image: string, pairImage: string, form: StereoscopyForm): Observable<ImageResponse> {
+    const stereoscopyDto = mapStereoscopyFormToDto(form);
+    const payload = { mainImage: image, pairImage: pairImage, ...stereoscopyDto };
+    return this.http.post<ImageResponse>(ApiRoutes.stereoscopy(), payload);
   }
+  
 
   pingBackend(): Observable<{ message: string }> {
     return this.http.get<{ message: string }>(ApiRoutes.getPing());

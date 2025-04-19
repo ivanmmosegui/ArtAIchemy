@@ -13,6 +13,7 @@ CORS(app)
 
 MAIN_IMAGE_NAME = 'mainImage'
 NST_IMAGE_NAME = 'styleImage'
+STEREOSCOPY_IMAGE_NAME = 'pairImage'
 
 @app.route('/api/data')
 def get_data():
@@ -66,12 +67,16 @@ def api_stickers():
 @app.route('/api/stereoscopy', methods=['POST'])
 def api_stereoscopy():
     data = request.get_json()
-    if not data or MAIN_IMAGE_NAME not in data:
+    if not data or MAIN_IMAGE_NAME not in data or STEREOSCOPY_IMAGE_NAME not in data:
         return jsonify({'error': 'No image data provided'}), 400
 
     main_image_base64 = data[MAIN_IMAGE_NAME].split(",")[1]
-    result = generate_stereo(main_image_base64)
-    return jsonify({'base64': data[MAIN_IMAGE_NAME].split(",")[0] + "," + result})
+    pair_image_base64 = data[STEREOSCOPY_IMAGE_NAME].split(",")[1]
+    settings = {key: value for key, value in data.items() if key != MAIN_IMAGE_NAME}
+
+    result = generate_stereo(main_image_base64, pair_image_base64, settings)
+    prefix = "data:image/gif;base64" if settings.get("fileType") == "wiggle-gif" else data[MAIN_IMAGE_NAME].split(",")[0]
+    return jsonify({'base64': prefix + "," + result})
 
 def main(option):
     images = load_images_from_folder('images')

@@ -12,6 +12,6 @@ export class StickersService {
   constructor(private http: HttpClient) { }
   
   getStickers(imageBase64: string, greenPoints: number[][], redPoints: number[][], boxes: number[][]): Observable<Image> {
-    return this.http.post<Image>(environment.apiUrl + '/stickers', { mainImage: imageBase64, greenPoints: greenPoints, redPoints: redPoints, boxes: boxes });
+    return this.http.post<Image>(environment.backendUrl + '/stickers', { mainImage: imageBase64, greenPoints: greenPoints, redPoints: redPoints, boxes: boxes });
   }
 }
