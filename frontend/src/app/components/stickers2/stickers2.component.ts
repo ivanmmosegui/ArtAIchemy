@@ -8,12 +8,12 @@ import { CommonModule } from '@angular/common';
 import { StickersService } from '../../services/stickers.service';
 
 @Component({
-  selector: 'app-stickers',
-  templateUrl: './stickers.component.html',
-  styleUrls: ['./stickers.component.scss'],
+  selector: 'app-stickers2',
+  templateUrl: './stickers2.component.html',
+  styleUrls: ['./stickers2.component.scss'],
   imports: [DialogModule, DockModule, ButtonModule, CanvasComponent, CommonModule]
 })
-export class StickersComponent implements OnInit {
+export class Stickers2Component implements OnInit {
 
   display: boolean = false;
   imageBase64: string = "";

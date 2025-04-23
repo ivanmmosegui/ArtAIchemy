@@ -79,31 +79,45 @@ def stickers(imageBase64, boxes, greenPoints, redPoints):
     num_green_points = len(greenPoints)
     num_red_points = len(redPoints)
 
+    greenPoints = np.array(greenPoints).reshape(-1, 2)
+    redPoints = np.array(redPoints).reshape(-1, 2)
+
+
     if num_green_points > 0 and num_red_points > 0:
         input_points = np.concatenate((greenPoints, redPoints), axis=0)
         labels = np.concatenate((np.ones(num_green_points), np.zeros(num_red_points)), axis=0)
     elif num_green_points > 0:
-        input_points = greenPoints
+        input_points = np.array(greenPoints)
         labels = np.ones(num_green_points)
     elif num_red_points > 0:
-        input_points = redPoints
+        input_points = np.array(redPoints)
         labels = np.zeros(num_red_points)
     else:
         input_points = np.empty((0, 2))
         labels = np.empty((0,))
+    print("point_coords shape:", input_points.shape if input_points is not None else "None")
+    print("point_labels shape:", labels.shape if labels is not None else "None")
+    print("Raw boxes:", boxes)
+    input_boxes = np.array(boxes) if len(boxes) > 0 else None
+    print("Input points shape:", np.array(input_points).shape)
+    print("Boxes shape:", np.array(input_boxes).shape)
 
     # Calcular máscaras con puntuacion de confianza
     masks, scores, _ = predictor.predict(
         point_coords=input_points if len(input_points) > 0 else None,
         point_labels=labels,
-        box=boxes if len(boxes) > 0 else None,
+        box= input_boxes,
         multimask_output=False,
     )
-    input_boxes = np.array(boxes)
+
+    result = []
 
     # Scar PNGs de las mascaras (para luego utilizarlas en combinacion con la imagen original
     # para crear stickers)
     for i, (mask, score) in enumerate(zip(masks, scores)):
+        # Ensure mask is 2D
+        if mask.ndim == 3:
+            mask = mask.squeeze(0)
         # Crear imagen a partir de la mascara
         image_mask = Image.fromarray((mask * 255) # Valores 0-1 a 0-255
                                   .astype(np.uint8), # Convertir a uint8 (formato tipico de pixeles de imagenes)
@@ -112,6 +126,15 @@ def stickers(imageBase64, boxes, greenPoints, redPoints):
         # Convertir a RGBA imagen y mascara para poder hacer el recorte
         final_img = crop(img.convert('RGBA'), image_mask.convert("RGBA"), i)
 
+        final_img = final_img.resize((512, 512))
+
         # Guardar imagen
         image_mask_path = f"FinalSticker_{i}.png"
+        
+        png_buffer = BytesIO()
+        final_img.save(png_buffer, format="PNG")
         final_img.save(image_mask_path, format="PNG")
+        png_buffer.seek(0)
+        gif_base64 = base64.b64encode(png_buffer.getvalue()).decode("utf-8")
+        result.append(gif_base64)
+    return result

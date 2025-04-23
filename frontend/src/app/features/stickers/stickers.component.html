@@ -1,0 +1,33 @@
+<p-panel>
+    <app-file-upload *ngIf="!imageBase64"
+        (onUploadSuccess)="loadImage($event.imageBase64)">
+    </app-file-upload>
+    <div *ngIf="imageBase64" class="flex justify-center w-full h-[80%] ">
+        <app-canvas #canvas [imageBase64]="imageBase64"></app-canvas>
+        <div class="absolute">
+            <p-dock [model]="items" position="top">
+            <ng-template #item let-item>
+                <p-button [icon]="item.icon" aria-label="item.label" />
+            </ng-template>
+            </p-dock>
+        </div>
+    </div>
+    <ng-template  #footer>
+        <div *ngIf="imageBase64" class="flex justify-end gap-2 p-2">
+            <p-button label="Generar" (click)="generateStickers(); display = true" />
+        </div>
+    </ng-template>
+</p-panel>
+
+
+<p-dialog [modal]="true" [(visible)]="display" [style]="{width: '80vw', height: '80vh'}">
+    <ng-template #header>
+        <h3>Resultado</h3>
+    </ng-template>
+    <ng-template #content>
+        <div class="flex justify-center items-center w-full h-full">
+            <p-progress-spinner *ngIf="loading" strokeWidth="8" fill="transparent" animationDuration=".5s" [style]="{ width: '50px', height: '50px' }" />
+            <app-image-selector-wrapper *ngIf="!loading" [images]="stickers"></app-image-selector-wrapper>
+        </div>
+    </ng-template>
+</p-dialog>
