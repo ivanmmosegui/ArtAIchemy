@@ -21,7 +21,7 @@ export const routes: Routes = [
         },
         {
           path: 'stickers',
-          loadComponent: () => import('./features/editor/editor.component').then(m => m.EditorComponent)
+          loadComponent: () => import('./features/stickers/stickers.component').then(m => m.StickersComponent)
         },
         {
           path: 'stereoscopy',

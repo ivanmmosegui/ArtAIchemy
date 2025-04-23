@@ -71,7 +71,7 @@ def merge_pair(left_image : Image, right_image : Image, settings: dict):
     
     else: # wiggly-gif
         duration = settings.get("duration")
-        arg_images: list[Image.Image] = list(arg_images[1:]) + list(reversed(arg_images[1:-1]))
+        # arg_images: list[Image.Image] = list(arg_images[1:]) + list(reversed(arg_images[1:-1]))
 
         images = auto_align(images)
 

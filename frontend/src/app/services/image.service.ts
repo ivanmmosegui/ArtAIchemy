@@ -4,6 +4,7 @@ import { Observable } from 'rxjs';
 import { ApiRoutes } from '../api/api-routes';
 import {
   BaseImageRequest,
+  ImageListResponse,
   ImageResponse,
   NSTRequest,
   StereoscopyForm,
@@ -32,8 +33,8 @@ export class ImageService {
     return this.http.post<ImageResponse>(ApiRoutes.upscaling(), body);
   }
 
-  generateStickers(req: StickersRequest): Observable<ImageResponse> {
-    return this.http.post<ImageResponse>(ApiRoutes.stickers(), req);
+  generateStickers(req: StickersRequest): Observable<ImageListResponse> {
+    return this.http.post<ImageListResponse>(ApiRoutes.stickers(), req);
   }
 
   generateStereoscopy(image: string, pairImage: string, form: StereoscopyForm): Observable<ImageResponse> {

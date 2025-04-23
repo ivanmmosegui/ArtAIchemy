@@ -1,0 +1,22 @@
+<div class="flex flex-col items-center p-6 space-y-4">
+    <img
+      [src]="image.base64"
+      class="rounded-2xl shadow-xl max-w-xl object-contain"
+      alt="Imagen"
+    />
+
+    <input
+      [(ngModel)]="imageName"
+      type="text"
+      placeholder="Nombre del archivo"
+      class="border rounded-xl px-4 py-2 text-center w-64 shadow"
+    />
+  
+    <button
+      class="bg-blue-600 text-white px-6 py-2 rounded-xl hover:bg-blue-700 transition-all"
+      (click)="downloadImage()"
+    >
+      Descargar imagen
+    </button>
+</div>
+  

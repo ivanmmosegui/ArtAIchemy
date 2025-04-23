@@ -60,9 +60,8 @@ def api_stickers():
         return jsonify({'error': 'Invalid data provided'}), 400
 
     main_image_base64 = data[MAIN_IMAGE_NAME].split(",")[1]
-    stickers(main_image_base64, data['boxes'], data['greenPoints'], data['redPoints'])
-    return jsonify({'base64': 'done'})
-
+    result = stickers(main_image_base64, data['boxes'], data['greenPoints'], data['redPoints'])
+    return jsonify({'base64List': list(map(lambda x: "data:image/png;base64" + "," + x, result))})
 
 @app.route('/api/stereoscopy', methods=['POST'])
 def api_stereoscopy():

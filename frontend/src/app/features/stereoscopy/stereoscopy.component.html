@@ -204,7 +204,8 @@
     <ng-template #content>
         <div class="flex justify-center items-center w-full h-full">
             <p-progress-spinner *ngIf="loadingResults" strokeWidth="8" fill="transparent" animationDuration=".5s" [style]="{ width: '50px', height: '50px' }" />
-            <img *ngIf="!loadingResults" [src]="resultBase64" alt="Preview" class="w-full h-full max-w-[80vw] max-h-[65vh] object-contain" />
+            <!-- <img *ngIf="!loadingResults" [src]="resultBase64" alt="Preview" class="w-full h-full max-w-[80vw] max-h-[65vh] object-contain" /> -->
+            <app-image-selector-wrapper *ngIf="!loadingResults" [images]="[resultBase64]"></app-image-selector-wrapper>
         </div>
     </ng-template>
     <ng-template #footer>

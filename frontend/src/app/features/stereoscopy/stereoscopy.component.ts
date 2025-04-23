@@ -19,10 +19,14 @@ import { DialogModule } from 'primeng/dialog';
 import { ImageService } from '../../services/image.service';
 import { StereoscopyForm } from '../../api/types';
 import { ProgressSpinnerModule } from 'primeng/progressspinner';
+import { ImageSelectorWrapperComponent } from "../../components/image-selector-wrapper/image-selector-wrapper.component";
 
 @Component({
   selector: 'app-stereoscopy',
-  imports: [SplitterModule, ProgressSpinnerModule, DialogModule, InputGroupModule, InputGroupAddonModule, StepperModule, SelectButtonModule, SelectModule, CommonModule, ReactiveFormsModule, CheckboxModule, InputTextModule, ButtonModule, InputNumberModule, ColorPickerModule, SliderModule, ImageContainerComponent],
+  imports: [SplitterModule, ProgressSpinnerModule, DialogModule, InputGroupModule, InputGroupAddonModule, 
+    StepperModule, SelectButtonModule, SelectModule, CommonModule, ReactiveFormsModule, CheckboxModule, 
+    InputTextModule, ButtonModule, InputNumberModule, ColorPickerModule, SliderModule, ImageContainerComponent, 
+    ImageSelectorWrapperComponent],
   templateUrl: './stereoscopy.component.html',
   styleUrl: './stereoscopy.component.scss'
 })

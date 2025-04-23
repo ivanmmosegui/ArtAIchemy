@@ -16,6 +16,10 @@ export interface ImageResponse {
     base64: string;
 }
 
+export interface ImageListResponse {
+    base64List: string[];
+}
+
 export type FileTypeValue = 'side-by-side' | 'anaglyph' | 'wiggle-gif';
 
 export interface StereoscopyForm {
