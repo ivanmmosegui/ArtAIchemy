@@ -10,12 +10,13 @@ import { FormsModule } from '@angular/forms';
 })
 export class SingleImageViewerComponent {
   @Input() image!: PickableImage;
+  @Input() fileType: string = "";
   imageName: string = 'imagen';
 
   downloadImage() {
     const link = document.createElement('a');
     link.href = this.image.base64;
-    link.download = `${this.imageName || this.image.id}.png`;
+    link.download = `${this.imageName || this.image.id}.${this.fileType}`;
     link.click();
   }
 }

@@ -1,16 +1,15 @@
 <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 p-4 basis-[90%]">
     <div
       *ngFor="let img of images"
-      class="relative group rounded-xl overflow-hidden shadow hover:shadow-lg transition-all cursor-pointer"
+      class="flex flex-col justify-between pb-4 gap-2 relative rounded-xl border-2 border-primary-500 hover:shadow-2xl hover:shadow-primary-700 transition-all cursor-pointer"
       (click)="pickImage(img)"
     >
       <img
-        [src]="img.base64"
-        alt="Imagen"
-        class="w-full h-40 object-cover"
+      [src]="img.base64"
+      alt="Imagen"
+      class="basis-[50%] p-8 border-b border-primary-500 rounded-t-xl"
       />
   
-      <!-- Overlay visual -->
       <div
         *ngIf="img.selected"
         class="absolute inset-0 bg-blue-600/60 flex items-center justify-center"
@@ -29,29 +28,27 @@
           />
         </svg>
       </div>
-  
-      <!-- Botón de descarga -->
-      <button
-        class="absolute bottom-2 right-2 z-10 bg-white/80 hover:bg-white text-gray-700 text-sm px-2 py-1 rounded shadow"
-        (click)="downloadPickedImage(img); $event.stopPropagation()"
-      >
-        Descargar
-      </button>
 
       <input
       [(ngModel)]="img.name"
       (click)="$event.stopPropagation()"
       type="text"
       placeholder="Nombre de archivo"
-      class="absolute bottom-2 left-2 z-10 text-xs px-2 py-1 bg-white/80 rounded shadow w-24"
-    />
+      class="w-[90%] mx-auto px-3 py-2 bg-gray-100 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-center"
+      />
+  
+      <button
+        class="w-[90%] mx-auto px-3 py-2 bg-primary-500 hover:bg-primary-700 text-primary-50 rounded"
+        (click)="downloadPickedImage(img); $event.stopPropagation()"
+      >
+        Descargar
+      </button>
     </div>
   </div>
   
-  <!-- Confirmar selección -->
-<div class="flex justify-end px-4 basis-[10%]">
+<div class="flex justify-end basis-[10%]">
     <button
-      class="px-4 bg-green-600 text-white rounded-xl hover:bg-green-700 transition-all"
+      class="px-4 bg-primary-500 text-white rounded-xl hover:bg-primary-700 transition-all"
       (click)="downloadPick()"
     >
       Descargar seleccionadas

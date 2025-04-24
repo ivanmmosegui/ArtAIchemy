@@ -3,6 +3,13 @@ import { ImagePickerComponent, PickableImage } from '../image-picker/image-picke
 import { SingleImageViewerComponent } from '../single-image-viewer/single-image-viewer.component';
 import { CommonModule } from '@angular/common';
 
+export enum ResultFileType {
+  PNG = 'png',
+  JPEG = 'jpg',
+  GIF = 'gif',
+  MP4 = 'mp4'
+}
+
 @Component({
   selector: 'app-image-selector-wrapper',
   imports: [SingleImageViewerComponent, ImagePickerComponent, CommonModule],
@@ -12,6 +19,7 @@ import { CommonModule } from '@angular/common';
 export class ImageSelectorWrapperComponent implements OnChanges {
   
   @Input() images: string[] = [];
+  @Input() fileType: ResultFileType = ResultFileType.PNG;
   mappedImages: PickableImage[] = []; // Adjust type as needed
 
   ngOnChanges(changes: SimpleChanges): void {

@@ -20,6 +20,7 @@ export interface PickableImage {
 export class ImagePickerComponent {
 
     @Input() images: PickableImage[] = [];
+    @Input() fileType: string = "";
     @Output() confirmedSelection = new EventEmitter<PickableImage[]>();
   
     pickImage(img: PickableImage): void {
@@ -37,7 +38,7 @@ export class ImagePickerComponent {
   
       seleccionadas.forEach((img, index) => {
         const base64Data = img.base64.replace(/^data:image\/\w+;base64,/, '');
-        const nombre = (img.name?.trim() || img.id || `img-${index}`) + '.png';
+        const nombre = (img.name?.trim() || img.id || `img-${index}`) + '.' + this.fileType;
         zip.file(nombre, base64Data, { base64: true });
       });
   
@@ -49,7 +50,7 @@ export class ImagePickerComponent {
       const name = img.name?.trim() || img.id;
       const link = document.createElement('a');
       link.href = img.base64;
-      link.download = `${name}.png`;
+      link.download = `${name}.${this.fileType}`;
       link.click();
     }
   
