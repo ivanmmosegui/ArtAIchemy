@@ -4,7 +4,7 @@ import base64
 from PIL import Image, ImageOps
 from io import BytesIO
 
-from stereoscopy import AnaglyphMethod, create_side_by_side_image, fix_orientation, auto_align
+from stereoscopy import AnaglyphMethod, create_side_by_side_image, fix_orientation, auto_align, create_anaglyph
 
 def generate_stereo(imageBase64, pair_image_base64, settings: dict):
     image_data = base64.b64decode(imageBase64)
@@ -61,8 +61,8 @@ def merge_pair(left_image : Image, right_image : Image, settings: dict):
         method = settings.get("method")
         colorScheme = settings.get("colorScheme")
         lumaCoding = settings.get("lumaCoding")
-        anaglyph_instance = AnaglyphMethod(AnaglyphMethod._DUBOIS[colorScheme])
-        anaglyph_image = anaglyph_instance.createAnaglyph(images=(left_image, right_image))
+        # anaglyph_instance = AnaglyphMethod(AnaglyphMethod._DUBOIS[colorScheme])
+        anaglyph_image = create_anaglyph(images=(left_image, right_image), method=method, color_scheme=colorScheme, luma_coding=lumaCoding)
         
         buffered = BytesIO()
         anaglyph_image.save(buffered, format="PNG")
