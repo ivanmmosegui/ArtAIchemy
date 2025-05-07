@@ -9,7 +9,7 @@ body {
     background-color: var(--p-primary-200);
     color: var(--text-color);
     margin: 0;
-    overflow: hidden;
+    overflow-y: auto;
 }
 
 :root {

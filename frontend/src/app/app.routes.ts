@@ -1,17 +1,24 @@
 import { Routes } from '@angular/router';
 import { LayoutComponent } from './layout/layout.component';
+import { MainPageLayoutComponent } from './layout/main-page-layout/main-page-layout.component';
 
 export const routes: Routes = [
     {
-      path: 'home',
-      loadComponent: () => import('./features/home/home.component').then(m => m.HomeComponent)
+      path:'',
+      component: MainPageLayoutComponent,
+      children: [
+        {
+          path: 'home',
+          loadComponent: () => import('./features/home/home.component').then(m => m.HomeComponent)
+        },
+        {
+          path: 'about',
+          loadComponent: () => import('./features/about/about.component').then(m => m.AboutComponent)
+        }
+      ]
     },
     {
-      path: 'about',
-      loadComponent: () => import('./features/about/about.component').then(m => m.AboutComponent)
-    },
-    {
-      path: '',
+      path: 'workspace',
       component: LayoutComponent,
       children: [
         {
@@ -21,7 +28,8 @@ export const routes: Routes = [
         },
         {
           path: 'stickers',
-          loadComponent: () => import('./features/stickers/stickers.component').then(m => m.StickersComponent)
+          loadComponent: () => import('./features/stickers/stickers.component').then(m => m.StickersComponent),
+          data: { title: 'Creador de stickers' }
         },
         {
           path: 'stereoscopy',

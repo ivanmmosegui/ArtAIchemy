@@ -1,43 +1,42 @@
-import { AfterViewChecked, Component, OnInit, ViewChild } from '@angular/core';
+import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { EditorComponent } from '../editor/editor.component';
-import { UploadComponent } from '../../components/upload/upload.component';
+import { FeatureSectionComponent } from '../../components/feature-section/feature-section.component';
+import { FeaturesDataService } from '../../shared/data/features-data.service';
+import { ScrollTopModule } from 'primeng/scrolltop';
 
 @Component({
   selector: 'app-home',
   templateUrl: './home.component.html',
   styleUrls: ["./home.component.scss"],
-  imports: [CommonModule, UploadComponent, EditorComponent]
+  standalone: true,
+  imports: [CommonModule, FeatureSectionComponent, ScrollTopModule]
 })
-export class HomeComponent implements OnInit, AfterViewChecked {
-
-	@ViewChild(EditorComponent) workspace!: EditorComponent;
+export class HomeComponent implements OnInit {
+  @ViewChild('featuresSection') featuresSection!: ElementRef;
   
-	imageBase64 : string = "";
-	imageName!: string;
-	isFileLoaded : boolean = false;
+  activeTabIndex = 0;
+  featureKeys: string[] = [];
+  
+  constructor(private featuresDataService: FeaturesDataService) {}
+  
+  ngOnInit() {
+    this.featureKeys = this.featuresDataService.getAllFeatures();
+  }
 
-	constructor()  {}
-
-	ngOnInit(): void {
-	}
-
-	ngAfterViewChecked() {
-		if (this.workspace && this.isFileLoaded) {
-			this.isFileLoaded = false;
-			this.workspace.loadImage(this.imageBase64);
-		}
-	}
-
-	handleFileUpload({ imageBase64, imageName }: { imageBase64: string, imageName: string }) {
-		this.imageBase64 = imageBase64;
-		this.imageName = imageName;
-		this.isFileLoaded = true;
-	}
-	
-	
-	handleUploadError(error: any) {
-		console.error('Error al cargar la imagen');
-	}
-
+  setActiveTab(index: number) {
+    this.activeTabIndex = index;
+  }
+  
+  scrollToFeatures() {
+    setTimeout(() => {
+      this.featuresSection?.nativeElement.scrollIntoView({ 
+        behavior: 'smooth',
+        block: 'start'
+      });
+    }, 100);
+  }
+  
+  getFeatureTitle(key: string): string {
+    return this.featuresDataService.getFeatureContent(key).title;
+  }
 }
