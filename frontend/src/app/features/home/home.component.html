@@ -11,6 +11,11 @@
       (click)="scrollToFeatures()">
       Comenzar
     </button>
+    <a 
+      class="about-button border-2 border-[#10b981] text-white font-semibold py-3 px-8 rounded-full" 
+      routerLink="/about">
+      ¿Qué es ArtAIchemy?
+    </a>
   </div>
   
   <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
@@ -22,8 +27,8 @@
 </section>
 
 <div class="relative z-10 p-8 h-screen flex flex-col justify-center items-center">
-  <div class="features-section w-full h-auto rounded-3xl overflow-hidden" #featuresSection>
-    <!-- Feature tabs navigation -->
+  <div class="features-section flex flex-col w-full h-auto rounded-3xl overflow-hidden" #featuresSection>
+    
     <div class="features-tabs pt-4">
       <div class="container mx-auto px-4">
         <div class="flex items-center space-x-8">
@@ -37,12 +42,12 @@
         </div>
       </div>
     </div>
-
-    <!-- Dynamic Feature Sections -->
-    <app-feature-section
-      *ngFor="let key of featureKeys; let i = index"
-      [featureKey]="key"
-      [visible]="activeTabIndex === i">
-    </app-feature-section>
+    <div class="h-full">
+      <app-feature-section
+        *ngFor="let key of featureKeys; let i = index"
+        [featureKey]="key"
+        [visible]="activeTabIndex === i">
+      </app-feature-section>
+    </div>
   </div>
 </div>

@@ -1,0 +1,32 @@
+.text-gradient {
+  background: linear-gradient(90deg, #3b82f6, #0ea5e9, #10b981);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-fill-color: transparent;
+}
+
+
+.partner-logo {
+    transition: transform 0.3s ease;
+
+    &:hover {
+        transform: scale(1.05);
+    }
+
+    img {
+        filter: brightness(0.9);
+        transition: filter 0.3s ease;
+        
+        &:hover {
+        filter: brightness(1.1);
+        }
+    }
+}
+
+@media (max-width: 768px) {
+  .partners-section {
+    height: auto !important;
+    padding-bottom: 3rem;
+  }
+}

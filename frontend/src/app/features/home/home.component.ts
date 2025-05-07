@@ -3,13 +3,14 @@ import { CommonModule } from '@angular/common';
 import { FeatureSectionComponent } from '../../components/feature-section/feature-section.component';
 import { FeaturesDataService } from '../../shared/data/features-data.service';
 import { ScrollTopModule } from 'primeng/scrolltop';
+import { RouterModule } from '@angular/router';
 
 @Component({
   selector: 'app-home',
   templateUrl: './home.component.html',
   styleUrls: ["./home.component.scss"],
   standalone: true,
-  imports: [CommonModule, FeatureSectionComponent, ScrollTopModule]
+  imports: [CommonModule, FeatureSectionComponent, ScrollTopModule, RouterModule]
 })
 export class HomeComponent implements OnInit {
   @ViewChild('featuresSection') featuresSection!: ElementRef;
