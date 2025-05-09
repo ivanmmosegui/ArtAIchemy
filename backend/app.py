@@ -5,6 +5,7 @@ from options.stickers import stickers
 from options.nst import apply_nst
 from options.upscaling import apply_upscaling
 from options.bg_removing import bg_remove
+from options.portrait_animation import portrait_animation
 import os
 import base64
 
@@ -14,6 +15,7 @@ CORS(app)
 MAIN_IMAGE_NAME = 'mainImage'
 NST_IMAGE_NAME = 'styleImage'
 STEREOSCOPY_IMAGE_NAME = 'pairImage'
+PORTRAIT_ANIMATION_VIDEO = 'animationVideo'
 
 @app.route('/api/data')
 def get_data():
@@ -80,16 +82,17 @@ def api_stereoscopy():
 @app.route('/api/portrait_animation', methods=['POST'])
 def api_portrait_animation():
     data = request.get_json()
-    if not data or MAIN_IMAGE_NAME not in data or STEREOSCOPY_IMAGE_NAME not in data:
-        return jsonify({'error': 'No image data provided'}), 400
+    if not data or MAIN_IMAGE_NAME not in data or PORTRAIT_ANIMATION_VIDEO not in data:
+        return jsonify({'error': 'No image or video data provided'}), 400
 
     main_image_base64 = data[MAIN_IMAGE_NAME].split(",")[1]
-    pair_image_base64 = data[STEREOSCOPY_IMAGE_NAME].split(",")[1]
-    settings = {key: value for key, value in data.items() if key != MAIN_IMAGE_NAME}
+    animation_video_base64 = data[PORTRAIT_ANIMATION_VIDEO].split(",")[1]
 
-    result = generate_stereo(main_image_base64, pair_image_base64, settings)
-    prefix = "data:image/gif;base64" if settings.get("fileType") == "wiggle-gif" else data[MAIN_IMAGE_NAME].split(",")[0]
-    return jsonify({'base64': prefix + "," + result})
+    result = portrait_animation(main_image_base64, animation_video_base64)
+    if not result:
+        return jsonify({'error': 'Failed to generate animated portrait'}), 500
+        
+    return jsonify({'base64': data[PORTRAIT_ANIMATION_VIDEO].split(",")[0] + "," + result})
 
 def main(option):
     images = load_images_from_folder('images')

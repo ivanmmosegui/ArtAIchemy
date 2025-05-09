@@ -39,13 +39,13 @@ export class ImageService {
 
   generateStereoscopy(image: string, pairImage: string, form: StereoscopyForm): Observable<ImageResponse> {
     const stereoscopyDto = mapStereoscopyFormToDto(form);
-    const payload = { mainImage: image, pairImage: pairImage, ...stereoscopyDto };
-    return this.http.post<ImageResponse>(ApiRoutes.stereoscopy(), payload);
+    const body = { mainImage: image, pairImage: pairImage, ...stereoscopyDto };
+    return this.http.post<ImageResponse>(ApiRoutes.stereoscopy(), body);
   }
 
   generatePortraitAnimation(image: string, video: string): Observable<ImageResponse> {
-    const payload = { mainImage: image, animationVideo: video };
-    return this.http.post<ImageResponse>(ApiRoutes.portraitAnimation(), payload);
+    const body = { mainImage: image, animationVideo: video };
+    return this.http.post<ImageResponse>(ApiRoutes.portraitAnimation(), body);
   }
   
 
