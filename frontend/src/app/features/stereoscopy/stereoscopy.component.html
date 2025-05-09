@@ -1,11 +1,15 @@
-<p-splitter [panelSizes]="[38, 38, 24]" class="w-full h-full block mb-8">
+<p-splitter [panelSizes]="[50, 50]" class="w-full h-full block mb-8">
     <ng-template #panel>
-        <!-- <div class="flex items-center justify-center h-full">Panel 1</div> -->
-        <app-image-container #imageContainer1/>
-    </ng-template>
-    <ng-template #panel>
-        <!-- <div class="flex items-center justify-center h-full">Panel 1</div> -->
-        <app-image-container #imageContainer2/>
+        <p-splitter layout="vertical" [panelSizes]="[50, 50]">
+            <ng-template #panel>
+                <!-- <div class="flex items-center justify-center h-full">Panel 1</div> -->
+                <app-image-container class="w-full" #imageContainer1/>
+            </ng-template>
+            <ng-template #panel>
+                <!-- <div class="flex items-center justify-center h-full">Panel 1</div> -->
+                <app-image-container class="w-full" #imageContainer2/>
+            </ng-template>
+        </p-splitter>
     </ng-template>
     <ng-template #panel>
         <p-stepper [value]="1" [linear]="true" [style]="{ width: '100%' }">

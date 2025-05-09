@@ -84,7 +84,7 @@ export class EditorComponent implements OnInit {
 
   onNSTFileUpload(event: any) {
     const nstImageBase64 = event.imageBase64;
-    this.imageContainer.updateImage(this.getNSTImage, nstImageBase64);
+    //this.imageContainer.loadImage(this.getNSTImage, nstImageBase64);
   }
 
 }

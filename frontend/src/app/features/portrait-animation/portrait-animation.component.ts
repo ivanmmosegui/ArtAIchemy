@@ -41,5 +41,7 @@ export class PortraitAnimationComponent {
     }
   }
 
-  generateAnimation() {}
+  generateAnimation() {
+    this.showPreviewDialog(true);
+  }
 }

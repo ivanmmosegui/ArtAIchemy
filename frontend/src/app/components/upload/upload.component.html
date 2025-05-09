@@ -1,12 +1,26 @@
-<p-fileUpload 
-    mode="basic"
-    name="demo[]"
-    chooseIcon="pi pi-upload"
-    url="https://www.primefaces.org/cdn/api/upload.php"
-    auto="true"
-    maxFileSize="1000000"
-    [accept]="accept"
-    (onUpload)="onBasicUploadAuto($event)"
-    (onError)="onUploadFail($event)"
-    chooseLabel="Subir imagen">
-</p-fileUpload>
+<div 
+  class="upload-zone w-full h-full border-2 border-dashed border-[#4285F4] rounded-lg flex justify-center items-center p-5 transition-all duration-300 bg-[rgba(66,133,244,0.05)]"
+  [ngClass]="{
+    'active-drop-zone': isDragActive
+  }"
+  (dragenter)="onDragEnter($event)" 
+  (dragover)="onDragOver($event)" 
+  (dragleave)="onDragLeave($event)" 
+  (drop)="onDrop($event)"
+  (click)="fileInput.click()">
+  <div class="flex flex-col items-center gap-4" (click)="$event.stopPropagation()">
+    <div class="text-[64px] text-[#4285F4]" [ngStyle]="{'text-[#34a853]': isDragActive}">
+      <i class="pi" [ngClass]="isVideo ? 'pi-video' : 'pi-image'"></i>
+    </div>
+    <div class="text-center text-gray-800 text-base">
+      <p>Arrastra {{ isVideo ? 'video' : 'imagen' }} o <span class="text-[#4285F4] font-semibold cursor-pointer underline" (click)="$event.stopPropagation(); fileInput.click()">pincha para subir</span></p>
+    </div>
+    <input
+      #fileInput
+      type="file"
+      [accept]="accept"
+      class="hidden"
+      (change)="onFileSelected($event)"
+    />
+  </div>
+</div>

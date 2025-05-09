@@ -2,4 +2,27 @@
     display: flex;
     justify-content: center;
     align-items: center;
+    width: 100%;
+    height: 100%;
+}
+
+.upload-zone {
+  transition: all 0.3s ease;
+  width: 100%;
+  height: 100%;
+  
+  &.active-drop-zone {
+    transform: scale(1.02);
+    box-shadow: 0 0 8px rgba(52, 168, 83, 0.5);
+    border-color: #34a853;
+    background-color: rgba(52,168,83,0.1);
+    
+    .pi {
+      transform: scale(1.1);
+    }
+  }
+  
+  .pi {
+    transition: transform 0.2s ease;
+  }
 }

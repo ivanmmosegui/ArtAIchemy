@@ -1,8 +1,12 @@
 <div id="image-container" class="flex justify-center items-center w-full h-full">
-    <app-file-upload *ngIf="!currentBase64"
+    <app-file-upload [isVideo] = isVideo *ngIf="!currentBase64"
         (onUploadSuccess)="loadImage($event.imageBase64)">
     </app-file-upload>
     <p-progressBar id="progress-overlay" *ngIf="loading" mode="indeterminate"></p-progressBar>
-    <img *ngIf="currentBase64" [src]="currentBase64" alt="Image" class="max-w-[90%] max-h-[90%] object-contain" />
+    <img *ngIf="!isVideo && currentBase64" [src]="currentBase64" alt="Image" class="max-w-[90%] max-h-[90%] object-contain" />
+    <video *ngIf="isVideo && currentBase64" [src]="currentBase64" controls autoplay loop 
+           class="max-w-[90%] max-h-[90%] object-contain"
+           controlsList="nodownload">
+    </video>
     <!-- <p-image id="image" [src]="currentBase64" alt="Image" imageClass="workspace-image" [preview]="true" /> -->
 </div>

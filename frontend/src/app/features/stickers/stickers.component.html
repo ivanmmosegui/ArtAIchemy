@@ -3,9 +3,7 @@
         (onUploadSuccess)="loadImage($event.imageBase64)">
     </app-file-upload>
     
-    <!-- Grid layout with improved proportions - 9/10 for canvas, 1/10 for buttons -->
     <div *ngIf="imageBase64" class="grid grid-rows-10 w-full h-full">
-        <!-- Canvas area: 9/10 of height -->
         <div class="row-span-9 relative flex justify-center items-center overflow-hidden">
             <app-canvas #canvas [imageBase64]="imageBase64"></app-canvas>
             <div class="absolute top-0 left-0 right-0">
@@ -24,7 +22,7 @@
     </div>
 </div>
 
-<!-- <p-dialog [modal]="true" [(visible)]="display" [style]="{width: '80vw', height: '80vh'}">
+<p-dialog [modal]="true" [(visible)]="display" [style]="{width: '80vw', height: '80vh'}">
     <ng-template #header>
         <h3>Resultado</h3>
     </ng-template>
@@ -34,4 +32,4 @@
             <app-image-selector-wrapper *ngIf="!loading" [images]="stickers"></app-image-selector-wrapper>
         </div>
     </ng-template>
-</p-dialog> -->
+</p-dialog>

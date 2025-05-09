@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component } from '@angular/core';
+import { ChangeDetectorRef, Component, Input } from '@angular/core';
 import { UploadComponent } from '../upload/upload.component';
 import { ProgressBarModule } from 'primeng/progressbar';
 import { CommonModule } from '@angular/common';
@@ -7,11 +7,14 @@ import { Image } from '../../models/image.model';
 
 @Component({
   selector: 'app-image-container',
-  imports: [UploadComponent, ProgressBarModule, CommonModule],
+  standalone: true,
+  imports: [CommonModule, UploadComponent, ProgressBarModule],
   templateUrl: './image-container.component.html',
   styleUrl: './image-container.component.scss'
 })
 export class ImageContainerComponent {
+
+  @Input() isVideo: boolean = false;
   currentBase64: string = '';
   loading: boolean = false;
 
