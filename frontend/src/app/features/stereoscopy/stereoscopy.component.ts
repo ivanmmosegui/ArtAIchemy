@@ -20,13 +20,29 @@ import { ImageService } from '../../services/image.service';
 import { StereoscopyForm } from '../../api/types';
 import { ProgressSpinnerModule } from 'primeng/progressspinner';
 import { ImageSelectorWrapperComponent } from "../../components/image-selector-wrapper/image-selector-wrapper.component";
+import { Observable } from 'rxjs';
+import { ResultsDialogComponent } from '../../components/results-dialog/results-dialog.component';
 
 @Component({
   selector: 'app-stereoscopy',
-  imports: [SplitterModule, ProgressSpinnerModule, DialogModule, InputGroupModule, InputGroupAddonModule, 
-    StepperModule, SelectButtonModule, SelectModule, CommonModule, ReactiveFormsModule, CheckboxModule, 
-    InputTextModule, ButtonModule, InputNumberModule, ColorPickerModule, SliderModule, ImageContainerComponent, 
-    ImageSelectorWrapperComponent],
+  imports: [
+    SplitterModule, 
+    InputGroupModule, 
+    InputGroupAddonModule, 
+    StepperModule, 
+    SelectButtonModule, 
+    SelectModule, 
+    CommonModule, 
+    ReactiveFormsModule, 
+    CheckboxModule, 
+    InputTextModule, 
+    ButtonModule, 
+    InputNumberModule, 
+    ColorPickerModule, 
+    SliderModule, 
+    ImageContainerComponent,
+    ResultsDialogComponent
+  ],
   templateUrl: './stereoscopy.component.html',
   styleUrl: './stereoscopy.component.scss'
 })
@@ -36,8 +52,7 @@ export class StereoscopyComponent {
   @ViewChild('imageContainer2') imageContainer2!: ImageContainerComponent;
 
   previewDialogVisible: boolean = false;
-  loadingResults: boolean = false;
-  resultBase64: string = '';
+  serviceCall: Observable<any> | null = null;
 
   readonly GIF_FILETYPE_VALUE = 'wiggle-gif';
   readonly GIF_FORMAT_VALUE = 'gif';
@@ -192,16 +207,15 @@ export class StereoscopyComponent {
   showPreviewDialog(show: boolean) {
     if (show) {
       this.previewDialogVisible = true;
-      this.loadingResults = true;
       const stereoscopyForm = this.createStereoscopyForm(this.form.value);
-      this.imageService.generateStereoscopy(this.imageContainer1.currentBase64, this.imageContainer2.currentBase64, stereoscopyForm).pipe(first()).subscribe((response) => {
-        this.loadingResults = false;
-        this.resultBase64 = response.base64;
-      });
-    }
-    else {
+      this.serviceCall = this.imageService.generateStereoscopy(
+        this.imageContainer1.currentBase64, 
+        this.imageContainer2.currentBase64, 
+        stereoscopyForm
+      );
+    } else {
       this.previewDialogVisible = false;
-      this.resultBase64 = '';
+      this.serviceCall = null;
     }
   }
 

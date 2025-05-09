@@ -27,18 +27,12 @@
     </div>
   </div>
 
-<p-dialog [modal]="true" [(visible)]="previewDialogVisible" [style]="{width: '80vw', height: '80vh'}" styleClass="rounded-lg shadow-2xl">
-    <ng-template #header>
-        <h3 class="text-lg font-medium text-gradient">Resultado</h3>
-    </ng-template>
-    <ng-template #content>
-        <div class="flex justify-center items-center w-full h-full bg-slate-50/30 rounded-lg">
-            <p-progress-spinner *ngIf="loadingResults" strokeWidth="8" fill="transparent" animationDuration=".5s" [style]="{ width: '50px', height: '50px' }" />
-            <app-image-selector-wrapper *ngIf="!loadingResults" [images]="[resultBase64]" [fileType]="resultFileType"></app-image-selector-wrapper>
-        </div>
-    </ng-template>
-    <ng-template #footer>
-        <p-button label="Cancelar" severity="secondary" (click)="showPreviewDialog(false)" />
-        <p-button label="Confirmar" styleClass="bg-gradient-to-r from-blue-500 to-emerald-500 border-none" (click)="showPreviewDialog(false)" />
-    </ng-template>
-</p-dialog>
+<app-results-dialog
+  [(visible)]="previewDialogVisible"
+  [executeService]="serviceCall"
+  [fileType]="resultFileType"
+  dialogTitle="Resultado de la Animación"
+  width="80vw"
+  height="80vh"
+  (resultGenerated)="serviceCall = null">
+</app-results-dialog>

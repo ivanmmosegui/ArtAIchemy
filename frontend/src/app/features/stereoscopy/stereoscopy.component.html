@@ -2,11 +2,9 @@
     <ng-template #panel>
         <p-splitter layout="vertical" [panelSizes]="[50, 50]">
             <ng-template #panel>
-                <!-- <div class="flex items-center justify-center h-full">Panel 1</div> -->
                 <app-image-container class="w-full" #imageContainer1/>
             </ng-template>
             <ng-template #panel>
-                <!-- <div class="flex items-center justify-center h-full">Panel 1</div> -->
                 <app-image-container class="w-full" #imageContainer2/>
             </ng-template>
         </p-splitter>
@@ -201,19 +199,12 @@
     </ng-template>
 </p-splitter>
 
-<p-dialog [modal]="true" [(visible)]="previewDialogVisible" [style]="{width: '80vw', height: '80vh'}">
-    <ng-template #header>
-        <h3>Resultado</h3>
-    </ng-template>
-    <ng-template #content>
-        <div class="flex justify-center items-center w-full h-full">
-            <p-progress-spinner *ngIf="loadingResults" strokeWidth="8" fill="transparent" animationDuration=".5s" [style]="{ width: '50px', height: '50px' }" />
-            <!-- <img *ngIf="!loadingResults" [src]="resultBase64" alt="Preview" class="w-full h-full max-w-[80vw] max-h-[65vh] object-contain" /> -->
-            <app-image-selector-wrapper *ngIf="!loadingResults" [images]="[resultBase64]" [fileType]="finalStepGroup.value.outputFormat"></app-image-selector-wrapper>
-        </div>
-    </ng-template>
-    <ng-template #footer>
-        <p-button label="Cancelar" severity="secondary" (click)="showPreviewDialog(false)" />
-        <p-button label="Confirmar" (click)="showPreviewDialog(false)" />
-    </ng-template>
-</p-dialog>
+<app-results-dialog
+    [(visible)]="previewDialogVisible"
+    [executeService]="serviceCall"
+    dialogTitle="Estereograma generado"
+    [fileType]="finalStepGroup.value.outputFormat"
+    width="80vw"
+    height="80vh"
+    (resultGenerated)="serviceCall = null">
+</app-results-dialog>
