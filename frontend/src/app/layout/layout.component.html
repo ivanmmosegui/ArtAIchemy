@@ -1,7 +1,7 @@
 <div class="flex">
-  <main class="h-full flex flex-col justify-start items-stretch m-0 min-h-[100vh] overflow-hidden flex-grow order-2 flex-[0_1_85%]">
+  <main class="h-full flex flex-col justify-start items-stretch m-0 max-h-[100vh] min-h-[100vh] overflow-hidden flex-grow order-2 flex-[0_1_85%]">
     <app-header class="flex-grow-0 flex-shrink-0 basis-1/8 border-b border-white/20"></app-header>
-    <article class="flex max-h-[100vh] p-10 justify-center items-center flex-grow flex-shrink basis-7/8 overflow-y-auto">
+    <article class="flex flex-col max-h-[100vh] p-10 justify-center items-center flex-grow flex-shrink basis-7/8 overflow-y-auto">
       <router-outlet></router-outlet>
     </article>
   </main>

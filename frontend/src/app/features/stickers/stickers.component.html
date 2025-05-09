@@ -1,26 +1,30 @@
-<p-panel>
+<div class="absolute flex flex-col items-center justify-center bg-white w-full h-full">
     <app-file-upload *ngIf="!imageBase64"
         (onUploadSuccess)="loadImage($event.imageBase64)">
     </app-file-upload>
-    <div *ngIf="imageBase64" class="flex justify-center w-full h-[80%] ">
-        <app-canvas #canvas [imageBase64]="imageBase64"></app-canvas>
-        <div class="absolute">
-            <p-dock [model]="items" position="top">
-            <ng-template #item let-item>
-                <p-button [icon]="item.icon" aria-label="item.label" />
-            </ng-template>
-            </p-dock>
+    
+    <!-- Grid layout with improved proportions - 9/10 for canvas, 1/10 for buttons -->
+    <div *ngIf="imageBase64" class="grid grid-rows-10 w-full h-full">
+        <!-- Canvas area: 9/10 of height -->
+        <div class="row-span-9 relative flex justify-center items-center overflow-hidden">
+            <app-canvas #canvas [imageBase64]="imageBase64"></app-canvas>
+            <div class="absolute top-0 left-0 right-0">
+                <p-dock [model]="items" position="top">
+                <ng-template #item let-item>
+                    <p-button [icon]="item.icon" aria-label="item.label" />
+                </ng-template>
+                </p-dock>
+            </div>
         </div>
-    </div>
-    <ng-template  #footer>
-        <div *ngIf="imageBase64" class="flex justify-end gap-2 p-2">
+        
+        <!-- Button area: 1/10 of height -->
+        <div class="row-span-1 flex items-center justify-end gap-2 p-2">
             <p-button label="Generar" (click)="generateStickers(); display = true" />
         </div>
-    </ng-template>
-</p-panel>
+    </div>
+</div>
 
-
-<p-dialog [modal]="true" [(visible)]="display" [style]="{width: '80vw', height: '80vh'}">
+<!-- <p-dialog [modal]="true" [(visible)]="display" [style]="{width: '80vw', height: '80vh'}">
     <ng-template #header>
         <h3>Resultado</h3>
     </ng-template>
@@ -30,4 +34,4 @@
             <app-image-selector-wrapper *ngIf="!loading" [images]="stickers"></app-image-selector-wrapper>
         </div>
     </ng-template>
-</p-dialog>
+</p-dialog> -->

@@ -42,6 +42,11 @@ export class ImageService {
     const payload = { mainImage: image, pairImage: pairImage, ...stereoscopyDto };
     return this.http.post<ImageResponse>(ApiRoutes.stereoscopy(), payload);
   }
+
+  generatePortraitAnimation(image: string, video: string): Observable<ImageResponse> {
+    const payload = { mainImage: image, animationVideo: video };
+    return this.http.post<ImageResponse>(ApiRoutes.portraitAnimation(), payload);
+  }
   
 
   pingBackend(): Observable<{ message: string }> {

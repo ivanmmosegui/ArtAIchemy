@@ -2,11 +2,12 @@ import { Component, Input, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FeaturesDataService, FeatureContent } from '../../shared/data/features-data.service';
 import { ColorPaletteService, GradientPair } from '../../shared/data/color-palette.service';
+import { RouterModule } from '@angular/router';
 
 @Component({
   selector: 'app-feature-section',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, RouterModule],
   templateUrl: './feature-section.component.html',
   styleUrl: './feature-section.component.scss'
 })

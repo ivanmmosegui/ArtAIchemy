@@ -36,10 +36,10 @@ export const routes: Routes = [
           loadComponent: () => import('./features/stereoscopy/stereoscopy.component').then(m => m.StereoscopyComponent),
           data: { title: 'Estereoscopia' }
         },
-        // {
-        //   path: 'animar-retratos',
-        //   loadComponent: () => import('./features/animar-retratos/animar-retratos.component').then(m => m.AnimarRetratosComponent)
-        // },
+        {
+          path: 'animar-retratos',
+          loadComponent: () => import('./features/portrait-animation/portrait-animation.component').then(m => m.PortraitAnimationComponent)
+        },
         { path: '', redirectTo: 'editor', pathMatch: 'full' }
       ]
     },
