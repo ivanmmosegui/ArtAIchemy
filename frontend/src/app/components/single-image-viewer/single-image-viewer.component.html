@@ -1,12 +1,21 @@
 <div class="flex flex-col items-center p-6 space-y-4">
     <img
-      [src]="image.base64"
+      *ngIf="! isVideo"
+      [src]="file.base64"
       class="rounded-2xl shadow-xl max-w-xl object-contain"
-      alt="Imagen"
+      [alt]="'Imagen ' + filename"
     />
+    <video
+      *ngIf="isVideo"
+      [src]="file.base64"
+      class="rounded-2xl shadow-xl max-w-xl object-contain"
+      [title]="'Video ' + filename"
+      controls autoplay loop
+      controlsList="nodownload"
+    ></video>
 
     <input
-      [(ngModel)]="imageName"
+      [(ngModel)]="filename"
       type="text"
       placeholder="Nombre del archivo"
       class="border rounded-xl px-4 py-2 text-center w-64 shadow"
@@ -14,9 +23,9 @@
   
     <button
       class="bg-blue-600 text-white px-6 py-2 rounded-xl hover:bg-blue-700 transition-all"
-      (click)="downloadImage()"
+      (click)="downloadFile()"
     >
-      Descargar imagen
+      Descargar archivo
     </button>
 </div>
   

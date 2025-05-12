@@ -1,5 +1,5 @@
 import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
-import { ImagePickerComponent, PickableImage } from '../image-picker/image-picker.component';
+import { ImagePickerComponent, PickableFile } from '../image-picker/image-picker.component';
 import { SingleImageViewerComponent } from '../single-image-viewer/single-image-viewer.component';
 import { CommonModule } from '@angular/common';
 
@@ -18,21 +18,22 @@ export enum ResultFileType {
 })
 export class ImageSelectorWrapperComponent implements OnChanges {
   
-  @Input() images: string[] = [];
+  @Input() files: string[] = [];
   @Input() fileType: ResultFileType = ResultFileType.PNG;
-  mappedImages: PickableImage[] = []; // Adjust type as needed
+  mappedFiles: PickableFile[] = []; // Adjust type as needed
 
   ngOnChanges(changes: SimpleChanges): void {
-    if (changes['images'] && changes['images'].currentValue) {
-      this.mappedImages = this.images.map((imageBase64, index) => ({
-        id: `img-${index}`,
+    if (changes['files'] && changes['files'].currentValue) {
+      console.log('Archivos recibidos:', changes['files'].currentValue);
+      this.mappedFiles = this.files.map((imageBase64, index) => ({
+        id: `file-${index}`,
         base64: imageBase64,
         selected: false 
       }));
     }
   }
 
-  onPickConfirmed(pickedImages: PickableImage[]) {
+  onPickConfirmed(pickedImages: PickableFile[]) {
     console.log('Imágenes seleccionadas:', pickedImages);
     
   }

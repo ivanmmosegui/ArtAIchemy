@@ -1,17 +1,25 @@
 <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 p-4 basis-[90%]">
     <div
-      *ngFor="let img of images"
+      *ngFor="let file of files"
       class="flex flex-col justify-between pb-4 gap-2 relative rounded-xl border-2 border-primary-500 hover:shadow-2xl hover:shadow-primary-700 transition-all cursor-pointer"
-      (click)="pickImage(img)"
+      (click)="pickFile(file)"
     >
-      <img
-      [src]="img.base64"
-      alt="Imagen"
+      <img 
+      [src]="file.base64"
+      title="Video"
       class="basis-[50%] p-8 border-b border-primary-500 rounded-t-xl"
       />
+      <!-- <video
+      *ngIf="file.isVideo"
+      [src]="file.base64"
+      [title]="'Video ' + (file.name || 'desconocido')"
+      class="basis-[50%] p-8 border-b border-primary-500 rounded-t-xl"
+      controls autoplay loop
+      controlsList="nodownload"
+      ></video> -->
   
       <div
-        *ngIf="img.selected"
+        *ngIf="file.selected"
         class="absolute inset-0 bg-blue-600/60 flex items-center justify-center"
       >
         <svg
@@ -30,7 +38,7 @@
       </div>
 
       <input
-      [(ngModel)]="img.name"
+      [(ngModel)]="file.name"
       (click)="$event.stopPropagation()"
       type="text"
       placeholder="Nombre de archivo"
@@ -39,7 +47,7 @@
   
       <button
         class="w-[90%] mx-auto px-3 py-2 bg-primary-500 hover:bg-primary-700 text-primary-50 rounded"
-        (click)="downloadPickedImage(img); $event.stopPropagation()"
+        (click)="downloadPickedFile(file); $event.stopPropagation()"
       >
         Descargar
       </button>
@@ -51,7 +59,7 @@
       class="px-4 bg-primary-500 text-white rounded-xl hover:bg-primary-700 transition-all"
       (click)="downloadPick()"
     >
-      Descargar seleccionadas
+      Descargar seleccionados
     </button>
     <!-- <button
         class="px-4 bg-blue-600 text-white rounded-xl hover:bg-blue-700 transition-all"

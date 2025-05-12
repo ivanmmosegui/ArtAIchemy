@@ -1,7 +1,7 @@
 <p-dialog [modal]="true" [(visible)]="visible" [style]="{width: width, height: height}" [header]="dialogTitle" (onHide)="closeDialog()">
     <div class="dialog-content">
         <p-progressSpinner *ngIf="loading" strokeWidth="8" fill="transparent" animationDuration=".5s" [style]="{ width: '50px', height: '50px' }" />
-        <app-image-selector-wrapper *ngIf="!loading && resultBase64List.length > 0" [images]="resultBase64List" [fileType]="fileType"></app-image-selector-wrapper>
+        <app-image-selector-wrapper *ngIf="!loading && resultBase64List.length > 0" [files]="resultBase64List" [fileType]="fileType"></app-image-selector-wrapper>
     </div>
     <!-- <ng-template pTemplate="footer">
         <p-button label="Cancelar" severity="secondary" (onClick)="closeDialog()" />

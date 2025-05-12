@@ -43,6 +43,7 @@ export class ResultsDialogComponent {
           
           if (response.base64) {
             // Single image response
+            console.log("hi");
             this.resultBase64List = [response.base64];
             this.resultGenerated.emit(response.base64);
           } else if (response.base64List && response.base64List.length > 0) {

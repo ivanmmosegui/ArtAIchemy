@@ -12,11 +12,11 @@ export interface StickersRequest extends BaseImageRequest {
     redPoints: number[][];
 }
 
-export interface ImageResponse {
+export interface FileResponse {
     base64: string;
 }
 
-export interface ImageListResponse {
+export interface FileListResponse {
     base64List: string[];
 }
 

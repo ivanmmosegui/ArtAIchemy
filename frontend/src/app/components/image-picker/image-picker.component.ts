@@ -4,11 +4,12 @@ import { FormsModule } from '@angular/forms';
 import JSZip from 'jszip';
 import { saveAs } from 'file-saver';
 
-export interface PickableImage {
+export interface PickableFile {
   id: string;
   base64: string;
   selected: boolean;
   name?: string;
+  isVideo?: boolean;
 }
 
 @Component({
@@ -19,37 +20,39 @@ export interface PickableImage {
 })
 export class ImagePickerComponent {
 
-    @Input() images: PickableImage[] = [];
+    @Input() files: PickableFile[] = [];
     @Input() fileType: string = "";
-    @Output() confirmedSelection = new EventEmitter<PickableImage[]>();
+    @Output() confirmedSelection = new EventEmitter<PickableFile[]>();
   
-    pickImage(img: PickableImage): void {
+    pickFile(img: PickableFile): void {
       img.selected = !img.selected;
     }
   
     confirmPick(): void {
-      const selectedImages = this.images.filter((img) => img.selected);
+      const selectedImages = this.files.filter((img) => img.selected);
       this.confirmedSelection.emit(selectedImages);
     }
     
     async downloadPick() {
       const zip = new JSZip();
-      const seleccionadas = this.images.filter(img => img.selected);
+      const seleccionadas = this.files.filter(img => img.selected);
   
       seleccionadas.forEach((img, index) => {
-        const base64Data = img.base64.replace(/^data:image\/\w+;base64,/, '');
-        const nombre = (img.name?.trim() || img.id || `img-${index}`) + '.' + this.fileType;
-        zip.file(nombre, base64Data, { base64: true });
+        // const prefixFileType = img.isVideo ? 'video' : 'image';
+        // const prefixAlias = img.isVideo ? 'mp4' : 'img';
+        const base64Data = img.base64.replace(new RegExp(`^data:image\/\\w+;base64,`), '');
+        const filename = (img.name?.trim() || img.id || `image-${index}`) + '.' + this.fileType;
+        zip.file(filename, base64Data, { base64: true });
       });
   
       const blob = await zip.generateAsync({ type: 'blob' });
       saveAs(blob, 'imagenes_seleccionadas.zip');
     }
   
-    downloadPickedImage(img: PickableImage) {
-      const name = img.name?.trim() || img.id;
+    downloadPickedFile(file: PickableFile) {
+      const name = file.name?.trim() || file.id;
       const link = document.createElement('a');
-      link.href = img.base64;
+      link.href = file.base64;
       link.download = `${name}.${this.fileType}`;
       link.click();
     }

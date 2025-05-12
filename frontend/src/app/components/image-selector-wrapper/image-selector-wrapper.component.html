@@ -1,10 +1,10 @@
-<ng-container *ngIf="images.length > 1; else singleResultView">
+<ng-container *ngIf="files.length > 1; else singleResultView">
     <app-image-picker
-        [images]="mappedImages" [fileType]="fileType"></app-image-picker>
+        [files]="mappedFiles" [fileType]="fileType"></app-image-picker>
        <!--  (seleccionConfirmada)="onPickConfirmed($event)"
     </app-image-picker> -->
 </ng-container>
 
 <ng-template #singleResultView>
-    <app-single-image-viewer [image]="mappedImages[0]" [fileType]="fileType"></app-single-image-viewer>
+    <app-single-image-viewer [file]="mappedFiles[0]" [fileType]="fileType"></app-single-image-viewer>
 </ng-template>
