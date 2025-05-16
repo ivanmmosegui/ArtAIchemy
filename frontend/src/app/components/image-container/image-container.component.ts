@@ -4,11 +4,12 @@ import { ProgressBarModule } from 'primeng/progressbar';
 import { CommonModule } from '@angular/common';
 import { finalize, Observable } from 'rxjs';
 import { Image } from '../../models/image.model';
+import { ButtonModule } from 'primeng/button';
 
 @Component({
   selector: 'app-image-container',
   standalone: true,
-  imports: [CommonModule, UploadComponent, ProgressBarModule],
+  imports: [CommonModule, UploadComponent, ProgressBarModule, ButtonModule],
   templateUrl: './image-container.component.html',
   styleUrl: './image-container.component.scss'
 })
@@ -27,6 +28,11 @@ export class ImageContainerComponent {
 
   getImage(): string {
     return this.currentBase64; 
+  }
+
+  clearImage() {
+    this.currentBase64 = '';
+    this.cdr.detectChanges(); 
   }
 
   updateImage(imageLoader: (...args: any[]) => Observable<Image>, ...args: any[]): void {
