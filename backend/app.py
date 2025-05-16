@@ -1,13 +1,19 @@
 from flask import Flask, jsonify, request
 from flask_cors import CORS
-from options.stereo import generate_stereo
-from options.stickers import stickers
-from options.nst import apply_nst
-from options.upscaling import apply_upscaling
-from options.bg_removing import bg_remove
-from options.portrait_animation import portrait_animation
+from options.stereo import StereoscopyGenerator
+from options.stickers import StickerGenerator
+from options.nst import StyleTransfer
+from options.upscaling import ImageUpscaler
+from options.bg_removing import remove
+from options.portrait_animation import PortraitAnimator
 import os
 import base64
+import logging
+
+# Logger básico
+logging.basicConfig(level=logging.INFO, 
+                    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s')
+logger = logging.getLogger(__name__)
 
 app = Flask(__name__)
 CORS(app)
@@ -16,6 +22,19 @@ MAIN_IMAGE_NAME = 'mainImage'
 NST_IMAGE_NAME = 'styleImage'
 STEREOSCOPY_IMAGE_NAME = 'pairImage'
 PORTRAIT_ANIMATION_VIDEO = 'animationVideo'
+
+# Inicializar modulos
+logger.info("Initializing AI models...")
+try:
+    stereo_generator = StereoscopyGenerator()
+    sticker_generator = StickerGenerator()
+    style_transfer = StyleTransfer()
+    upscaler = ImageUpscaler()
+    portrait_animator = PortraitAnimator()
+    logger.info("All models initialized successfully")
+except Exception as e:
+    logger.error(f"Error initializing models: {str(e)}")
+    raise
 
 @app.route('/api/data')
 def get_data():
@@ -27,10 +46,13 @@ def api_bg_remove():
     if not data or MAIN_IMAGE_NAME not in data:
         return jsonify({'error': 'No image data provided'}), 400
 
-    main_image_base64 = data[MAIN_IMAGE_NAME].split(",")[1]
-    result = bg_remove(main_image_base64)
-    return jsonify({'base64': data[MAIN_IMAGE_NAME].split(",")[0] + "," + result})
-
+    try:
+        main_image_base64 = data[MAIN_IMAGE_NAME].split(",")[1]
+        result = remove(main_image_base64)
+        return jsonify({'base64': data[MAIN_IMAGE_NAME].split(",")[0] + "," + result})
+    except Exception as e:
+        logger.error(f"Error in background removal: {str(e)}")
+        return jsonify({'error': f'Background removal failed: {str(e)}'}), 500
 
 @app.route('/api/nst', methods=['POST'])
 def api_nst():
@@ -38,22 +60,28 @@ def api_nst():
     if not data or MAIN_IMAGE_NAME not in data or NST_IMAGE_NAME not in data:
         return jsonify({'error': 'No image data provided'}), 400
 
-    main_image_base64 = data[MAIN_IMAGE_NAME].split(",")[1]
-    style_image_base64 = data[NST_IMAGE_NAME].split(",")[1]
-    result = apply_nst(main_image_base64, style_image_base64)
-    return jsonify({'base64': data[MAIN_IMAGE_NAME].split(",")[0] + "," + result})
+    try:
+        main_image_base64 = data[MAIN_IMAGE_NAME].split(",")[1]
+        style_image_base64 = data[NST_IMAGE_NAME].split(",")[1]
+        result = style_transfer.apply_style(main_image_base64, style_image_base64)
+        return jsonify({'base64': data[MAIN_IMAGE_NAME].split(",")[0] + "," + result})
+    except Exception as e:
+        logger.error(f"Error in neural style transfer: {str(e)}")
+        return jsonify({'error': f'Style transfer failed: {str(e)}'}), 500
 
+# @app.route('/api/ups', methods=['POST'])
+# def api_upscaling():
+#     data = request.get_json()
+#     if not data or MAIN_IMAGE_NAME not in data:
+#         return jsonify({'error': 'No image data provided'}), 400
 
-@app.route('/api/ups', methods=['POST'])
-def api_upscaling():
-    data = request.get_json()
-    if not data or MAIN_IMAGE_NAME not in data:
-        return jsonify({'error': 'No image data provided'}), 400
-
-    main_image_base64 = data[MAIN_IMAGE_NAME].split(",")[1]
-    result = apply_upscaling(main_image_base64)
-    return jsonify({'base64': data[MAIN_IMAGE_NAME].split(",")[0] + "," + result})
-
+#     try:
+#         main_image_base64 = data[MAIN_IMAGE_NAME].split(",")[1]
+#         result = upscaler.upscale(main_image_base64)
+#         return jsonify({'base64': data[MAIN_IMAGE_NAME].split(",")[0] + "," + result})
+#     except Exception as e:
+#         logger.error(f"Error in image upscaling: {str(e)}")
+#         return jsonify({'error': f'Image upscaling failed: {str(e)}'}), 500
 
 @app.route('/api/stickers', methods=['POST'])
 def api_stickers():
@@ -61,9 +89,13 @@ def api_stickers():
     if not data or MAIN_IMAGE_NAME not in data or 'boxes' not in data or 'greenPoints' not in data or 'redPoints' not in data:
         return jsonify({'error': 'Invalid data provided'}), 400
 
-    main_image_base64 = data[MAIN_IMAGE_NAME].split(",")[1]
-    result = stickers(main_image_base64, data['boxes'], data['greenPoints'], data['redPoints'])
-    return jsonify({'base64List': list(map(lambda x: "data:image/png;base64" + "," + x, result))})
+    try:
+        main_image_base64 = data[MAIN_IMAGE_NAME].split(",")[1]
+        result = sticker_generator.generate_stickers(main_image_base64, data['boxes'], data['greenPoints'], data['redPoints'])
+        return jsonify({'base64List': list(map(lambda x: "data:image/png;base64" + "," + x, result))})
+    except Exception as e:
+        logger.error(f"Error in sticker generation: {str(e)}")
+        return jsonify({'error': f'Sticker generation failed: {str(e)}'}), 500
 
 @app.route('/api/stereoscopy', methods=['POST'])
 def api_stereoscopy():
@@ -71,13 +103,17 @@ def api_stereoscopy():
     if not data or MAIN_IMAGE_NAME not in data or STEREOSCOPY_IMAGE_NAME not in data:
         return jsonify({'error': 'No image data provided'}), 400
 
-    main_image_base64 = data[MAIN_IMAGE_NAME].split(",")[1]
-    pair_image_base64 = data[STEREOSCOPY_IMAGE_NAME].split(",")[1]
-    settings = {key: value for key, value in data.items() if key != MAIN_IMAGE_NAME}
+    try:
+        main_image_base64 = data[MAIN_IMAGE_NAME].split(",")[1]
+        pair_image_base64 = data[STEREOSCOPY_IMAGE_NAME].split(",")[1]
+        settings = {key: value for key, value in data.items() if key != MAIN_IMAGE_NAME and key != STEREOSCOPY_IMAGE_NAME}
 
-    result = generate_stereo(main_image_base64, pair_image_base64, settings)
-    prefix = "data:image/gif;base64" if settings.get("fileType") == "wiggle-gif" else data[MAIN_IMAGE_NAME].split(",")[0]
-    return jsonify({'base64': prefix + "," + result})
+        result = stereo_generator.generate_stereo(main_image_base64, pair_image_base64, settings)
+        prefix = "data:image/gif;base64" if settings.get("fileType") == "wiggle-gif" else data[MAIN_IMAGE_NAME].split(",")[0]
+        return jsonify({'base64': prefix + "," + result})
+    except Exception as e:
+        logger.error(f"Error in stereoscopy generation: {str(e)}")
+        return jsonify({'error': f'Stereoscopy generation failed: {str(e)}'}), 500
 
 @app.route('/api/portrait_animation', methods=['POST'])
 def api_portrait_animation():
@@ -85,30 +121,36 @@ def api_portrait_animation():
     if not data or MAIN_IMAGE_NAME not in data or PORTRAIT_ANIMATION_VIDEO not in data:
         return jsonify({'error': 'No image or video data provided'}), 400
 
-    main_image_base64 = data[MAIN_IMAGE_NAME].split(",")[1]
-    animation_video_base64 = data[PORTRAIT_ANIMATION_VIDEO].split(",")[1]
+    try:
+        main_image_base64 = data[MAIN_IMAGE_NAME].split(",")[1]
+        animation_video_base64 = data[PORTRAIT_ANIMATION_VIDEO].split(",")[1]
 
-    result = portrait_animation(main_image_base64, animation_video_base64)
-    if not result:
-        return jsonify({'error': 'Failed to generate animated portrait'}), 500
-        
-    return jsonify({'base64': data[PORTRAIT_ANIMATION_VIDEO].split(",")[0] + "," + result})
+        result = portrait_animator.animate(main_image_base64, animation_video_base64)
+        if not result:
+            return jsonify({'error': 'Failed to generate animated portrait'}), 500
+            
+        return jsonify({'base64': data[PORTRAIT_ANIMATION_VIDEO].split(",")[0] + "," + result})
+    except Exception as e:
+        logger.error(f"Error in portrait animation: {str(e)}")
+        return jsonify({'error': f'Portrait animation failed: {str(e)}'}), 500
 
 def main(option):
+    """Legacy test function"""
     images = load_images_from_folder('images')
     if (option == "nst"):
-        apply_nst(images["Hedgehog.jpg"], images["Kandinsky.jpg"])
+        style_transfer.apply_style(images["Hedgehog.jpg"], images["Kandinsky.jpg"])
     elif (option == "ups"):
-        apply_upscaling(images["hand.jpg"])
+        upscaler.upscale(images["hand.jpg"])
     elif (option == "bg_remove"):
-        bg_remove(images["Hedgehog.jpg"])
+        remove(images["Hedgehog.jpg"])
     elif (option == "stickers"):
-        stickers(images["Hedgehog.jpg"])
+        sticker_generator.generate_stickers(images["Hedgehog.jpg"], [], [], [])
     elif (option == "stereoscopy"):
-        generate_stereo(images["Hedgehog.jpg"])
+        stereo_generator.generate_stereo(images["Hedgehog.jpg"], images["Hedgehog.jpg"], {})
 
 
 def load_images_from_folder(folder):
+    """Utility function to load test images"""
     images = {}
     for filename in os.listdir(folder):
         if filename.endswith((".jpg", ".png")):
@@ -116,5 +158,9 @@ def load_images_from_folder(folder):
     return images
 
 if __name__ == '__main__':
+    # Desarrollo
     app.run(debug=True, port=5000)
+    # # Produccion
+    # app.run(host='0.0.0.0', port=int(os.environ.get('PORT', 5000)), debug=False)
+    # # Testing: 
     # main("stereoscopy")

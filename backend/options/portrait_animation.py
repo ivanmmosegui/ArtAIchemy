@@ -7,186 +7,205 @@ from pathlib import Path
 import uuid
 import cv2
 import numpy as np
+import sys
 
-def portrait_animation(main_image_base64, animation_video_base64):
-    """
-    Use LivePortrait to animate a portrait image with a driving video
-    
-    Args:
-        main_image_base64 (str): Base64 encoded string of the portrait image
-        animation_video_base64 (str): Base64 encoded string of the driving video
-    
-    Returns:
-        str: Base64 encoded string of the animated video result
-    """
-    # Create temporary directory to store files
-    temp_dir = tempfile.mkdtemp()
-    
-    try:
-        # Save base64 image to a temporary file
-        image_path = os.path.join(temp_dir, f"source_{uuid.uuid4()}.jpg")
-        with open(image_path, "wb") as img_file:
-            img_file.write(base64.b64decode(main_image_base64))
+
+class PortraitAnimator:
+    def __init__(self):
+        # Inicializar rutas y configuraciones al crear el objeto
+        print("Inicializando PortraitAnimator...")
+        self.setup_paths()
+        print("PortraitAnimator inicializado")
         
-        # Save base64 video to a temporary file
-        video_path = os.path.join(temp_dir, f"driving_{uuid.uuid4()}.mp4")
-        with open(video_path, "wb") as video_file:
-            video_file.write(base64.b64decode(animation_video_base64))
+    def setup_paths(self):
+        # Configurar rutas al directorio LivePortrait y modelos
         
-        # Output path for the animated result
-        output_dir = os.path.join(temp_dir, "animations")
-        os.makedirs(output_dir, exist_ok=True)
-        
-        # Get the path to the LivePortrait directory
+        # Obtener directorio base (carpeta backend)
         current_dir = os.path.dirname(os.path.abspath(__file__))
-        liveportrait_dir = os.path.join(current_dir, "..", "LivePortrait")
+        base_dir = os.path.abspath(os.path.join(current_dir, os.pardir))
         
-        # Get the path to the virtual environment
-        venv_dir = os.path.join(current_dir, "..", "venv_artaichemy")
+        # Configurar rutas
+        self.liveportrait_dir = os.path.join(base_dir, "LivePortrait")
+        self.venv_dir = os.path.join(base_dir, "venv_artaichemy")
+        self.liveportrait_script = os.path.join(self.liveportrait_dir, "inference.py")
+        self.ffmpeg_dir = os.path.join(self.liveportrait_dir, "ffmpeg")
+        self.ffmpeg_exe = os.path.join(self.ffmpeg_dir, "ffmpeg.exe")
+        self.ffprobe_exe = os.path.join(self.ffmpeg_dir, "ffprobe.exe")
         
-        # Create ffmpeg directory if it doesn't exist
-        ffmpeg_dir = os.path.join(liveportrait_dir, "ffmpeg")
-        if not os.path.exists(ffmpeg_dir):
-            os.makedirs(ffmpeg_dir, exist_ok=True)
-            
-        # Copy ffmpeg executables to the ffmpeg directory if they don't exist there
-        ffmpeg_exe = os.path.join(ffmpeg_dir, "ffmpeg.exe")
-        ffprobe_exe = os.path.join(ffmpeg_dir, "ffprobe.exe")
+        # Verificar rutas
+        if not os.path.exists(self.liveportrait_dir):
+            print(f"Advertencia: Directorio LivePortrait no encontrado en {self.liveportrait_dir}")
         
-        if not os.path.exists(ffmpeg_exe):
-            source_ffmpeg = os.path.join(liveportrait_dir, "ffmpeg.exe")
-            if os.path.exists(source_ffmpeg):
-                shutil.copy2(source_ffmpeg, ffmpeg_exe)
+        if not os.path.exists(self.liveportrait_script):
+            print(f"Advertencia: Script de inferencia LivePortrait no encontrado en {self.liveportrait_script}")
         
-        if not os.path.exists(ffprobe_exe):
-            source_ffprobe = os.path.join(liveportrait_dir, "ffprobe.exe")
-            if os.path.exists(source_ffprobe):
-                shutil.copy2(source_ffprobe, ffprobe_exe)
-        
-        env = os.environ.copy()
-        env["PATH"] = ffmpeg_dir + os.pathsep + liveportrait_dir + os.pathsep + env.get("PATH", "")
-
-        # Add encoding variables to handle Unicode/emoji characters in Windows terminal
-        env["PYTHONIOENCODING"] = "utf-8"  # Force Python to use UTF-8 for stdout/stderr
-        env["PYTHONLEGACYWINDOWSSTDIO"] = "utf-8"  # For Windows-specific encoding issues
-        env["RICH_EMOJI"] = "0"  # Disable emoji in rich library output
-        env["NO_COLOR"] = "1"  # Disable colored output
-        
-        # Change to the LivePortrait directory to ensure proper path resolution
-        original_dir = os.getcwd()
-        os.chdir(liveportrait_dir)
-        
-        # Determine the Python interpreter path from the virtual environment
+        # Determinar la ruta del intérprete de Python
         if os.name == 'nt':  # Windows
-            python_path = os.path.join(venv_dir, "Scripts", "python.exe")
+            self.python_path = os.path.join(self.venv_dir, "Scripts", "python.exe")
         else:  # Linux/Mac
-            python_path = os.path.join(venv_dir, "bin", "python")
+            self.python_path = os.path.join(self.venv_dir, "bin", "python")
         
-        # Verify that the Python interpreter exists
-        if not os.path.exists(python_path):
-            print(f"Warning: Python interpreter not found at {python_path}, falling back to system Python")
-            python_path = "python"
+        # Verificar intérprete de Python
+        if not os.path.exists(self.python_path):
+            print(f"Advertencia: Intérprete de Python no encontrado en {self.python_path}, usando Python del sistema")
+            self.python_path = sys.executable
+    
+    def animate(self, portrait_base64, animation_video_base64):
+        # Crear directorio temporal para archivos
+        temp_dir = tempfile.mkdtemp()
         
-        # Build the command to execute LivePortrait inference using the virtual environment Python
-        cmd = [
-            python_path, 
-            "inference.py",
-            "-s", image_path,
-            "-d", video_path,
-            "--output_dir", output_dir
-        ]
-        
-        print(f"Running LivePortrait with command: {' '.join(cmd)}")
-        print(f"Using Python from: {python_path}")
-        
-        # Run with capturing detailed error information
         try:
-            process = subprocess.run(
-                cmd,
-                env=env,
-                stdout=subprocess.PIPE,
-                stderr=subprocess.PIPE,
-                text=True
-            )
+            # Guardar imagen base64 en un archivo temporal
+            image_path = os.path.join(temp_dir, f"source_{uuid.uuid4()}.jpg")
+            with open(image_path, "wb") as img_file:
+                img_file.write(base64.b64decode(portrait_base64))
             
-            # Print detailed output for debugging
-            print(f"LivePortrait return code: {process.returncode}")
-            print(f"LivePortrait stdout: {process.stdout}")
-            print(f"LivePortrait stderr: {process.stderr}")
+            # Guardar video base64 en un archivo temporal
+            video_path = os.path.join(temp_dir, f"driving_{uuid.uuid4()}.mp4")
+            with open(video_path, "wb") as video_file:
+                video_file.write(base64.b64decode(animation_video_base64))
             
-            # Raise an error if the process failed
-            if process.returncode != 0:
-                raise subprocess.CalledProcessError(process.returncode, cmd, output=process.stdout, stderr=process.stderr)
+            # Ruta de salida para el resultado animado
+            output_dir = os.path.join(temp_dir, "animations")
+            os.makedirs(output_dir, exist_ok=True)
+            
+            # Crear directorio ffmpeg si no existe
+            if not os.path.exists(self.ffmpeg_dir):
+                os.makedirs(self.ffmpeg_dir, exist_ok=True)
                 
-        except subprocess.CalledProcessError as e:
-            print(f"LivePortrait process error: {str(e)}")
-            print(f"Command output: {e.output}")
-            print(f"Command stderr: {e.stderr}")
-            raise
-        finally:
-            # Change back to the original directory
-            os.chdir(original_dir)
-        
-        # Find the output video - looking for the _concat.mp4 file which includes the side-by-side comparison
-        output_base = f"{Path(image_path).stem}--{Path(video_path).stem}"
-        output_video_path = os.path.join(output_dir, f"{output_base}_concat.mp4")
-        
-        # If concat video doesn't exist, try the regular output
-        if not os.path.exists(output_video_path):
-            output_video_path = os.path.join(output_dir, f"{output_base}.mp4")
-        
-        # Read and convert the output video to base64
-        if os.path.exists(output_video_path):
-            with open(output_video_path, "rb") as video_file:
-                video_data = video_file.read()
-                video_base64 = base64.b64encode(video_data).decode('utf-8')
-                return video_base64
-        else:
-            print(f"Output video not found at {output_video_path}")
-            # List files in output directory for debugging
-            if os.path.exists(output_dir):
-                print(f"Files in output directory: {os.listdir(output_dir)}")
+            # Copiar ejecutables ffmpeg al directorio ffmpeg si no existen
+            if not os.path.exists(self.ffmpeg_exe):
+                source_ffmpeg = os.path.join(self.liveportrait_dir, "ffmpeg.exe")
+                if os.path.exists(source_ffmpeg):
+                    shutil.copy2(source_ffmpeg, self.ffmpeg_exe)
             
-            # If no output video is found, create a fallback error message as a video
-            height, width = 400, 600
-            fps = 30
-            duration = 3  # seconds
+            if not os.path.exists(self.ffprobe_exe):
+                source_ffprobe = os.path.join(self.liveportrait_dir, "ffprobe.exe")
+                if os.path.exists(source_ffprobe):
+                    shutil.copy2(source_ffprobe, self.ffprobe_exe)
             
-            # Create a video showing the error
-            fourcc = cv2.VideoWriter_fourcc(*'mp4v')
-            error_video_path = os.path.join(temp_dir, "error.mp4")
-            video = cv2.VideoWriter(error_video_path, fourcc, fps, (width, height))
+            env = os.environ.copy()
+            env["PATH"] = self.ffmpeg_dir + os.pathsep + self.liveportrait_dir + os.pathsep + env.get("PATH", "")
+
+            # Añadir variables de codificación para manejar caracteres Unicode/emoji en la terminal de Windows
+            env["PYTHONIOENCODING"] = "utf-8"  # Forzar a Python a usar UTF-8 para stdout/stderr
+            env["PYTHONLEGACYWINDOWSSTDIO"] = "utf-8"  # Para problemas de codificación específicos de Windows
+            env["RICH_EMOJI"] = "0"  # Deshabilitar emoji en la salida de la biblioteca rich
+            env["NO_COLOR"] = "1"  # Deshabilitar salida coloreada
             
-            # Create blank frames with error text
-            for _ in range(fps * duration):
-                frame = np.zeros((height, width, 3), dtype=np.uint8)
-                cv2.putText(frame, "Error processing video", (50, height//2-40), 
-                           cv2.FONT_HERSHEY_SIMPLEX, 1, (255, 255, 255), 2)
-                cv2.putText(frame, "Check LivePortrait logs", (50, height//2+40), 
-                           cv2.FONT_HERSHEY_SIMPLEX, 1, (255, 255, 255), 2)
-                video.write(frame)
+            # Cambiar al directorio LivePortrait para asegurar la resolución correcta de rutas
+            original_dir = os.getcwd()
+            os.chdir(self.liveportrait_dir)
             
-            video.release()
+            # Construir el comando para ejecutar la inferencia de LivePortrait usando el intérprete de Python del entorno virtual
+            cmd = [
+                self.python_path, 
+                "inference.py",
+                "-s", image_path,
+                "-d", video_path,
+                "--output_dir", output_dir
+            ]
             
-            # Convert error video to base64
-            with open(error_video_path, "rb") as video_file:
-                video_data = video_file.read()
-                video_base64 = base64.b64encode(video_data).decode('utf-8')
-                return video_base64
-    
-    except Exception as e:
-        # Handle any exceptions
-        print(f"Error in portrait animation: {str(e)}")
+            print(f"Ejecutando LivePortrait con comando: {' '.join(cmd)}")
+            print(f"Usando Python desde: {self.python_path}")
+            
+            # Ejecutar capturando información detallada de errores
+            try:
+                process = subprocess.run(
+                    cmd,
+                    env=env,
+                    stdout=subprocess.PIPE,
+                    stderr=subprocess.PIPE,
+                    text=True
+                )
+                
+                # Imprimir salida detallada para depuración
+                print(f"Código de retorno de LivePortrait: {process.returncode}")
+                print(f"Salida estándar de LivePortrait: {process.stdout}")
+                print(f"Salida de error de LivePortrait: {process.stderr}")
+                
+                # Lanzar error si el proceso falló
+                if process.returncode != 0:
+                    raise subprocess.CalledProcessError(process.returncode, cmd, output=process.stdout, stderr=process.stderr)
+                    
+            except subprocess.CalledProcessError as e:
+                print(f"Error en proceso LivePortrait: {str(e)}")
+                print(f"Salida del comando: {e.output}")
+                print(f"Error del comando: {e.stderr}")
+                raise
+            finally:
+                # Volver al directorio original
+                os.chdir(original_dir)
+            
+            # Buscar el video de salida - buscando el archivo _concat.mp4 que incluye la comparación lado a lado
+            output_base = f"{Path(image_path).stem}--{Path(video_path).stem}"
+            output_video_path = os.path.join(output_dir, f"{output_base}_concat.mp4")
+            
+            # Si el video concat no existe, probar la salida regular
+            if not os.path.exists(output_video_path):
+                output_video_path = os.path.join(output_dir, f"{output_base}.mp4")
+            
+            # Leer y convertir el video de salida a base64
+            if os.path.exists(output_video_path):
+                with open(output_video_path, "rb") as video_file:
+                    video_data = video_file.read()
+                    video_base64 = base64.b64encode(video_data).decode('utf-8')
+                    return video_base64
+            else:
+                print(f"Video de salida no encontrado en {output_video_path}")
+                # Listar archivos en el directorio de salida para depuración
+                if os.path.exists(output_dir):
+                    print(f"Archivos en el directorio de salida: {os.listdir(output_dir)}")
+                
+                return self.create_error_video(temp_dir)
         
-        # Print more detailed error information for debugging
-        import traceback
-        traceback.print_exc()
-        
-        return ""
-    
-    finally:
-        # Clean up temporary files
-        try:
-            shutil.rmtree(temp_dir, ignore_errors=True)
         except Exception as e:
-            print(f"Error cleaning up temporary files: {str(e)}")
+            # Manejar cualquier excepción
+            print(f"Error en animación de retrato: {str(e)}")
+            
+            # Imprimir información detallada de error para depuración
+            import traceback
+            traceback.print_exc()
+            
+            return ""
+        
+        finally:
+            # Limpiar archivos temporales
+            try:
+                shutil.rmtree(temp_dir, ignore_errors=True)
+            except Exception as e:
+                print(f"Error limpiando archivos temporales: {str(e)}")
+    
+    def create_error_video(self, temp_dir):
+        # Crear un video de mensaje de error como respaldo si la animación falla
+        height, width = 400, 600
+        fps = 30
+        duration = 3  # segundos
+        
+        # Crear un video mostrando el error
+        fourcc = cv2.VideoWriter_fourcc(*'mp4v')
+        error_video_path = os.path.join(temp_dir, "error.mp4")
+        video = cv2.VideoWriter(error_video_path, fourcc, fps, (width, height))
+        
+        # Crear frames en blanco con texto de error
+        for _ in range(fps * duration):
+            frame = np.zeros((height, width, 3), dtype=np.uint8)
+            cv2.putText(frame, "Error procesando video", (50, height//2-40), 
+                       cv2.FONT_HERSHEY_SIMPLEX, 1, (255, 255, 255), 2)
+            cv2.putText(frame, "Revisar logs de LivePortrait", (50, height//2+40), 
+                       cv2.FONT_HERSHEY_SIMPLEX, 1, (255, 255, 255), 2)
+            video.write(frame)
+        
+        video.release()
+        
+        # Convertir video de error a base64
+        with open(error_video_path, "rb") as video_file:
+            video_data = video_file.read()
+            video_base64 = base64.b64encode(video_data).decode('utf-8')
+            return video_base64
+
+
+# Para compatibilidad hacia atrás
+def portrait_animation(portrait_base64, animation_video_base64):
+    animator = PortraitAnimator()
+    return animator.animate(portrait_base64, animation_video_base64)
