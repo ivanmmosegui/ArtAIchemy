@@ -14,7 +14,8 @@ export const routes: Routes = [
         {
           path: 'about',
           loadComponent: () => import('./features/about/about.component').then(m => m.AboutComponent)
-        }
+        },
+        { path: '', redirectTo: 'home', pathMatch: 'full' }
       ]
     },
     {
@@ -38,11 +39,13 @@ export const routes: Routes = [
         },
         {
           path: 'portrait-animation',
-          loadComponent: () => import('./features/portrait-animation/portrait-animation.component').then(m => m.PortraitAnimationComponent)
+          loadComponent: () => import('./features/portrait-animation/portrait-animation.component').then(m => m.PortraitAnimationComponent),
+          data: { title: 'Animación de retratos' }
         },
         {
           path: 'nst',
-          loadComponent: () => import('./features/nst/nst.component').then(m => m.NstComponent)
+          loadComponent: () => import('./features/nst/nst.component').then(m => m.NstComponent),
+          data: { title: 'Neural Style Transfer' }
         },
         { path: '', redirectTo: 'editor', pathMatch: 'full' }
       ]

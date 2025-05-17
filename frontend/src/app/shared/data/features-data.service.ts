@@ -15,7 +15,7 @@ export interface FeatureContent {
 })
 export class FeaturesDataService {
   private featuresContent: Record<string, FeatureContent> = {
-    imageGeneration: {
+    stickersGeneration: {
       title: 'Generación de stickers',
       subtitle: 'Crea tus propios stickers en segundos',
       description: 'Extrae stickers de cualquier imagen con nuestra herramienta de generación de stickers. Simplemente sube tu imagen y deja que ArtAIchemy haga el trabajo por ti.',
@@ -24,7 +24,7 @@ export class FeaturesDataService {
       imageAlt: 'Ejemplo de stickers generados',
       link: '/workspace/stickers'
     },
-    aiCanvas: {
+    stereoscopy: {
       title: 'Estereoscopia',
       subtitle: 'Añade profundidad y movimiento',
       description: 'Visualiza tus fotos en 3D sin salir de casa con nuestro generador de estereogramas. ¿Tienes gafas VR? ¡Perfecto! ¿No las tienes? No hay problema, te ofrecemos formatos para ello.',
@@ -33,14 +33,23 @@ export class FeaturesDataService {
       imageAlt: 'Ejemplo de estereograma',
       link: '/workspace/stereoscopy'
     },
-    textureGeneration: {
-      title: 'Animación de imágenes',
-      subtitle: 'Da vida a tus fotos',
-      description: 'Convierte tus fotos en animaciones 3D con nuestro generador de imágenes animadas. Sube un vídeo con la expresión facial que quieras y, en unos minutos, tendrás tu retrato animado.',
-      additionalText: '',
+    portraitAnimation: {
+      title: 'Animación de retratos',
+      subtitle: 'Da vida a tus retratos',
+      description: 'Convierte tus retratos en vídeos animados, dotando de expresiones faciales. Sube un vídeo con la expresión facial que quieras y, en unos minutos, tendrás tu retrato animado.',
+      additionalText: 'Además de la imagen, sube un vídeo con la expresión que deseas. Mira de frente, con los hombros relajados',
+      imageSrc: 'assets/images/3d-texture-demo.jpg',
+      imageAlt: 'Ejemplo de animar retrato',
+      link: '/workspace/portrait-animation'
+    },
+    nst: {
+      title: 'Neural Style Transfer',
+      subtitle: 'Aplica el estilo de una imagen a otra',
+      description: 'Convierte tus fotos en obras de arte con nuestro generador de transferencia de estilo neural. Sube tu imagen y elige un estilo para aplicarlo.',
+      additionalText: 'Además de la imagen, sube un vídeo con la expresión que deseas. Conviene que el vídeo sea de 512x512 o 256x256 y mires de frente, con los hombros relajados.',
       imageSrc: 'assets/images/3d-texture-demo.jpg',
       imageAlt: '3D Texture Generation Interface',
-      link: '/workspace/animation'
+      link: '/workspace/nst'
     }
   };
 
