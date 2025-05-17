@@ -8,7 +8,6 @@ import os
 import shutil
 
 import cv2
-import PIL.Image
 import re
 import tempfile
 
@@ -43,12 +42,12 @@ class StyleTransfer:
         Aplicar la transferencia de estilo
         """
         # Decodificar cadenas base64
-        content_img = self._load_img(content_image_base64)
-        style_img = self._load_img(style_image_base64)
+        content_image = self._load_img(content_image_base64)
+        style_image = self._load_img(style_image_base64)
         
         # Convertir a tensores
-        content_image = self._preprocess_image(content_img)
-        style_image = self._preprocess_image(style_img, target_size=(256, 256))
+        # content_image = self._preprocess_image(content_img)
+        # style_image = self._preprocess_image(style_img, target_size=(256, 256))
         
         # Aplicar transferencia de estilo
         stylized_image = self.model(tf.constant(content_image), tf.constant(style_image))[0]
@@ -64,7 +63,22 @@ class StyleTransfer:
         Decodificar base64 a imagen
         """
         img_data = base64.b64decode(base64_string)
-        return PIL.Image.open(BytesIO(img_data))
+        img = Image.open(BytesIO(img_data))
+        img = img.convert('RGB')
+        img = np.array(img)
+
+        # Convertir a tensor
+        img = tf.image.convert_image_dtype(img, tf.float32)
+        shape = tf.cast(tf.shape(img)[:-1], tf.float32)
+
+        # Redimensionar la imagen
+        long_dim = max(shape)
+        max_dim = 512
+        scale = max_dim / long_dim
+        new_shape = tf.cast(shape * scale, tf.int32)
+        img = tf.image.resize(img, new_shape)
+        img = img[tf.newaxis, :]
+        return img
     
     def _preprocess_image(self, img, target_size=None):
         """
@@ -83,16 +97,11 @@ class StyleTransfer:
         """
         Convertir array numpy a cadena base64
         """
-        img = PIL.Image.fromarray(image_array)
+        print("Convirtiendo imagen a base64")
+        # Remove batch dimension if it exists
+        if len(image_array.shape) > 3:
+            image_array = np.squeeze(image_array, axis=0)
+        img = Image.fromarray(image_array)
         buffered = BytesIO()
-        img.save(buffered, format="JPEG")
+        img.save(buffered, format="PNG")
         return base64.b64encode(buffered.getvalue()).decode('utf-8')
-
-
-# Para compatibilidad hacia atrás
-def apply_nst(content_image_base64, style_image_base64):
-    """
-    Función legada que usa la clase StyleTransfer
-    """
-    style_transfer = StyleTransfer()
-    return style_transfer.apply_style(content_image_base64, style_image_base64)

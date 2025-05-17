@@ -29,7 +29,7 @@ try:
     stereo_generator = StereoscopyGenerator()
     sticker_generator = StickerGenerator()
     style_transfer = StyleTransfer()
-    upscaler = ImageUpscaler()
+    # upscaler = ImageUpscaler()
     portrait_animator = PortraitAnimator()
     logger.info("All models initialized successfully")
 except Exception as e:

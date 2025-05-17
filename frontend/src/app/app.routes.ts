@@ -37,8 +37,12 @@ export const routes: Routes = [
           data: { title: 'Estereoscopia' }
         },
         {
-          path: 'animar-retratos',
+          path: 'portrait-animation',
           loadComponent: () => import('./features/portrait-animation/portrait-animation.component').then(m => m.PortraitAnimationComponent)
+        },
+        {
+          path: 'nst',
+          loadComponent: () => import('./features/nst/nst.component').then(m => m.NstComponent)
         },
         { path: '', redirectTo: 'editor', pathMatch: 'full' }
       ]
