@@ -4,14 +4,27 @@
             (onUploadSuccess)="loadImage($event.imageBase64)">
         </app-file-upload>
         <p-progressBar id="progress-overlay" *ngIf="loading" mode="indeterminate"></p-progressBar>
-        <img *ngIf="!isVideo && currentBase64" [src]="currentBase64" alt="Image" class="max-w-[90%] max-h-[90%] object-contain" />
-        <video *ngIf="isVideo && currentBase64" [src]="currentBase64" controls autoplay loop 
-            class="max-w-[90%] max-h-[90%] object-contain"
-            controlsList="nodownload">
-        </video>
+        
+        <div *ngIf="!isVideo && currentBase64" class="flex justify-center items-center w-full h-full">
+            <div class="relative group inline-flex justify-center">
+                <img [src]="currentBase64" alt="Image" class="object-contain" />
+                <div (click)="clearFile()" class="absolute inset-0 group-hover:bg-red-600/60 transition-colors duration-300 flex items-center justify-center">
+                    <i class="pi pi-trash opacity-0 group-hover:opacity-100 transition-opacity text-white text-xl"></i>
+                </div>
+            </div>
+        </div>
+        
+        <div *ngIf="isVideo && currentBase64" class="flex justify-center items-center w-full h-full">
+            <div class="relative group inline-flex justify-center">
+                <video [src]="currentBase64" controls autoplay loop 
+                    class="object-contain"
+                    controlsList="nodownload">
+                </video>
+                <div (click)="clearFile()" class="absolute inset-0 hover:bg-red-600/60 group-hover:bg-red-600/60 transition-colors duration-300 flex items-center justify-center">
+                    <i class="pi pi-trash opacity-0 group-hover:opacity-100 transition-opacity text-white text-xl"></i>
+                </div>
+            </div>
+        </div>
         <!-- <p-image id="image" [src]="currentBase64" alt="Image" imageClass="workspace-image" [preview]="true" /> -->
     </div>
-    <p-button *ngIf="currentBase64" icon="pi pi-trash" (click)="clearImage()" class="absolute top-2 right-2 z-50 p-2">
-        <span class="p-button-label">Clear</span>
-    </p-button>
 </div>

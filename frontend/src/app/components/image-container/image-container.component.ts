@@ -30,7 +30,7 @@ export class ImageContainerComponent {
     return this.currentBase64; 
   }
 
-  clearImage() {
+  clearFile() {
     this.currentBase64 = '';
     this.cdr.detectChanges(); 
   }
