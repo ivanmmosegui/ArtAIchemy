@@ -23,6 +23,10 @@ export const routes: Routes = [
       component: LayoutComponent,
       children: [
         {
+          path: '',
+          loadComponent: () => import('./components/welcome/welcome.component').then(m => m.WelcomeComponent)
+        },
+        {
           path: 'editor',
           loadComponent: () => import('./features/editor/editor.component').then(m => m.EditorComponent),
           data: { title: 'Editor de Fotos' }
@@ -46,8 +50,7 @@ export const routes: Routes = [
           path: 'nst',
           loadComponent: () => import('./features/nst/nst.component').then(m => m.NstComponent),
           data: { title: 'Neural Style Transfer' }
-        },
-        { path: '', redirectTo: 'editor', pathMatch: 'full' }
+        }
       ]
     },
     { path: '**', redirectTo: 'home' }

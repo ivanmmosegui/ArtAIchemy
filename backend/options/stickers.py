@@ -48,23 +48,23 @@ class StickerGenerator:
                 torch.backends.cudnn.allow_tf32 = True
         return device
 
-       
+    # Dado que Sam 2 ha sido instalado con pip install, build_sam se encuentra en node modules,
+    # por lo que los paths de los archivos de configuración y checkpoints serán definidos en 
+    # base a un directorio de referencia (REFDIR). Esto es de momento para localhost
+    def set_refdir(self):
+        
+        # Definir REFDIR (fuera del directorio de este archivo, en la raíz del backend)
+        default_refdir = os.path.abspath(os.path.join(os.path.dirname(__file__), os.pardir))
+        # Si REFDIR no está definido, definirlo
+        current_refdir = os.getenv("REFDIR")
+        if not current_refdir:
+            os.environ["REFDIR"] = default_refdir
     
     def load_model(self):
         """
         Cargar SAM2 en inicialización
         """
-        # Dado que Sam 2 ha sido instalado con pip install, build_sam se encuentra en node modules,
-        # por lo que los paths de los archivos de configuración y checkpoints serán definidos en 
-        # base a un directorio de referencia (REFDIR). Esto es de momento para localhost    def set_refdir(self):
-        
-        # Definir REFDIR (fuera del directorio de este archivo, en la raíz del backend)
-        default_refdir = os.path.abspath(os.path.join(os.path.dirname(__file__), os.pardir))
 
-        # Si REFDIR no está definido, definirlo
-        current_refdir = os.getenv("REFDIR")
-        if not current_refdir:
-            os.environ["REFDIR"] = default_refdir
 
         # Find checkpoint and config based on REFDIR
         refdir = os.getenv("REFDIR")

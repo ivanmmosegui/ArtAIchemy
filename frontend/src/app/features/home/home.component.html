@@ -5,11 +5,19 @@
   <p class="text-xl md:text-2xl max-w-3xl mx-2 mb-10">
     Tu plataforma de modernización de obras de arte
   </p>
+  <div class="flex justify-center gap-4 mb-10">
+    <button 
+      class="start-button flex items-center gap-2 border-2 border-blue-500 text-white font-semibold py-3 px-6 rounded-full" 
+      routerLink="/workspace">
+      Comenzar
+      <i class="pi pi-caret-right"></i>
+    </button>
+  </div>
   <div class="flex justify-center gap-4">
     <button 
       class="start-button border-2 border-blue-500 text-white font-semibold py-3 px-8 rounded-full" 
       (click)="scrollToFeatures()">
-      Comenzar
+      ¿Qué puedo hacer?
     </button>
     <a 
       class="about-button border-2 border-[#10b981] text-white font-semibold py-3 px-8 rounded-full" 
