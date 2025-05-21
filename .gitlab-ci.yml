@@ -1,0 +1,119 @@
+stages:
+  - test
+  - build
+  - deploy
+
+variables:
+  PYTHON_VERSION: "3.11"
+  NODE_VERSION: "20"
+  # Docker
+  DOCKER_DRIVER: overlay2
+  DOCKER_TLS_CERTDIR: ""
+
+# Backend Jobs
+backend-test:
+  stage: test
+  image: python:${PYTHON_VERSION}
+  before_script:
+    - pip install -r backend/requirements.txt
+    - pip install pytest pytest-cov
+  script:
+    - cd backend
+    - pytest --cov=. tests/
+  coverage: '/TOTAL.+?(\d+\%)/'
+  artifacts:
+    paths:
+      - backend/coverage/
+    expire_in: 1 week
+  only:
+    changes:
+      - backend/**/*
+      - .gitlab-ci.yml
+
+# Frontend Jobs
+frontend-test:
+  stage: test
+  image: node:${NODE_VERSION}
+  before_script:
+    - cd frontend
+    - npm ci
+  script:
+    - npm test -- --coverage
+  coverage: '/All files[^|]*\|[^|]*\s+([\d\.]+)/'
+  artifacts:
+    paths:
+      - frontend/coverage/
+    expire_in: 1 week
+  only:
+    changes:
+      - frontend/**/*
+      - .gitlab-ci.yml
+
+frontend-build:
+  stage: build
+  image: node:${NODE_VERSION}
+  before_script:
+    - cd frontend
+    - npm ci
+  script:
+    - npm run build
+  artifacts:
+    paths:
+      - frontend/dist/
+    expire_in: 1 week
+  only:
+    changes:
+      - frontend/**/*
+      - .gitlab-ci.yml
+
+# Docker Build Jobs - Keep for the backend
+backend-docker-build:
+  stage: build
+  image: docker:latest
+  services:
+    - docker:dind
+  before_script:
+    - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
+  script:
+    - cd backend
+    - docker build -t $CI_REGISTRY_IMAGE/backend:$CI_COMMIT_SHA -t $CI_REGISTRY_IMAGE/backend:latest .
+    - docker push $CI_REGISTRY_IMAGE/backend:$CI_COMMIT_SHA
+    - docker push $CI_REGISTRY_IMAGE/backend:latest
+  only:
+    - main
+    - tags
+
+# Deploy frontend to Netlify - Using direct deploy approach
+deploy-frontend-to-netlify:
+  stage: deploy
+  image: node:${NODE_VERSION}
+  before_script:
+    - npm install -g netlify-cli
+  script:
+    - cd frontend
+    # Build the site if needed (usually done by the frontend-build job)
+    - npm ci --quiet
+    - npm run build
+    # Create a netlify.toml config for deployment
+    - echo 'site_id = "'$NETLIFY_SITE_ID'"' > netlify.toml 
+    - echo 'auth = "'$NETLIFY_AUTH_TOKEN'"' >> netlify.toml
+    # Use netlify CLI to deploy the site 
+    - netlify deploy --dir=./dist --prod
+  environment:
+    name: frontend-production
+    url: $NETLIFY_SITE_URL
+  only:
+    - main
+
+# Deploy backend (Render) - Using simple webhook
+deploy-backend-to-render:
+  stage: deploy
+  image: curlimages/curl
+  script:
+    # Trigger Render deploy with a simple webhook call
+    - 'curl -X POST $RENDER_DEPLOY_HOOK -H "Content-Type: application/json" -d "{\"deploy\": true}"'
+  environment:
+    name: backend-production
+    url: $RENDER_SERVICE_URL
+  only:
+    - main
