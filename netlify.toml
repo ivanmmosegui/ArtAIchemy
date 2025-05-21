@@ -1,4 +1,4 @@
 [build]
   base = "frontend"
-  publish = "dist/my-angular-app"
+  publish = "dist/frontend"
   command = "npm install && npm run build"
