@@ -9,5 +9,5 @@ export const ApiRoutes = {
   stickers: () => `${BASE_URL}/stickers`,
   stereoscopy: () => `${BASE_URL}/stereoscopy`,
   portraitAnimation: () => `${BASE_URL}/portrait_animation`,
-  getPing: () => `${BASE_URL}/data` // para testear conectividad
+  //getPing: () => `${BASE_URL}/data` // para testear conectividad
 };

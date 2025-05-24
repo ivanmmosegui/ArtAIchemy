@@ -1,7 +1,8 @@
 import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
-import { ImagePickerComponent, PickableFile } from '../image-picker/image-picker.component';
+import { ImagePickerComponent } from '../image-picker/image-picker.component';
 import { SingleImageViewerComponent } from '../single-image-viewer/single-image-viewer.component';
 import { CommonModule } from '@angular/common';
+import { PickableFile } from '../../api/types';
 
 export enum ResultFileType {
   PNG = 'png',
@@ -31,10 +32,5 @@ export class ImageSelectorWrapperComponent implements OnChanges {
         selected: false 
       }));
     }
-  }
-
-  onPickConfirmed(pickedImages: PickableFile[]) {
-    console.log('Imágenes seleccionadas:', pickedImages);
-    
   }
 }

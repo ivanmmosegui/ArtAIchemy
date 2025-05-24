@@ -57,6 +57,70 @@ export class StereoscopyComponent {
   readonly GIF_FILETYPE_VALUE = 'wiggle-gif';
   readonly GIF_FORMAT_VALUE = 'gif';
 
+  // Centralized literal data for reusability and maintainability
+  readonly literalData = {
+    form: {
+      firstStep: {
+        fileType: 'side-by-side',
+        borderColor: { r: 0, g: 0, b: 0 },
+        borderColorAlpha: 1,
+        borderWidth: 1
+      },
+      sideBySide: {
+        type: 'parallel',
+        squash: false,
+        dividerWidth: 0
+      },
+      anaglyph: {
+        method: 'gray',
+        colorScheme: 'red-cyan',
+        lumaCoding: 'rgb'
+      },
+      wiggleGif: {
+        duration: 1000
+      },
+      finalStep: {
+        outputFilename: 'output',
+        outputFormat: 'png'
+      }
+    },
+    options: {
+      fileTypes: [
+        { label: 'Lado a lado', value: 'side-by-side' },
+        { label: 'Anaglifo (método Dubois)', value: 'anaglyph' },
+        { label: 'Wiggle GIF', value: 'wiggle-gif' }
+      ],
+      outputFormats: [
+        { label: 'PNG', value: 'png' },
+        { label: 'JPG', value: 'jpg' },
+        { label: 'GIF', value: 'gif' }
+      ],
+      viewTypes: [
+        { label: 'Entrelazado horizontal', value: 'cross-eye' },
+        { label: 'Paralelo', value: 'parallel' },
+        { label: 'Arriba-abajo', value: 'over-under' },
+        { label: 'Entrelazado vertical', value: 'under-over' }
+      ],
+      methods: [
+        { label: 'Gris', value: 'gray' },
+        { label: 'Color', value: 'color' },
+        { label: 'Medio color', value: 'half-color' },
+        { label: 'Wimmer', value: 'wimmer' },
+        { label: 'Dubois', value: 'dubois' }
+      ],
+      colorSchemes: [
+        { label: 'Red-Cyan', value: 'red-cyan' },
+        { label: 'Green-Magenta', value: 'green-magenta' },
+        { label: 'Amber-Blue', value: 'amber-blue' }
+      ],
+      lumaCodings: [
+        { label: 'RGB', value: 'rgb' },
+        { label: 'Rec-601', value: 'rec601' },
+        { label: 'Rec709', value: 'rec709' }
+      ]
+    }
+  };
+
   form!: FormGroup;
   selectedFileType!: FormSelectOption;
   fileTypes!: FormSelectOption[];
@@ -76,93 +140,48 @@ export class StereoscopyComponent {
   selectedLumaCoding!: FormSelectOption;
   lumaCodings!: FormSelectOption[];
 
-  constructor(private fb: FormBuilder, private imageService: ImageService) {}
+  constructor(protected fb: FormBuilder, protected imageService: ImageService) {}
 
   ngOnInit() {
     this.form = this.fb.group({
 
       firstStep: this.fb.group({
-        fileType: ['side-by-side', Validators.required],
-        borderColor: [{ r: 0, g: 0, b: 0 }, Validators.required],
-        borderColorAlpha: [1, Validators.required],
-        borderWidth: [1, Validators.required],
+        fileType: [this.literalData.form.firstStep.fileType, Validators.required],
+        borderColor: [this.literalData.form.firstStep.borderColor, Validators.required],
+        borderColorAlpha: [this.literalData.form.firstStep.borderColorAlpha, Validators.required],
+        borderWidth: [this.literalData.form.firstStep.borderWidth, Validators.required],
       }),
 
       sideBySide: this.fb.group({
-        type: ['parallel', Validators.required],
-        squash: [false],
-        dividerWidth: [0, Validators.required],
+        type: [this.literalData.form.sideBySide.type, Validators.required],
+        squash: [this.literalData.form.sideBySide.squash],
+        dividerWidth: [this.literalData.form.sideBySide.dividerWidth, Validators.required],
       }),
 
       anaglyph: this.fb.group({
-        method: ['gray', Validators.required],
-        colorScheme: ['red-cyan', Validators.required],
-        lumaCoding: ['rgb', Validators.required],
+        method: [this.literalData.form.anaglyph.method, Validators.required],
+        colorScheme: [this.literalData.form.anaglyph.colorScheme, Validators.required],
+        lumaCoding: [this.literalData.form.anaglyph.lumaCoding, Validators.required],
       }),
 
       wiggleGif: this.fb.group({
-        duration: [1000, Validators.required],
+        duration: [this.literalData.form.wiggleGif.duration, Validators.required],
       }),
 
       finalStep: this.fb.group({
-        outputFilename: ['output', Validators.required],
-        outputFormat: ['png', Validators.required]
+        outputFilename: [this.literalData.form.finalStep.outputFilename, Validators.required],
+        outputFormat: [this.literalData.form.finalStep.outputFormat, Validators.required]
       }),
 
     });
 
-    
-    this.fileTypes = [
-      { label: 'Lado a lado', value: 'side-by-side' },
-      { label: 'Anaglifo (método Dubois)', value: 'anaglyph' },
-      { label: 'Wiggle GIF', value: this.GIF_FILETYPE_VALUE }
-    ];
-
-    
-    this.outputFormats = [
-      { label: 'PNG', value: 'png' },
-      { label: 'JPG', value: 'jpg' },
-      { label: 'GIF', value: this.GIF_FORMAT_VALUE }
-    ];
-
-    
-    this.viewTypes = [
-      { label: 'Entrelazado horizontal', value: 'cross-eye' },
-      { label: 'Paralelo', value: 'parallel' },
-      { label: 'Arriba-abajo', value: 'over-under' },
-      { label: 'Entrelazado vertical', value: 'under-over' }
-    ];
-
-    this.methods = [
-      { label: 'Gris', value: 'gray' },
-      { label: 'Color', value: 'color' },
-      { label: 'Medio color', value: 'half-color' },
-      { label: 'Wimmer', value: 'wimmer' },
-      { label: 'Dubois', value: 'dubois' }
-    ];
-
-    this.colorSchemes = [
-      // { label: 'Red-Green', value: 'red-green' },
-      // { label: 'Red-Blue', value: 'red-blue' },
-      { label: 'Red-Cyan', value: 'red-cyan' },
-      { label: 'Green-Magenta', value: 'green-magenta' },
-      { label: 'Amber-Blue', value: 'amber-blue' }
-      // { label: 'Magenta-Cyan', value: 'magenta-cyan' }
-    ];
-
-    this.lumaCodings = [
-      { label: 'RGB', value: 'rgb' },
-      { label: 'Rec-601', value: 'rec601' },
-      { label: 'Rec709', value: 'rec709' }
-    ];
-
-    this.selectedFileType = this.fileTypes[0];
-    this.selectedOutputFormat = this.outputFormats[0];
-    this.selectedViewType = this.viewTypes[0];
-    this.selectedMethod = this.methods[0];
-    this.selectedColorScheme = this.colorSchemes[0];
-    this.selectedLumaCoding = this.lumaCodings[0];
-    this.selectedViewType = this.viewTypes[0];
+    // Use option values from literalData
+    this.fileTypes = this.literalData.options.fileTypes;
+    this.outputFormats = this.literalData.options.outputFormats;
+    this.viewTypes = this.literalData.options.viewTypes;
+    this.methods = this.literalData.options.methods;
+    this.colorSchemes = this.literalData.options.colorSchemes;
+    this.lumaCodings = this.literalData.options.lumaCodings;
   }
 
   submit() {

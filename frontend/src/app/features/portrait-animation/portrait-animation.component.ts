@@ -1,6 +1,5 @@
 import { Component, ViewChild } from '@angular/core';
 import { ImageContainerComponent } from '../../components/image-container/image-container.component';
-import { SplitterModule } from 'primeng/splitter';
 import { ResultFileType } from '../../components/image-selector-wrapper/image-selector-wrapper.component';
 import { ButtonModule } from 'primeng/button';
 import { ImageService } from '../../services/image.service';
@@ -11,7 +10,6 @@ import { ResultsDialogComponent } from '../../components/results-dialog/results-
   selector: 'app-portrait-animation',
   imports: [
     ImageContainerComponent,
-    SplitterModule,
     ButtonModule,
     ResultsDialogComponent
   ],

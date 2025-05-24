@@ -15,6 +15,7 @@ export class FeatureSectionComponent implements OnInit {
   @Input() visible: boolean = true;
   
   content: FeatureContent = {} as FeatureContent;
+  linkText: string = '¡Quiero probar!';
   
   constructor(
     private featuresDataService: FeaturesDataService

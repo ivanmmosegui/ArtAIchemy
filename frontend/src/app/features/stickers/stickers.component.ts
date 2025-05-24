@@ -1,9 +1,7 @@
 import { Component, OnInit, ViewChild, ElementRef } from '@angular/core';
 import { MenuItem } from 'primeng/api';
 import { ButtonModule } from 'primeng/button';
-import { SplitterModule } from 'primeng/splitter';
 import { DockModule } from 'primeng/dock';
-import { PanelModule } from 'primeng/panel';
 import { CanvasComponent } from '../../components/canvas/canvas.component';
 import { CommonModule } from '@angular/common';
 import { ImageService } from '../../services/image.service';
@@ -17,8 +15,6 @@ import { ResultsDialogComponent } from '../../components/results-dialog/results-
   templateUrl: './stickers.component.html',
   styleUrls: ['./stickers.component.scss'],
   imports: [
-    SplitterModule, 
-    PanelModule, 
     UploadComponent, 
     DockModule, 
     ButtonModule, 
@@ -29,7 +25,7 @@ import { ResultsDialogComponent } from '../../components/results-dialog/results-
 })
 export class StickersComponent implements OnInit {
 
-  display: boolean = false;
+  previewDialogVisible: boolean = false;
   imageBase64: string = "";
   stickers: string[] = [];
   items: MenuItem[] = [];
@@ -56,7 +52,7 @@ export class StickersComponent implements OnInit {
   }
 
   generateStickers() {
-    this.display = true;
+    this.previewDialogVisible = true;
     const canvasObjects = this.canvasComponent.getRecalculatedObjects();
     const boxes = canvasObjects.filter(obj => obj.type === 'rect')
       .map(obj => [Math.floor(obj.left!), Math.floor(obj.top!), Math.floor(obj.left! + obj.width!), Math.floor(obj.top! + obj.height!)]);

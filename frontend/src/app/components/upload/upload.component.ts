@@ -60,8 +60,6 @@ export class UploadComponent implements OnInit {
 			if (this.isValidFileType(file)) {
 				this.processFile(file);
 			} else {
-				console.error('Invalid file type. Please upload an ' + 
-					(this.isVideo ? 'video' : 'image') + ' file.');
 				this.onUploadError.emit({
 					error: 'Invalid file type',
 					message: 'Please upload an ' + (this.isVideo ? 'video' : 'image') + ' file.'

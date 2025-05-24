@@ -12,9 +12,7 @@ export class HeaderComponent implements OnInit {
   headerTitle: string = '';
   defaultTitle: string = 'ArtAIchemy';
 
-  constructor(
-    private router: Router,
-    private activatedRoute: ActivatedRoute) {}
+  constructor(private router: Router) {}
 
   ngOnInit(): void {
     this.router.events
@@ -25,7 +23,7 @@ export class HeaderComponent implements OnInit {
           while (route.firstChild) {
             route = route.firstChild;
           }
-          return route.data['title'] || 'ArtAIchemy';
+          return route.data['title'] || this.defaultTitle;
         })
       )
       .subscribe(title => {

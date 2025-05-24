@@ -47,9 +47,4 @@ export class ImageService {
     const body = { mainImage: image, animationVideo: video };
     return this.http.post<FileResponse>(ApiRoutes.portraitAnimation(), body);
   }
-  
-
-  pingBackend(): Observable<{ message: string }> {
-    return this.http.get<{ message: string }>(ApiRoutes.getPing());
-  }
 }

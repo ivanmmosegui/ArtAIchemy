@@ -1,37 +1,34 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { By } from '@angular/platform-browser';
+import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
 import { AboutComponent } from './about.component';
+import { byText } from '@ngneat/spectator';
+import { RouterModule } from '@angular/router';
 
 describe('AboutComponent', () => {
-  let component: AboutComponent;
-  let fixture: ComponentFixture<AboutComponent>;
-  let element: HTMLElement;
+  let spectator: Spectator<AboutComponent>;
+  
+  const createComponent = createComponentFactory({
+    component: AboutComponent,
+    imports: [RouterModule.forRoot([])],
+    detectChanges: true
+  });
 
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      imports: [AboutComponent]
-    })
-    .compileComponents();
-
-    fixture = TestBed.createComponent(AboutComponent);
-    component = fixture.componentInstance;
-    element = fixture.nativeElement;
-    fixture.detectChanges();
+  beforeEach(() => {
+    spectator = createComponent();
   });
 
   it('debería crear el componente correctamente', () => {
-    expect(component).toBeTruthy();
+    expect(spectator.component).toBeTruthy();
   });
 
   it('debería tener un encabezado con el nombre "ArtAIchemy"', () => {
-    const heading = element.querySelector('#about-title');
+    const heading = spectator.query('#about-title');
     expect(heading).toBeTruthy();
     expect(heading?.textContent).toContain('ArtAIchemy');
   });
 
   it('debería mostrar texto introductorio sobre la plataforma', () => {
-    const introParagraph = element.querySelector('#about-intro-paragraph');
-    const detailsParagraph = element.querySelector('#about-details-paragraph');
+    const introParagraph = spectator.query('#about-intro-paragraph');
+    const detailsParagraph = spectator.query('#about-details-paragraph');
     
     expect(introParagraph).toBeTruthy();
     expect(detailsParagraph).toBeTruthy();
@@ -40,16 +37,16 @@ describe('AboutComponent', () => {
   });
 
   it('debería mostrar el logo de la Universidad de Oviedo', () => {
-    const uniLogo = fixture.debugElement.query(By.css('#uniovi-logo'));
+    const uniLogo = spectator.query('#uniovi-logo');
     expect(uniLogo).toBeTruthy();
-    expect(uniLogo.nativeElement.src).toContain('assets/images/uniovi_logo.png');
-    expect(uniLogo.nativeElement.alt).toBe('Logo de Universidad de Oviedo');
+    expect(uniLogo?.getAttribute('src')).toContain('assets/images/uniovi_logo.png');
+    expect(uniLogo?.getAttribute('alt')).toBe('Logo de Universidad de Oviedo');
   });
 
   it('debería mostrar el logo de HP SCDS', () => {
-    const hpLogo = fixture.debugElement.query(By.css('#hp-logo'));
+    const hpLogo = spectator.query('#hp-logo');
     expect(hpLogo).toBeTruthy();
-    expect(hpLogo.nativeElement.src).toContain('assets/images/hp_scds_logo.png');
-    expect(hpLogo.nativeElement.alt).toBe('Logo de HP SCDS');
+    expect(hpLogo?.getAttribute('src')).toContain('assets/images/hp_scds_logo.png');
+    expect(hpLogo?.getAttribute('alt')).toBe('Logo de HP SCDS');
   });
 });

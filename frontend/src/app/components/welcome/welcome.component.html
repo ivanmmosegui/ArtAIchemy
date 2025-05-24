@@ -1,26 +1,26 @@
 <div class="flex w-full h-full justify-center items-center p-8 bg-gradient-to-br from-primary to-secondary text-white overflow-auto">
   <div class="max-w-6xl text-center">
-    <h1 class="text-5xl mb-10 font-bold bg-clip-text text-transparent bg-gradient-to-r from-white to-blue-100">¿Qué quieres hacer hoy?</h1>
+    <h1 id="welcome-title" class="text-5xl mb-10 font-bold bg-clip-text text-transparent bg-gradient-to-r from-white to-blue-100">{{ welcomeTitle }}</h1>
     
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-4xl mx-auto">
-      <a routerLink="/stickers" class="feature-card">
+      <a id="stickers-welcome-link" [routerLink]="stickersRoute" class="feature-card">
         <div class="text-4xl mb-4">✂️🖼️</div>
-        <h3 class="text-xl font-semibold">Stickers</h3>
+        <h3 id="stickers-welcome-link-name" class="text-xl font-semibold">{{ stickersFeatureName }}</h3>
       </a>
       
-      <a routerLink="/stereoscopy" class="feature-card">
+      <a id="stereoscopy-welcome-link" [routerLink]="stereoscopyRoute" class="feature-card">
         <div class="text-4xl mb-4">🕶️</div>
-        <h3 class="text-xl font-semibold">Estereoscopía</h3>
+        <h3 id="stereoscopy-welcome-link-name" class="text-xl font-semibold">{{ stereoscopyFeatureName }}</h3>
       </a>
       
-      <a routerLink="/portrait-animation" class="feature-card">
+      <a id="portrait-animation-welcome-link" [routerLink]="portraitAnimationRoute" class="feature-card">
         <div class="text-4xl mb-4">🎭</div>
-        <h3 class="text-xl font-semibold">Animación de Retratos</h3>
+        <h3 id="portrait-animation-welcome-link-name" class="text-xl font-semibold">{{ portraitAnimationFeatureName }}</h3>
       </a>
       
-      <a routerLink="/nst" class="feature-card">
+      <a id="nst-welcome-link" [routerLink]="nstRoute" class="feature-card">
         <div class="text-4xl mb-4">🎨</div>
-        <h3 class="text-xl font-semibold">NST</h3>
+        <h3 id="nst-welcome-link-name" class="text-xl font-semibold">{{ nstFeatureName }}</h3>
       </a>
     </div>
     

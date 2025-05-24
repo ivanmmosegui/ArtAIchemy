@@ -9,11 +9,11 @@
         </h2>
         <h3 class="text-3xl sm:text-4xl md:text-5xl font-bold mb-6 text-white">{{ content.subtitle }}</h3>
         <p class="text-base sm:text-lg md:text-xl text-gray-300 mb-8">{{ content.description }}</p>
-        <p class="text-base sm:text-lg md:text-xl text-gray-300 mb-8" *ngIf="content.additionalText">{{ content.additionalText }}</p>
+        <p class="text-base sm:text-lg md:text-xl text-gray-300 mb-8" *ngIf="content.additionalText && content.additionalText.trim().length > 0">{{ content.additionalText }}</p>
         <a 
           class="start-button inline-block border bg-blue-500 bg-opacity-50 border-blue-500 text-white font-semibold py-3 px-8 rounded-full" 
-          [routerLink]="content.link.startsWith('/') ? content.link : '/' + content.link">
-          ¡Quiero probar!
+          [routerLink]="content.link">
+          {{linkText}}
         </a>
       </div>
       

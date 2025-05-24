@@ -1,6 +1,5 @@
 import { Component, ViewChild } from '@angular/core';
 import { ImageContainerComponent } from '../../components/image-container/image-container.component';
-import { SplitterModule } from 'primeng/splitter';
 import { ButtonModule } from 'primeng/button';
 import { ResultsDialogComponent } from '../../components/results-dialog/results-dialog.component';
 import { ResultFileType } from '../../components/image-selector-wrapper/image-selector-wrapper.component';
@@ -11,7 +10,6 @@ import { ImageService } from '../../services/image.service';
   selector: 'app-nst',
   imports: [
       ImageContainerComponent,
-      SplitterModule,
       ButtonModule,
       ResultsDialogComponent
   ],

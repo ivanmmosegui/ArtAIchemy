@@ -25,12 +25,8 @@ export class ResultsDialogComponent {
 
   loading: boolean = false;
   resultBase64List: string[] = [];
-  
-  get resultBase64(): string {
-    return this.resultBase64List.length > 0 ? this.resultBase64List[0] : '';
-  }
 
-  constructor(private imageService: ImageService) {}
+  constructor() {}
 
   @Input() set executeService(serviceCall: Observable<any> | null) {
     if (serviceCall) {
@@ -43,7 +39,6 @@ export class ResultsDialogComponent {
           
           if (response.base64) {
             // Single image response
-            console.log("hi");
             this.resultBase64List = [response.base64];
             this.resultGenerated.emit(response.base64);
           } else if (response.base64List && response.base64List.length > 0) {

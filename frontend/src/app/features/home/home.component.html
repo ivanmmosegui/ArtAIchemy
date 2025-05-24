@@ -1,12 +1,13 @@
-<section class="relative z-10 flex flex-col justify-center items-center text-center h-screen w-full">
-  <h1 class="text-5xl md:text-7xl font-bold mb-6">
+<section id="home-hero-section" class="relative z-10 flex flex-col justify-center items-center text-center h-screen w-full">
+  <h1 id="home-title" class="text-5xl md:text-7xl font-bold mb-6">
     Bienvenido a <span class="text-gradient">ArtAlchemy</span>
   </h1>
-  <p class="text-xl md:text-2xl max-w-3xl mx-2 mb-10">
+  <p id="home-subtitle" class="text-xl md:text-2xl max-w-3xl mx-2 mb-10">
     Tu plataforma de modernización de obras de arte
   </p>
   <div class="flex justify-center gap-4 mb-10">
     <button 
+      id="home-start-button"
       class="start-button flex items-center gap-2 border-2 border-blue-500 text-white font-semibold py-3 px-6 rounded-full" 
       routerLink="/workspace">
       Comenzar
@@ -15,11 +16,13 @@
   </div>
   <div class="flex justify-center gap-4">
     <button 
+      id="home-features-button"
       class="start-button border-2 border-blue-500 text-white font-semibold py-3 px-8 rounded-full" 
       (click)="scrollToFeatures()">
       ¿Qué puedo hacer?
     </button>
     <a 
+      id="home-about-button"
       class="about-button border-2 border-[#10b981] text-white font-semibold py-3 px-8 rounded-full" 
       routerLink="/about">
       ¿Qué es ArtAIchemy?
@@ -35,7 +38,7 @@
 </section>
 
 <div class="relative z-10 p-8 h-screen flex flex-col justify-center items-center">
-  <div class="features-section flex flex-col w-full h-full rounded-3xl overflow-hidden" #featuresSection>
+  <div id="features-section" class="features-section flex flex-col w-full h-full rounded-3xl overflow-hidden" #featuresSection>
     
     <div class="features-tabs pt-4">
       <div class="container mx-auto px-4">

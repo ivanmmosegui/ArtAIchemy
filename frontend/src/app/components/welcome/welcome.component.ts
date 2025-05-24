@@ -10,6 +10,17 @@ import { RouterModule } from '@angular/router';
   styleUrl: './welcome.component.scss'
 })
 export class WelcomeComponent {
-  title = 'ArtAlchemy';
-  subtitle = 'Transforma tus fotos con IA';
+  readonly welcomeTitle = '¿Qué quieres hacer hoy?';
+  
+  // Feature names
+  readonly stickersFeatureName = 'Stickers';
+  readonly stereoscopyFeatureName = 'Estereoscopía';
+  readonly portraitAnimationFeatureName = 'Animación de Retratos';
+  readonly nstFeatureName = 'NST';
+  
+  // Feature routes
+  readonly stickersRoute = '/stickers';
+  readonly stereoscopyRoute = '/stereoscopy';
+  readonly portraitAnimationRoute = '/portrait-animation';
+  readonly nstRoute = '/nst';
 }

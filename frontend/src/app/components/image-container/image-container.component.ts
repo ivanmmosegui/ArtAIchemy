@@ -36,11 +36,6 @@ export class ImageContainerComponent {
   }
 
   updateImage(imageLoader: (...args: any[]) => Observable<Image>, ...args: any[]): void {
-    console.log('Current Base64:', this.currentBase64);
-    console.log('Args:', args);
-    console.log('Args Length:', args.length);
-    console.log('Args[0]:', args[0]);
-    console.log(imageLoader(this.currentBase64, ...args))
     if (!imageLoader) {
       console.error('No imageLoader function provided!');
       return;

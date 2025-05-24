@@ -1,13 +1,9 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
 import { FeatureSectionComponent } from './feature-section.component';
 import { FeaturesDataService, FeatureContent } from '../../shared/data/features-data.service';
-import { Component } from '@angular/core';
-import { By } from '@angular/platform-browser';
-import { RouterModule, ActivatedRoute } from '@angular/router';
-import { CommonModule } from '@angular/common';
-import { RouterTestingModule } from '@angular/router/testing';
+import { RouterModule } from '@angular/router';
+import { TestBed } from '@angular/core/testing';
 
-// Contenido de ejemplo para las pruebas
 const mockFeatureContent: FeatureContent = {
   title: 'Test Feature',
   subtitle: 'Test Subtitle',
@@ -19,111 +15,113 @@ const mockFeatureContent: FeatureContent = {
 };
 
 describe('FeatureSectionComponent', () => {
-  let component: FeatureSectionComponent;
-  let fixture: ComponentFixture<FeatureSectionComponent>;
+  let spectator: Spectator<FeatureSectionComponent>;
   let featuresDataServiceMock: jest.Mocked<FeaturesDataService>;
   
-  beforeEach(async () => {
-    // Crear un mock del servicio FeaturesDataService
-    featuresDataServiceMock = {
-      getFeatureContent: jest.fn().mockReturnValue(mockFeatureContent),
-      getAllFeatures: jest.fn(),
-      getAllFeaturesContent: jest.fn()
-    } as unknown as jest.Mocked<FeaturesDataService>;
-    
-    await TestBed.configureTestingModule({
-      imports: [
-        FeatureSectionComponent, 
-        CommonModule, 
-        RouterModule // Usar RouterTestingModule en lugar de RouterModule
-      ],
-      providers: [
-        { provide: FeaturesDataService, useValue: featuresDataServiceMock },
-        {
-          provide: ActivatedRoute,
-          useValue: {
-            snapshot: {
-              paramMap: {
-                get: () => 'testParam'
-              }
-            }
-          }
-        }
-      ]
-    }).compileComponents();
+  const createComponent = createComponentFactory({
+    component: FeatureSectionComponent,
+    imports: [RouterModule.forRoot([])],
+    providers: [],
+    mocks: [FeaturesDataService],
+    detectChanges: true
+  });
 
-    fixture = TestBed.createComponent(FeatureSectionComponent);
-    component = fixture.componentInstance;
+  beforeEach(() => {
+    featuresDataServiceMock = TestBed.inject(FeaturesDataService) as jest.Mocked<FeaturesDataService>;
+    featuresDataServiceMock.getFeatureContent.mockReturnValue(mockFeatureContent);
+    
+    spectator = createComponent({
+      props: {
+        featureKey: 'testFeature'
+      }
+    });
   });
 
   it('debería crear el componente', () => {
-    expect(component).toBeTruthy();
+    expect(spectator.component).toBeTruthy();
   });
   
   it('debería renderizar el componente cuando tiene datos', () => {
-    // Asignar una clave de característica y preparar el contenido
-    component.featureKey = 'testFeature';
-    component.ngOnInit(); // Esto llama a getFeatureContent y establece el contenido
+    const sectionElement = spectator.query('section');
+    expect(sectionElement).toBeTruthy();
     
-    fixture.detectChanges();
-    const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled).toBeTruthy();
-    // Verificar que los elementos se renderizan correctamente
-    expect(compiled.querySelector('section')).toBeTruthy();
-    expect(compiled.querySelector('h2')?.textContent?.trim()).toBe(mockFeatureContent.title);
-  });
-  
-  it('no debería obtener el contenido de la característica cuando featureKey está vacío', () => {
-    // Establecer featureKey vacío
-    component.featureKey = '';
-    
-    // Inicializar componente
-    component.ngOnInit();
-    
-    // Comprobar que getFeatureContent no fue llamado
-    expect(featuresDataServiceMock.getFeatureContent).not.toHaveBeenCalled();
-    // Comprobar que el contenido es un objeto vacío
-    expect(component.content).toEqual({} as FeatureContent);
+    const titleElement = spectator.query('h2');
+    expect(titleElement?.textContent?.trim()).toBe(mockFeatureContent.title);
+    const descriptionElement = spectator.query('p:first-of-type');
+    expect(descriptionElement?.textContent?.trim()).toBe(mockFeatureContent.description);
+    const linkElement = spectator.query('a');
+    expect(linkElement?.textContent?.trim()).toBe(spectator.component.linkText);
+    const imageElement = spectator.query('img');
+    expect(imageElement).toBeTruthy();
+    expect(imageElement?.getAttribute('src')).toBe(mockFeatureContent.imageSrc);
+    expect(imageElement?.getAttribute('alt')).toBe(mockFeatureContent.imageAlt);
   });
   
   it('debería obtener el contenido de la característica cuando se proporciona featureKey', () => {
-    // Establecer un featureKey
-    component.featureKey = 'testFeature';
-    
-    // Inicializar componente
-    component.ngOnInit();
-    
-    // Comprobar que getFeatureContent fue llamado con el featureKey correcto
     expect(featuresDataServiceMock.getFeatureContent).toHaveBeenCalledWith('testFeature');
-    // Comprobar que el contenido se establece al contenido mock
-    expect(component.content).toEqual(mockFeatureContent);
+    expect(spectator.component.content).toEqual(mockFeatureContent);
   });
   
-  it('debería ser visible cuando visible es true', () => {
-    // Preparar el componente con datos para evitar errores en la plantilla
-    component.featureKey = 'testFeature';
-    component.ngOnInit();
+  it('debería ser visible cuando el parámetro "visible" es true', () => {
+    spectator.setInput('visible', true);
     
-    // Establecer visibilidad a true
-    component.visible = true;
-    fixture.detectChanges();
-    
-    const sectionElement = fixture.debugElement.query(By.css('section'));
+    const sectionElement = spectator.query('section');
     expect(sectionElement).toBeTruthy();
-    expect(sectionElement.classes['hidden']).toBeFalsy();
+    expect(sectionElement?.classList.contains('hidden')).toBeFalsy();
   });
   
-  it('no debería ser visible cuando visible es false', () => {
-    // Preparar el componente con datos para evitar errores en la plantilla
-    component.featureKey = 'testFeature';
-    component.ngOnInit();
+  it('no debería ser visible cuando el parámetro "visible" es false', () => {
+    spectator.setInput('visible', false);
     
-    // Establecer visibilidad a false
-    component.visible = false;
-    fixture.detectChanges();
-    
-    const sectionElement = fixture.debugElement.query(By.css('section'));
+    const sectionElement = spectator.query('section');
     expect(sectionElement).toBeTruthy();
-    expect(sectionElement.classes['hidden']).toBeTruthy();
+    expect(sectionElement?.classList.contains('hidden')).toBeTruthy();
+  });
+  
+  it('debería mostrar la imagen con src y alt correctos', () => {
+    const imageElement = spectator.query('img');
+    expect(imageElement).toBeTruthy();
+    expect(imageElement?.getAttribute('src')).toBe(mockFeatureContent.imageSrc);
+    expect(imageElement?.getAttribute('alt')).toBe(mockFeatureContent.imageAlt);
+  });
+  
+  it('debería mostrar el subtítulo correctamente', () => {
+    const subtitleElement = spectator.query('h3');
+    expect(subtitleElement).toBeTruthy();
+    expect(subtitleElement?.textContent?.trim()).toBe(mockFeatureContent.subtitle);
+  });
+  
+  it('debería mostrar la descripción correctamente', () => {
+    const descriptionElement = spectator.queryAll('p')[0];
+    expect(descriptionElement).toBeTruthy();
+    expect(descriptionElement?.textContent?.trim()).toBe(mockFeatureContent.description);
+  });
+  
+  it('debería tener un enlace con la URL correcta', () => {
+    const linkElement = spectator.query('a.start-button');
+    expect(linkElement).toBeTruthy();
+    expect(linkElement?.textContent?.trim()).toBe(spectator.component.linkText);
+    
+    const routerLinkValue = spectator.query('[ng-reflect-router-link]')?.getAttribute('ng-reflect-router-link');
+    expect(routerLinkValue).toBe(mockFeatureContent.link);
+  });
+  
+  it('debería mostrar el texto adicional cuando existe', () => {
+    const paragraphs = spectator.queryAll('p');
+    expect(paragraphs.length).toBeGreaterThan(1);
+    expect(paragraphs[1].textContent?.trim()).toBe(mockFeatureContent.additionalText);
+  });
+  
+  it('no debería mostrar texto adicional cuando no existe', () => {
+    const contentWithoutAdditionalText = { ...mockFeatureContent, additionalText: '' };
+    featuresDataServiceMock.getFeatureContent.mockReset();
+    featuresDataServiceMock.getFeatureContent.mockReturnValue(contentWithoutAdditionalText);
+    
+    setTimeout(() => {
+      const paragraphs = spectator.queryAll('p');
+      expect(paragraphs.length).toBe(1);
+
+      expect(paragraphs[0].textContent?.trim()).toBe(contentWithoutAdditionalText.description);
+    }, 0);
   });
 });

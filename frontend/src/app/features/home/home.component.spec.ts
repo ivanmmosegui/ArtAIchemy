@@ -1,83 +1,114 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
 import { HomeComponent } from './home.component';
-import { FeaturesDataService } from '../../shared/data/features-data.service';
-import { ElementRef } from '@angular/core';
+import { FeaturesDataService, FeatureContent } from '../../shared/data/features-data.service';
+import { FeatureSectionComponent } from '../../components/feature-section/feature-section.component';
+import { ScrollTopModule } from 'primeng/scrolltop';
 import { RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
+import { ElementRef } from '@angular/core';
+import { TestBed } from '@angular/core/testing';
 
 describe('HomeComponent', () => {
-  let component: HomeComponent;
-  let fixture: ComponentFixture<HomeComponent>;
+  let spectator: Spectator<HomeComponent>;
   let featuresDataServiceMock: jest.Mocked<FeaturesDataService>;
-
-  beforeEach(() => {
-    // Configurar los temporizadores falsos de Jest
-    jest.useFakeTimers();
-    
-    featuresDataServiceMock = {
-      getAllFeatures: jest.fn().mockReturnValue(['feature1', 'feature2']),
-      getFeatureContent: jest.fn().mockReturnValue({ title: 'Test Feature' }),
-      getAllFeaturesContent: jest.fn()
-    } as unknown as jest.Mocked<FeaturesDataService>;
-
-    TestBed.configureTestingModule({
-      imports: [
-        CommonModule,
-        RouterModule.forRoot([])
-      ],
-      providers: [
-        { provide: FeaturesDataService, useValue: featuresDataServiceMock }
-      ],
-    }).compileComponents();
-
-    fixture = TestBed.createComponent(HomeComponent);
-    component = fixture.componentInstance;
+  
+  const createComponent = createComponentFactory({
+    component: HomeComponent,
+    imports: [
+      CommonModule, 
+      FeatureSectionComponent,
+      ScrollTopModule,
+      RouterModule.forRoot([])
+    ],
+    mocks: [FeaturesDataService],
+    detectChanges: true
   });
 
-  // Restaurar los temporizadores reales después de cada prueba
+  beforeEach(() => {
+    jest.useFakeTimers();
+    featuresDataServiceMock = TestBed.inject(FeaturesDataService) as jest.Mocked<FeaturesDataService>;
+    featuresDataServiceMock.getAllFeatures.mockReturnValue(['feature1', 'feature2']);
+    featuresDataServiceMock.getFeatureContent.mockReturnValue({
+      title: 'Test Feature',
+      subtitle: 'Test Subtitle',
+      description: 'Test Description',
+      additionalText: 'Test Additional Text',
+      imageSrc: 'test-image.jpg',
+      imageAlt: 'Test Image Alt',
+      link: '/test-link'
+    });
+    spectator = createComponent();
+  });
+
   afterEach(() => {
     jest.useRealTimers();
   });
 
   it('debería crear el componente', () => {
-    expect(component).toBeTruthy();
+    expect(spectator.component).toBeTruthy();
   });
 
   it('debería inicializar featureKeys en ngOnInit', () => {
-    component.ngOnInit();
     expect(featuresDataServiceMock.getAllFeatures).toHaveBeenCalled();
-    expect(component.featureKeys).toEqual(['feature1', 'feature2']);
+    expect(spectator.component.featureKeys).toEqual(['feature1', 'feature2']);
   });
 
   it('debería establecer el índice de la pestaña activa', () => {
-    component.setActiveTab(2);
-    expect(component.activeTabIndex).toBe(2);
+    spectator.component.setActiveTab(2);
+    expect(spectator.component.activeTabIndex).toBe(2);
   });
 
   it('debería obtener el título de la característica desde el servicio', () => {
-    const title = component.getFeatureTitle('feature1');
+    const title = spectator.component.getFeatureTitle('feature1');
+    
     expect(featuresDataServiceMock.getFeatureContent).toHaveBeenCalledWith('feature1');
     expect(title).toBe('Test Feature');
   });
 
   it('debería desplazarse a la sección de características cuando se llama a scrollToFeatures', () => {
-    // Crear un espía para el método scrollIntoView
+    spectator.detectChanges();
     const scrollIntoViewMock = jest.fn();
     
-    // Simular el nativeElement y su método scrollIntoView
-    component.featuresSection = {
+    spectator.component.featuresSection = {
       nativeElement: {
         scrollIntoView: scrollIntoViewMock
       }
     } as unknown as ElementRef;
 
-    // Llamar al método a probar
-    component.scrollToFeatures();
+    spectator.component.scrollToFeatures();
     
-    // Usar setTimeout para esperar a que se complete el setTimeout interno
     jest.advanceTimersByTime(100);
+    expect(scrollIntoViewMock).toHaveBeenCalledWith({
+      behavior: 'smooth',
+      block: 'start'
+    });
+  });
+
+  it('debería mostrar el título y el subtítulo de bienvenida', () => {
+    const title = spectator.query('#home-title');
+    const subtitle = spectator.query('#home-subtitle');
+    expect(title).toBeTruthy();
+    expect(subtitle).toBeTruthy();
+    expect(title?.textContent).toContain('Bienvenido a ArtAlchemy');
+    expect(subtitle?.textContent).toContain('Tu plataforma de modernización de obras de arte');
+  });
+
+  it('debería mostrar botones de navegación', () => {
+    const startButton = spectator.query('#home-start-button');
+    const featuresButton = spectator.query('#home-features-button');
+    const aboutButton = spectator.query('#home-about-button');
     
-    // Comprobar si scrollIntoView fue llamado con los parámetros correctos
-    expect(scrollIntoViewMock).toHaveBeenCalled();
+    expect(startButton).toBeTruthy();
+    expect(featuresButton).toBeTruthy();
+    expect(aboutButton).toBeTruthy();
+    expect(startButton?.textContent?.trim()).toBe('Comenzar');
+    expect(featuresButton?.textContent?.trim()).toBe('¿Qué puedo hacer?');
+    expect(aboutButton?.textContent?.trim()).toBe('¿Qué es ArtAIchemy?');
+  });
+
+  it('debería mostrar la sección con las funcionalidades', () => {
+    const featuresSection = spectator.query('#features-section');
+
+    expect(featuresSection).toBeTruthy();
   });
 });

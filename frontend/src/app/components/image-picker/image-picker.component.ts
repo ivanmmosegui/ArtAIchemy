@@ -3,14 +3,7 @@ import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import JSZip from 'jszip';
 import { saveAs } from 'file-saver';
-
-export interface PickableFile {
-  id: string;
-  base64: string;
-  selected: boolean;
-  name?: string;
-  isVideo?: boolean;
-}
+import { PickableFile } from '../../api/types';
 
 @Component({
   selector: 'app-image-picker',
@@ -22,15 +15,9 @@ export class ImagePickerComponent {
 
     @Input() files: PickableFile[] = [];
     @Input() fileType: string = "";
-    @Output() confirmedSelection = new EventEmitter<PickableFile[]>();
   
     pickFile(img: PickableFile): void {
       img.selected = !img.selected;
-    }
-  
-    confirmPick(): void {
-      const selectedImages = this.files.filter((img) => img.selected);
-      this.confirmedSelection.emit(selectedImages);
     }
     
     async downloadPick() {

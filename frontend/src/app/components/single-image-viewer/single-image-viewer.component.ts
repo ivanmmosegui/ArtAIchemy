@@ -1,8 +1,8 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { PickableFile } from '../image-picker/image-picker.component';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { ResultFileType } from '../image-selector-wrapper/image-selector-wrapper.component';
+import { PickableFile } from '../../api/types';
 
 @Component({
   selector: 'app-single-image-viewer',
@@ -19,8 +19,6 @@ export class SingleImageViewerComponent implements OnInit{
   ngOnInit() {
     if (this.file) {
       this.isVideo = this.fileType === ResultFileType.MP4;
-      console.log(this.isVideo ? 'Es un video' : 'No es un video');
-      console.log(this.file);
     }
   }
 
