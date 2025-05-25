@@ -85,10 +85,9 @@ frontend-build:
 # Deploy frontend to Netlify - Using direct deploy approach
 deploy-frontend-to-netlify:
   stage: deploy
-  image: node:latest
+  image: node:${NODE_VERSION}
   before_script:
     - npm install -g netlify-cli
-    - netlify login -i "$NETLIFY_AUTH_TOKEN"
   script:
     - cd frontend
     - netlify deploy --dir=./dist/frontend --prod --site=$NETLIFY_SITE_ID --auth=$NETLIFY_AUTH_TOKEN
