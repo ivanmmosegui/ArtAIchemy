@@ -5,7 +5,6 @@ import { DialogModule } from 'primeng/dialog';
 import { DockModule } from 'primeng/dock';
 import { CanvasComponent } from '../canvas/canvas.component';
 import { CommonModule } from '@angular/common';
-import { StickersService } from '../../services/stickers.service';
 
 @Component({
   selector: 'app-stickers2',
@@ -22,7 +21,7 @@ export class Stickers2Component implements OnInit {
   @ViewChild('stickers_canvas', { static: false }) stickersCanvas!: ElementRef<HTMLDivElement>;
   @ViewChild(CanvasComponent, { static: false }) canvasComponent!: CanvasComponent;
 
-  constructor(private stickersService: StickersService) { }
+  constructor() { }
 
   ngOnInit() {
     this.items = [
@@ -46,9 +45,9 @@ export class Stickers2Component implements OnInit {
         .map(obj => [Math.floor(obj.left!), Math.floor(obj.top!)]);
     const redPoints = canvasObjects.filter(obj => obj.type === 'circle' && obj.fill === 'red')
         .map(obj => [Math.floor(obj.left!), Math.floor(obj.top!)]);
-    this.stickersService.getStickers(this.imageBase64, greenPoints, redPoints, boxes).subscribe((response) => {
-      this.display = false;
-    });
+    // this.stickersService.getStickers(this.imageBase64, greenPoints, redPoints, boxes).subscribe((response) => {
+    //   this.display = false;
+    // });
   }
 
 

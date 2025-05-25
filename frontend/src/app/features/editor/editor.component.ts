@@ -8,7 +8,6 @@ import { ProgressBarModule } from 'primeng/progressbar';
 import { CommonModule } from '@angular/common';
 import { Popover, PopoverModule } from 'primeng/popover';
 import { Image } from '../../models/image.model';
-import { Stickers2Component } from '../../components/stickers2/stickers2.component';
 import { UploadComponent } from '../../components/upload/upload.component';
 import { FormsModule } from '@angular/forms';
 import { ImageContainerComponent } from "../../components/image-container/image-container.component";
@@ -18,7 +17,7 @@ import { Observable } from 'rxjs';
   selector: 'app-editor',
   templateUrl: './editor.component.html',
   styleUrls: ['./editor.component.scss'],
-  imports: [ImageContainerComponent, ButtonModule, ImageModule, Menu, ProgressBarModule, CommonModule, FormsModule, PopoverModule, UploadComponent, Stickers2Component, ImageContainerComponent]
+  imports: [ImageContainerComponent, ButtonModule, ImageModule, Menu, ProgressBarModule, CommonModule, FormsModule, PopoverModule, UploadComponent, ImageContainerComponent]
 })
 export class EditorComponent implements OnInit {
 
@@ -27,7 +26,7 @@ export class EditorComponent implements OnInit {
   currentBase64: string = '';
   loading: boolean = false;
   @ViewChild('nstPopover') nstPopover!: Popover;
-  @ViewChild('stickersDialog') stickersDialog!: Stickers2Component;
+  //@ViewChild('stickersDialog') stickersDialog!: Stickers2Component;
   @ViewChild('imageContainer') imageContainer!: ImageContainerComponent;
   
   removeBackground = (imageBase64: string): Observable<Image> => {
@@ -65,13 +64,13 @@ export class EditorComponent implements OnInit {
               this.nstPopover.toggle(event.originalEvent);
             }
           },
-          {
-            label: 'Stickers', 
-            icon: 'pi pi-images', 
-            command: () => {
-              this.stickersDialog.showStickersDialog(this.imageContainer.currentBase64);
-            }
-          }
+          // {
+          //   label: 'Stickers', 
+          //   icon: 'pi pi-images', 
+          //   command: () => {
+          //     this.stickersDialog.showStickersDialog(this.imageContainer.currentBase64);
+          //   }
+          // }
         ]
       }
     ]
