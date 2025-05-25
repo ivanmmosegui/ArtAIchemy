@@ -66,21 +66,21 @@ frontend-build:
       - .gitlab-ci.yml
 
 # Docker Build Jobs - Keep for the backend
-backend-docker-build:
-  stage: build
-  image: docker:latest
-  services:
-    - docker:dind
-  before_script:
-    - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
-  script:
-    - cd backend
-    - docker build -t $CI_REGISTRY_IMAGE/backend:$CI_COMMIT_SHA -t $CI_REGISTRY_IMAGE/backend:latest .
-    - docker push $CI_REGISTRY_IMAGE/backend:$CI_COMMIT_SHA
-    - docker push $CI_REGISTRY_IMAGE/backend:latest
-  only:
-    - main
-    - tags
+# backend-docker-build:
+#   stage: build
+#   image: docker:latest
+#   services:
+#     - docker:dind
+#   before_script:
+#     - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
+#   script:
+#     - cd backend
+#     - docker build -t $CI_REGISTRY_IMAGE/backend:$CI_COMMIT_SHA -t $CI_REGISTRY_IMAGE/backend:latest .
+#     - docker push $CI_REGISTRY_IMAGE/backend:$CI_COMMIT_SHA
+#     - docker push $CI_REGISTRY_IMAGE/backend:latest
+#   only:
+#     - main
+#     - tags
 
 # Deploy frontend to Netlify - Using direct deploy approach
 deploy-frontend-to-netlify:
@@ -105,14 +105,14 @@ deploy-frontend-to-netlify:
     - main
 
 # Deploy backend (Render) - Using simple webhook
-deploy-backend-to-render:
-  stage: deploy
-  image: curlimages/curl
-  script:
-    # Trigger Render deploy with a simple webhook call
-    - 'curl -X POST $RENDER_DEPLOY_HOOK -H "Content-Type: application/json" -d "{\"deploy\": true}"'
-  environment:
-    name: backend-production
-    url: $RENDER_SERVICE_URL
-  only:
-    - main
+# deploy-backend-to-render:
+#   stage: deploy
+#   image: curlimages/curl
+#   script:
+#     # Trigger Render deploy with a simple webhook call
+#     - 'curl -X POST $RENDER_DEPLOY_HOOK -H "Content-Type: application/json" -d "{\"deploy\": true}"'
+#   environment:
+#     name: backend-production
+#     url: $RENDER_SERVICE_URL
+#   only:
+#     - main
