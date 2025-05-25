@@ -88,7 +88,6 @@ deploy-frontend-to-netlify:
   image: node:${NODE_VERSION}
   before_script:
     - npm install -g netlify-cli
-    - netlify login -i "$NETLIFY_AUTH_TOKEN"
   script:
     - cd frontend
     - netlify deploy --dir=./dist --prod --auth=$NETLIFY_AUTH_TOKEN
