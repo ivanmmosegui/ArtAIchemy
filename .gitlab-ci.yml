@@ -88,15 +88,18 @@ deploy-frontend-to-netlify:
   image: node:${NODE_VERSION}
   before_script:
     - npm install -g netlify-cli
-    - echo netlify login -i "$NETLIFY_AUTH_TOKEN"
+    - netlify login -i "$NETLIFY_AUTH_TOKEN"
   script:
     - cd frontend
-    - netlify deploy --dir=./dist/frontend --prod --site=$NETLIFY_SITE_ID --auth=$NETLIFY_AUTH_TOKEN
+    - mkdir -p .netlify
+    - echo "{\"siteId\": \"$NETLIFY_SITE_ID\"}" > .netlify/state.json
+    - netlify deploy --dir=./dist/frontend --prod --auth=$NETLIFY_AUTH_TOKEN
   environment:
     name: frontend-production
     url: $NETLIFY_SITE_URL
   only:
     - main
+
 
 # Deploy backend (Render) - Using simple webhook
 # deploy-backend-to-render:
