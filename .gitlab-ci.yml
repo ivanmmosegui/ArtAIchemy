@@ -36,7 +36,7 @@ frontend-test:
   image: node:${NODE_VERSION}
   before_script:
     - cd frontend
-    - npm ci
+    - npm ci --no-optional
   script:
     - npm test -- --coverage
   coverage: '/All files[^|]*\|[^|]*\s+([\d\.]+)/'
@@ -54,7 +54,7 @@ frontend-build:
   image: node:${NODE_VERSION}
   before_script:
     - cd frontend
-    - npm ci
+    - npm ci --no-optional
   script:
     - npm run build
   artifacts:
