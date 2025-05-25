@@ -25,10 +25,10 @@ backend-test:
     paths:
       - backend/coverage/
     expire_in: 1 week
-  only:
-    changes:
-      - backend/**/*
-      - .gitlab-ci.yml
+  # only:
+  #   changes:
+  #     - backend/**/*
+  #     - .gitlab-ci.yml
 
 # Frontend Jobs
 frontend-test:
@@ -44,10 +44,10 @@ frontend-test:
     paths:
       - frontend/coverage/
     expire_in: 1 week
-  only:
-    changes:
-      - frontend/**/*
-      - .gitlab-ci.yml
+  # only:
+  #   changes:
+  #     - frontend/**/*
+  #     - .gitlab-ci.yml
 
 frontend-build:
   stage: build
