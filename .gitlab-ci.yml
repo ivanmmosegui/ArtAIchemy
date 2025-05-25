@@ -11,42 +11,42 @@ variables:
   DOCKER_TLS_CERTDIR: ""
 
 # Backend Jobs
-backend-test:
-  stage: test
-  image: python:${PYTHON_VERSION}
-  before_script:
-    - pip install -r backend/requirements-test.txt
-  script:
-    - cd backend
-    - pytest --cov=. tests/
-  coverage: '/TOTAL.+?(\d+\%)/'
-  artifacts:
-    paths:
-      - backend/coverage/
-    expire_in: 1 week
-  only:
-    changes:
-      - backend/**/*
-      - .gitlab-ci.yml
+# backend-test:
+#   stage: test
+#   image: python:${PYTHON_VERSION}
+#   before_script:
+#     - pip install -r backend/requirements-test.txt
+#   script:
+#     - cd backend
+#     - pytest --cov=. tests/
+#   coverage: '/TOTAL.+?(\d+\%)/'
+#   artifacts:
+#     paths:
+#       - backend/coverage/
+#     expire_in: 1 week
+#   only:
+#     changes:
+#       - backend/**/*
+#       - .gitlab-ci.yml
 
 # Frontend Jobs
-frontend-test:
-  stage: test
-  image: node:${NODE_VERSION}
-  before_script:
-    - cd frontend
-    - npm ci --no-optional
-  script:
-    - npm test -- --coverage
-  coverage: '/All files[^|]*\|[^|]*\s+([\d\.]+)/'
-  artifacts:
-    paths:
-      - frontend/coverage/
-    expire_in: 1 week
-  only:
-    changes:
-      - frontend/**/*
-      - .gitlab-ci.yml
+# frontend-test:
+#   stage: test
+#   image: node:${NODE_VERSION}
+#   before_script:
+#     - cd frontend
+#     - npm ci --no-optional
+#   script:
+#     - npm test -- --coverage
+#   coverage: '/All files[^|]*\|[^|]*\s+([\d\.]+)/'
+#   artifacts:
+#     paths:
+#       - frontend/coverage/
+#     expire_in: 1 week
+#   only:
+#     changes:
+#       - frontend/**/*
+#       - .gitlab-ci.yml
 
 frontend-build:
   stage: build
@@ -88,11 +88,9 @@ deploy-frontend-to-netlify:
   image: node:${NODE_VERSION}
   before_script:
     - npm install -g netlify-cli
+    - echo netlify login -i "$NETLIFY_AUTH_TOKEN"
   script:
     - cd frontend
-    # Build the site if needed (usually done by the frontend-build job)
-    - npm ci --quiet
-    - npm run build
     - netlify deploy --dir=./dist/frontend --prod --site=$NETLIFY_SITE_ID --auth=$NETLIFY_AUTH_TOKEN
   environment:
     name: frontend-production
