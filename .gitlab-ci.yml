@@ -94,7 +94,7 @@ deploy-frontend-to-netlify:
     - cd frontend
     - mkdir -p .netlify
     - cp netlify_state.json .netlify/state.json
-    - netlify deploy --dir=./dist/frontend/browser --prod --site=$NETLIFY_SITE_ID --auth=$NETLIFY_AUTH_TOKEN
+    - netlify deploy --dir=./dist/frontend/browser --prod --site=$NETLIFY_SITE_ID --auth=$NETLIFY_AUTH_TOKEN --json --no-build
   environment:
     name: frontend-production
     url: $NETLIFY_SITE_URL
