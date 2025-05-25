@@ -16,7 +16,6 @@ backend-test:
   image: python:${PYTHON_VERSION}
   before_script:
     - pip install -r backend/requirements-test.txt
-    - pip install pytest pytest-cov
   script:
     - cd backend
     - pytest --cov=. tests/
@@ -61,10 +60,10 @@ frontend-build:
     paths:
       - frontend/dist/
     expire_in: 1 week
-  only:
-    changes:
-      - frontend/**/*
-      - .gitlab-ci.yml
+  # only:
+  #   changes:
+  #     - frontend/**/*
+  #     - .gitlab-ci.yml
 
 # Docker Build Jobs - Keep for the backend
 backend-docker-build:

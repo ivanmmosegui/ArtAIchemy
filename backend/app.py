@@ -1,41 +1,89 @@
 from flask import Flask, jsonify, request
 from flask_cors import CORS
-from options.stereo import StereoscopyGenerator
-from options.stickers import StickerGenerator
-from options.nst import StyleTransfer
-from options.upscaling import ImageUpscaler
-from options.bg_removing import remove
-from options.portrait_animation import PortraitAnimator
 import os
 import base64
 import logging
+
+# Constants - defined at module level so they can be imported directly
+MAIN_IMAGE_NAME = 'mainImage'
+NST_IMAGE_NAME = 'styleImage'
+STEREOSCOPY_IMAGE_NAME = 'pairImage'
+PORTRAIT_ANIMATION_VIDEO = 'animationVideo'
 
 # Logger básico
 logging.basicConfig(level=logging.INFO, 
                     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s')
 logger = logging.getLogger(__name__)
 
+# Check if we're in testing mode via environment variable
+TESTING = os.environ.get('TESTING', 'False').lower() == 'true'
+
+# Create Flask app
 app = Flask(__name__)
 CORS(app)
 
-MAIN_IMAGE_NAME = 'mainImage'
-NST_IMAGE_NAME = 'styleImage'
-STEREOSCOPY_IMAGE_NAME = 'pairImage'
-PORTRAIT_ANIMATION_VIDEO = 'animationVideo'
-
-# Inicializar modulos
-logger.info("Initializing AI models...")
-try:
+# Conditional imports based on testing mode
+if not TESTING:
+    # Real implementation with actual AI models
+    from options.stereo import StereoscopyGenerator
+    from options.stickers import StickerGenerator
+    from options.nst import StyleTransfer
+    from options.upscaling import ImageUpscaler
+    from options.bg_removing import remove
+    from options.portrait_animation import PortraitAnimator
+    
+    # Inicializar modulos
+    logger.info("Initializing AI models...")
+    try:
+        stereo_generator = StereoscopyGenerator()
+        sticker_generator = StickerGenerator()
+        style_transfer = StyleTransfer()
+        # upscaler = ImageUpscaler()  # Currently commented out
+        portrait_animator = PortraitAnimator()
+        logger.info("All models initialized successfully")
+    except Exception as e:
+        logger.error(f"Error initializing models: {str(e)}")
+        raise
+else:
+    # Mock implementation for testing
+    logger.info("Running in test mode with mock implementations")
+    
+    def remove(image_data):
+        """Mock background removal function"""
+        return "mocked_bg_removal_result"
+    
+    class StereoscopyGenerator:
+        def generate_stereo(self, *args, **kwargs):
+            """Mock stereoscopy generation"""
+            return "mocked_stereo_result"
+    
+    class StickerGenerator:
+        def generate_stickers(self, *args, **kwargs):
+            """Mock sticker generation"""
+            return ["mocked_sticker_1", "mocked_sticker_2"]
+    
+    class StyleTransfer:
+        def apply_style(self, *args, **kwargs):
+            """Mock style transfer"""
+            return "mocked_style_transfer_result"
+    
+    class ImageUpscaler:
+        def upscale(self, *args, **kwargs):
+            """Mock image upscaling"""
+            return "mocked_upscale_result"
+    class PortraitAnimator:
+        def animate(self, *args, **kwargs):
+            """Mock portrait animation"""
+            return "mocked_animation_result"
+    
+    # Initialize the mock objects
     stereo_generator = StereoscopyGenerator()
     sticker_generator = StickerGenerator()
     style_transfer = StyleTransfer()
-    # upscaler = ImageUpscaler()
+    # upscaler = ImageUpscaler()  # Keep commented out to match real implementation
     portrait_animator = PortraitAnimator()
-    logger.info("All models initialized successfully")
-except Exception as e:
-    logger.error(f"Error initializing models: {str(e)}")
-    raise
 
+# Route definitions
 @app.route('/api/data')
 def get_data():
     return jsonify({'message': 'Hello from Python backend!'})
@@ -68,13 +116,13 @@ def api_nst():
     except Exception as e:
         logger.error(f"Error in neural style transfer: {str(e)}")
         return jsonify({'error': f'Style transfer failed: {str(e)}'}), 500
-
+            
 # @app.route('/api/ups', methods=['POST'])
 # def api_upscaling():
 #     data = request.get_json()
 #     if not data or MAIN_IMAGE_NAME not in data:
 #         return jsonify({'error': 'No image data provided'}), 400
-
+#
 #     try:
 #         main_image_base64 = data[MAIN_IMAGE_NAME].split(",")[1]
 #         result = upscaler.upscale(main_image_base64)
@@ -140,7 +188,7 @@ def main(option):
     if (option == "nst"):
         style_transfer.apply_style(images["Hedgehog.jpg"], images["Kandinsky.jpg"])
     elif (option == "ups"):
-        upscaler.upscale(images["hand.jpg"])
+        pass # upscaler.upscale(images["hand.jpg"])
     elif (option == "bg_remove"):
         remove(images["Hedgehog.jpg"])
     elif (option == "stickers"):

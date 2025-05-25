@@ -1,4 +1,8 @@
+import os
 import pytest
+
+# Set the TESTING environment variable to True
+os.environ['TESTING'] = 'true'
 
 exitcode = pytest.main([
     '-v', 
