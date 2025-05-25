@@ -58,7 +58,7 @@ frontend-build:
     - npm run build
   artifacts:
     paths:
-      - frontend/dist/
+      - frontend/dist/frontend
     expire_in: 1 week
   only:
     changes:
@@ -85,15 +85,12 @@ frontend-build:
 # Deploy frontend to Netlify - Using direct deploy approach
 deploy-frontend-to-netlify:
   stage: deploy
-  image: node:${NODE_VERSION}
-  before_script:
-    - npm install -g netlify-cli
   script:
     - cd frontend
-    - netlify deploy --dir=./dist --prod --auth=$NETLIFY_AUTH_TOKEN
-  environment:
-    name: frontend-production
-    url: $NETLIFY_SITE_URL
+    - npm install -g netlify-cli
+    - netlify deploy --dir=./dist/frontend --site $NETLIFY_SITE_ID --prod --auth=$NETLIFY_AUTH_TOKEN
+  dependencies:
+    - build
   only:
     - main
 
