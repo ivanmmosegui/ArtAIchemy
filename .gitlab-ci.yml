@@ -91,12 +91,7 @@ deploy-frontend-to-netlify:
   script:
     - cd frontend
     - mkdir -p .netlify
-    - |
-      cat <<EOF > .netlify/state.json
-      {
-        "siteId": "$NETLIFY_SITE_ID"
-      }
-      EOF
+    - cp netlify_state.json .netlify/state.json
     - netlify deploy --dir=./dist/frontend/browser --prod --site=$NETLIFY_SITE_ID --auth=$NETLIFY_AUTH_TOKEN
   environment:
     name: frontend-production
