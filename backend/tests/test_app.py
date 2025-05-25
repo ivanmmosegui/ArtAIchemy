@@ -13,6 +13,8 @@ sys.modules['rembg'] = MagicMock()
 sys.modules['tensorflow'] = MagicMock()
 sys.modules['tensorflow_hub'] = MagicMock()
 sys.modules['stereoscopy'] = MagicMock()
+sys.modules['torch'] = MagicMock()
+sys.modules['torchvision'] = MagicMock()
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 from app import app, MAIN_IMAGE_NAME, NST_IMAGE_NAME, STEREOSCOPY_IMAGE_NAME, PORTRAIT_ANIMATION_VIDEO
