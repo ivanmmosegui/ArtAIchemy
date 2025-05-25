@@ -93,11 +93,7 @@ deploy-frontend-to-netlify:
     # Build the site if needed (usually done by the frontend-build job)
     - npm ci --quiet
     - npm run build
-    # Create a netlify.toml config for deployment
-    - echo 'site_id = "'$NETLIFY_SITE_ID'"' > netlify.toml 
-    - echo 'auth = "'$NETLIFY_AUTH_TOKEN'"' >> netlify.toml
-    # Use netlify CLI to deploy the site 
-    - netlify deploy --dir=./dist --prod
+    - netlify deploy --dir=./dist/frontend --prod --site=$NETLIFY_SITE_ID --auth=$NETLIFY_AUTH_TOKEN
   environment:
     name: frontend-production
     url: $NETLIFY_SITE_URL
