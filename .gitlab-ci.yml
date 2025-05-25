@@ -86,6 +86,8 @@ frontend-build:
 deploy-frontend-to-netlify:
   stage: deploy
   image: node:${NODE_VERSION}
+  dependencies:
+    - frontend-build
   before_script:
     - npm install -g netlify-cli
   script:
