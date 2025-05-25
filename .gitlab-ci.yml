@@ -91,7 +91,7 @@ deploy-frontend-to-netlify:
   script:
     - cd frontend
     - mkdir -p .netlify
-    - >
+    - |
       cat <<EOF > .netlify/state.json
       {
         "siteId": "$NETLIFY_SITE_ID"
