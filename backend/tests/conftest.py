@@ -1,8 +1,9 @@
 import pytest
 import sys
 import os
+from unittest.mock import MagicMock
 
-# Añadir el directorio padre al path para poder importar desde el módulo app
+# Ajustar la ruta de importación para acceder a app.py desde el directorio backend
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
 # Simular automáticamente los modelos de IA para evitar cargarlos durante las pruebas

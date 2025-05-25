@@ -5,7 +5,7 @@ import sys
 import os
 from unittest.mock import MagicMock
 
-# Simular módulos problemáticos
+sys.modules['stereoscopy'] = MagicMock()
 sys.modules['cv2'] = MagicMock()
 sys.modules['tensorflow'] = MagicMock()
 sys.modules['tensorflow_hub'] = MagicMock()
@@ -14,7 +14,6 @@ sys.modules['numpy'] = MagicMock()
 sys.modules['PIL'] = MagicMock()
 sys.modules['matplotlib'] = MagicMock()
 
-# Ajustar la ruta de importación para acceder a app.py desde el directorio backend
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 from app import app, MAIN_IMAGE_NAME, NST_IMAGE_NAME, STEREOSCOPY_IMAGE_NAME, PORTRAIT_ANIMATION_VIDEO
 
