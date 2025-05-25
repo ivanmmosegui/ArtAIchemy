@@ -89,8 +89,9 @@ deploy-frontend-to-netlify:
     - cd frontend
     - npm install -g netlify-cli
     - netlify deploy --dir=./dist/frontend --site $NETLIFY_SITE_ID --prod --auth=$NETLIFY_AUTH_TOKEN
-  dependencies:
-    - build
+  environment:
+    name: frontend-production
+    url: $NETLIFY_SITE_URL
   only:
     - main
 
