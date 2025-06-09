@@ -175,34 +175,6 @@ class PortraitAnimator:
                 shutil.rmtree(temp_dir, ignore_errors=True)
             except Exception as e:
                 print(f"Error limpiando archivos temporales: {str(e)}")
-    
-    def create_error_video(self, temp_dir):
-        # Crear un video de mensaje de error como respaldo si la animación falla
-        height, width = 400, 600
-        fps = 30
-        duration = 3  # segundos
-        
-        # Crear un video mostrando el error
-        fourcc = cv2.VideoWriter_fourcc(*'mp4v')
-        error_video_path = os.path.join(temp_dir, "error.mp4")
-        video = cv2.VideoWriter(error_video_path, fourcc, fps, (width, height))
-        
-        # Crear frames en blanco con texto de error
-        for _ in range(fps * duration):
-            frame = np.zeros((height, width, 3), dtype=np.uint8)
-            cv2.putText(frame, "Error procesando video", (50, height//2-40), 
-                       cv2.FONT_HERSHEY_SIMPLEX, 1, (255, 255, 255), 2)
-            cv2.putText(frame, "Revisar logs de LivePortrait", (50, height//2+40), 
-                       cv2.FONT_HERSHEY_SIMPLEX, 1, (255, 255, 255), 2)
-            video.write(frame)
-        
-        video.release()
-        
-        # Convertir video de error a base64
-        with open(error_video_path, "rb") as video_file:
-            video_data = video_file.read()
-            video_base64 = base64.b64encode(video_data).decode('utf-8')
-            return video_base64
 
 
 # Para compatibilidad hacia atrás

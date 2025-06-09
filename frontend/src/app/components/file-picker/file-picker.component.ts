@@ -6,18 +6,18 @@ import { saveAs } from 'file-saver';
 import { PickableFile } from '../../api/types';
 
 @Component({
-  selector: 'app-image-picker',
+  selector: 'app-file-picker',
   imports: [CommonModule, FormsModule],
-  templateUrl: './image-picker.component.html',
-  styleUrl: './image-picker.component.scss'
+  templateUrl: './file-picker.component.html',
+  styleUrl: './file-picker.component.scss'
 })
-export class ImagePickerComponent {
+export class FilePickerComponent {
 
     @Input() files: PickableFile[] = [];
     @Input() fileType: string = "";
   
-    pickFile(img: PickableFile): void {
-      img.selected = !img.selected;
+    pickFile(file: PickableFile): void {
+      file.selected = !file.selected;
     }
     
     async downloadPick() {

@@ -2,10 +2,10 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { PortraitAnimationComponent } from './portrait-animation.component';
 import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
-import { ImageService } from '../../services/image.service';
-import { ImageContainerComponent } from '../../components/image-container/image-container.component';
+import { ImageService } from '../../services/image/image.service';
+import { FileContainerComponent } from '../../components/file-container/file-container.component';
 import { of } from 'rxjs';
-import { ResultFileType } from '../../components/image-selector-wrapper/image-selector-wrapper.component';
+import { ResultFileType } from '../../api/types';
 
 describe('PortraitAnimationComponent', () => {
   let spectator: Spectator<PortraitAnimationComponent>;
@@ -17,7 +17,7 @@ describe('PortraitAnimationComponent', () => {
   
   const createComponent = createComponentFactory({
     component: PortraitAnimationComponent,
-    imports: [ImageContainerComponent],
+    imports: [FileContainerComponent],
     mocks: [ImageService],
     detectChanges: true
   });

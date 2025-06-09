@@ -1,16 +1,15 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
-import { ResultFileType } from '../image-selector-wrapper/image-selector-wrapper.component';
-import { PickableFile } from '../../api/types';
+import { PickableFile, ResultFileType } from '../../api/types';
 
 @Component({
-  selector: 'app-single-image-viewer',
+  selector: 'app-single-file-viewer',
   imports: [FormsModule, CommonModule],
-  templateUrl: './single-image-viewer.component.html',
-  styleUrl: './single-image-viewer.component.scss'
+  templateUrl: './single-file-viewer.component.html',
+  styleUrl: './single-file-viewer.component.scss'
 })
-export class SingleImageViewerComponent implements OnInit{
+export class SingleFileViewerComponent implements OnInit{
   @Input() file!: PickableFile;
   @Input() fileType: ResultFileType = ResultFileType.PNG;
   filename: string = 'imagen';

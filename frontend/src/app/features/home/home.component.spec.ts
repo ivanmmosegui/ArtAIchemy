@@ -1,6 +1,6 @@
 import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
 import { HomeComponent } from './home.component';
-import { FeaturesDataService, FeatureContent } from '../../shared/data/features-data.service';
+import { FeaturesDataService } from '../../services/features-data/features-data.service';
 import { FeatureSectionComponent } from '../../components/feature-section/feature-section.component';
 import { ScrollTopModule } from 'primeng/scrolltop';
 import { RouterModule } from '@angular/router';

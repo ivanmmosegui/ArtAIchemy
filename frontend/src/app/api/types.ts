@@ -6,6 +6,10 @@ export interface NSTRequest extends BaseImageRequest {
     styleImage: string;
 }
 
+export interface PortraitAnimationRequest extends BaseImageRequest {
+    animationVideo: string;
+}
+
 export interface StickersRequest extends BaseImageRequest {
     boxes: number[][];
     greenPoints: number[][]; 
@@ -75,4 +79,11 @@ export interface StereoscopyForm {
     outputFilename: string;
     outputFormat: string;
   };
+}
+
+export enum ResultFileType {
+  PNG = 'png',
+  JPEG = 'jpg',
+  GIF = 'gif',
+  MP4 = 'mp4'
 }

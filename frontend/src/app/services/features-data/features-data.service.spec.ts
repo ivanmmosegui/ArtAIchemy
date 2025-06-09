@@ -1,5 +1,5 @@
 import { createServiceFactory, SpectatorService } from '@ngneat/spectator/jest';
-import { FeaturesDataService, FeatureContent, FEATURE_KEYS, FEATURE_CONTENT } from './features-data.service';
+import { FeaturesDataService, FEATURE_KEYS, FEATURE_CONTENT } from './features-data.service';
 
 describe('FeaturesDataService', () => {
   let spectator: SpectatorService<FeaturesDataService>;

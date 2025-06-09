@@ -1,10 +1,10 @@
 import { createServiceFactory, SpectatorService } from '@ngneat/spectator/jest';
 import { ImageService } from './image.service';
 import { HttpClientTestingModule, HttpTestingController } from '@angular/common/http/testing';
-import { ApiRoutes } from '../api/api-routes';
-import { mapStereoscopyFormToDto } from '../features/stereoscopy/stereoscopy.mapper';
-import { StereoscopyForm } from '../api/types';
-import { createFileResponse, createFileListResponse } from '../api/types';
+import { ApiRoutes } from '../../api/api-routes';
+import { mapStereoscopyFormToDto } from '../../features/stereoscopy/stereoscopy.mapper';
+import { StereoscopyForm } from '../../api/types';
+import { createFileResponse, createFileListResponse } from '../../api/types';
 
 jest.mock('../features/stereoscopy/stereoscopy.mapper');
 

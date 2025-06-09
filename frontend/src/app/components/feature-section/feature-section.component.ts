@@ -1,7 +1,8 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FeaturesDataService, FeatureContent } from '../../shared/data/features-data.service';
+import { FeaturesDataService } from '../../services/features-data/features-data.service';
 import { RouterModule } from '@angular/router';
+import { FeatureContent } from '../../models/feature-content.model';
 
 @Component({
   selector: 'app-feature-section',
@@ -18,12 +19,12 @@ export class FeatureSectionComponent implements OnInit {
   linkText: string = '¡Quiero probar!';
   
   constructor(
-    private featuresDataService: FeaturesDataService
+    private dataService: FeaturesDataService
   ) {}
   
   ngOnInit() {
     if (this.featureKey) {
-      this.content = this.featuresDataService.getFeatureContent(this.featureKey);
+      this.content = this.dataService.getFeatureContent(this.featureKey);
     }
   }
 }

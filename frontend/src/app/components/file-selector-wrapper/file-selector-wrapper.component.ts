@@ -1,23 +1,16 @@
 import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
-import { ImagePickerComponent } from '../image-picker/image-picker.component';
-import { SingleImageViewerComponent } from '../single-image-viewer/single-image-viewer.component';
+import { FilePickerComponent } from '../file-picker/file-picker.component';
+import { SingleFileViewerComponent } from '../single-file-viewer/single-file-viewer.component';
 import { CommonModule } from '@angular/common';
-import { PickableFile } from '../../api/types';
-
-export enum ResultFileType {
-  PNG = 'png',
-  JPEG = 'jpg',
-  GIF = 'gif',
-  MP4 = 'mp4'
-}
+import { PickableFile, ResultFileType } from '../../api/types';
 
 @Component({
-  selector: 'app-image-selector-wrapper',
-  imports: [SingleImageViewerComponent, ImagePickerComponent, CommonModule],
-  templateUrl: './image-selector-wrapper.component.html',
-  styleUrl: './image-selector-wrapper.component.scss'
+  selector: 'app-file-selector-wrapper',
+  imports: [SingleFileViewerComponent, FilePickerComponent, CommonModule],
+  templateUrl: './file-selector-wrapper.component.html',
+  styleUrl: './file-selector-wrapper.component.scss'
 })
-export class ImageSelectorWrapperComponent implements OnChanges {
+export class FileSelectorWrapperComponent implements OnChanges {
   
   @Input() files: string[] = [];
   @Input() fileType: ResultFileType = ResultFileType.PNG;

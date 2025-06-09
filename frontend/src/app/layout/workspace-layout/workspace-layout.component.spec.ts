@@ -1,14 +1,12 @@
 import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
-import { LayoutComponent } from './layout.component';
+import { WorkspaceLayoutComponent } from './workspace-layout.component';
 import { RouterModule } from '@angular/router';
-import { HeaderComponent } from './header/header.component';
-import { SidebarComponent } from './sidebar/sidebar.component';
 
 describe('LayoutComponent', () => {
-  let spectator: Spectator<LayoutComponent>;
+  let spectator: Spectator<WorkspaceLayoutComponent>;
 
   const createComponent = createComponentFactory({
-    component: LayoutComponent,
+    component: WorkspaceLayoutComponent,
     imports: [RouterModule.forRoot([])],
     providers: [],
     mocks: [],

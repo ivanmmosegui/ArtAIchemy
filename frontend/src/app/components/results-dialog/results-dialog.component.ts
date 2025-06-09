@@ -4,12 +4,12 @@ import { DialogModule } from 'primeng/dialog';
 import { ProgressSpinnerModule } from 'primeng/progressspinner';
 import { ButtonModule } from 'primeng/button';
 import { Observable } from 'rxjs';
-import { ImageService } from '../../services/image.service';
-import { ResultFileType, ImageSelectorWrapperComponent } from '../image-selector-wrapper/image-selector-wrapper.component';
+import { FileSelectorWrapperComponent } from '../file-selector-wrapper/file-selector-wrapper.component';
+import { ResultFileType } from '../../api/types';
 
 @Component({
   selector: 'app-results-dialog',
-  imports: [CommonModule, DialogModule, ProgressSpinnerModule, ButtonModule, ImageSelectorWrapperComponent],
+  imports: [CommonModule, DialogModule, ProgressSpinnerModule, ButtonModule, FileSelectorWrapperComponent],
   templateUrl: './results-dialog.component.html',
   styleUrl: './results-dialog.component.scss'
 })

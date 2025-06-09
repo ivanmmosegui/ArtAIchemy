@@ -7,13 +7,13 @@ import { Image } from '../../models/image.model';
 import { ButtonModule } from 'primeng/button';
 
 @Component({
-  selector: 'app-image-container',
+  selector: 'app-file-container',
   standalone: true,
   imports: [CommonModule, UploadComponent, ProgressBarModule, ButtonModule],
-  templateUrl: './image-container.component.html',
-  styleUrl: './image-container.component.scss'
+  templateUrl: './file-container.component.html',
+  styleUrl: './file-container.component.scss'
 })
-export class ImageContainerComponent {
+export class FileContainerComponent {
 
   @Input() isVideo: boolean = false;
   currentBase64: string = '';

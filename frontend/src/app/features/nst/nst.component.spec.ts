@@ -1,10 +1,11 @@
 import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
 import { NstComponent } from './nst.component';
-import { ImageService } from '../../services/image.service';
-import { ImageContainerComponent } from '../../components/image-container/image-container.component';
-import { ResultFileType } from '../../components/image-selector-wrapper/image-selector-wrapper.component';
+import { ImageService } from '../../services/image/image.service';
+import { FileContainerComponent } from '../../components/file-container/file-container.component';
+import { ResultFileType } from '../../api/types';
 import { of } from 'rxjs';
 import { TestBed } from '@angular/core/testing';
+
 
 describe('NstComponent', () => {
   let spectator: Spectator<NstComponent>;
@@ -16,7 +17,7 @@ describe('NstComponent', () => {
   
   const createComponent = createComponentFactory({
     component: NstComponent,
-    imports: [ImageContainerComponent],
+    imports: [FileContainerComponent],
     mocks: [ImageService],
     detectChanges: true
   });

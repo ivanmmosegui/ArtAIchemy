@@ -1,11 +1,10 @@
 import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
 import { StickersComponent } from './stickers.component';
-import { ImageService } from '../../services/image.service';
+import { ImageService } from '../../services/image/image.service';
 import { of } from 'rxjs';
-import { ResultFileType } from '../../components/image-selector-wrapper/image-selector-wrapper.component';
 import { TestBed } from '@angular/core/testing';
 import { CanvasComponent } from '../../components/canvas/canvas.component';
-import { createFileListResponse } from '../../api/types';
+import { createFileListResponse, ResultFileType } from '../../api/types';
 
 describe('StickersComponent', () => {
     let spectator: Spectator<StickersComponent>;
@@ -53,7 +52,6 @@ describe('StickersComponent', () => {
     it('debería inicializar con los valores predeterminados', () => {
         expect(spectator.component.previewDialogVisible).toBeFalsy();
         expect(spectator.component.imageBase64).toBe(mockImageBase64);
-        expect(spectator.component.stickers).toEqual([]);
         expect(spectator.component.serviceCall).toBeNull();
         expect(spectator.component.resultFileType).toBe(ResultFileType.PNG);
     });

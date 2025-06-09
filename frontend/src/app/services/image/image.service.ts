@@ -1,16 +1,17 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { ApiRoutes } from '../api/api-routes';
+import { ApiRoutes } from '../../api/api-routes';
 import {
   BaseImageRequest,
   FileListResponse,
   FileResponse,
   NSTRequest,
+  PortraitAnimationRequest,
   StereoscopyForm,
   StickersRequest,
-} from '../api/types';
-import { mapStereoscopyFormToDto } from '../features/stereoscopy/stereoscopy.mapper';
+} from '../../api/types';
+import { mapStereoscopyFormToDto } from '../../features/stereoscopy/stereoscopy.mapper';
 
 @Injectable({
   providedIn: 'root'
@@ -44,7 +45,7 @@ export class ImageService {
   }
 
   generatePortraitAnimation(image: string, video: string): Observable<FileResponse> {
-    const body = { mainImage: image, animationVideo: video };
+    const body : PortraitAnimationRequest = { mainImage: image, animationVideo: video };
     return this.http.post<FileResponse>(ApiRoutes.portraitAnimation(), body);
   }
 }

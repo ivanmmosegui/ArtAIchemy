@@ -1,13 +1,14 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { ResultsDialogComponent } from './results-dialog.component';
-import { ImageSelectorWrapperComponent, ResultFileType } from '../image-selector-wrapper/image-selector-wrapper.component';
+import { FileSelectorWrapperComponent } from '../file-selector-wrapper/file-selector-wrapper.component';
 import { CommonModule } from '@angular/common';
 import { DialogModule } from 'primeng/dialog';
 import { ProgressSpinnerModule } from 'primeng/progressspinner';
 import { ButtonModule } from 'primeng/button';
 import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
 import { of, throwError } from 'rxjs';
+import { ResultFileType } from '../../api/types';
 
 describe('ResultsDialogComponent', () => {
   let spectator: Spectator<ResultsDialogComponent>;
@@ -18,7 +19,7 @@ describe('ResultsDialogComponent', () => {
   const createComponent = createComponentFactory({
     component: ResultsDialogComponent,
     imports: [CommonModule, DialogModule, ProgressSpinnerModule, ButtonModule],
-    componentMocks: [ImageSelectorWrapperComponent],
+    componentMocks: [FileSelectorWrapperComponent],
     mocks: [],
     detectChanges: false
   });

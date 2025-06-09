@@ -1,15 +1,15 @@
 import { Component, ViewChild } from '@angular/core';
-import { ImageContainerComponent } from '../../components/image-container/image-container.component';
+import { FileContainerComponent } from '../../components/file-container/file-container.component';
 import { ButtonModule } from 'primeng/button';
 import { ResultsDialogComponent } from '../../components/results-dialog/results-dialog.component';
-import { ResultFileType } from '../../components/image-selector-wrapper/image-selector-wrapper.component';
+import { ResultFileType } from '../../api/types';
 import { Observable } from 'rxjs';
-import { ImageService } from '../../services/image.service';
+import { ImageService } from '../../services/image/image.service';
 
 @Component({
   selector: 'app-nst',
   imports: [
-      ImageContainerComponent,
+      FileContainerComponent,
       ButtonModule,
       ResultsDialogComponent
   ],
@@ -18,8 +18,8 @@ import { ImageService } from '../../services/image.service';
 })
 export class NstComponent {
 
-  @ViewChild('imageContainer1') imageContainer1!: ImageContainerComponent;
-  @ViewChild('imageContainer2') imageContainer2!: ImageContainerComponent;
+  @ViewChild('imageContainer1') imageContainer1!: FileContainerComponent;
+  @ViewChild('imageContainer2') imageContainer2!: FileContainerComponent;
 
   previewDialogVisible: boolean = false;
   resultFileType: ResultFileType = ResultFileType.PNG;

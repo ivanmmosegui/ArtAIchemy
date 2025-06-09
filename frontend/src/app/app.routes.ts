@@ -1,5 +1,5 @@
 import { Routes } from '@angular/router';
-import { LayoutComponent } from './layout/layout.component';
+import { WorkspaceLayoutComponent } from './layout/workspace-layout/workspace-layout.component';
 import { MainPageLayoutComponent } from './layout/main-page-layout/main-page-layout.component';
 
 export const routes: Routes = [
@@ -20,7 +20,7 @@ export const routes: Routes = [
     },
     {
       path: 'workspace',
-      component: LayoutComponent,
+      component: WorkspaceLayoutComponent,
       children: [
         {
           path: '',

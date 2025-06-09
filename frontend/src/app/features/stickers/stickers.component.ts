@@ -4,11 +4,11 @@ import { ButtonModule } from 'primeng/button';
 import { DockModule } from 'primeng/dock';
 import { CanvasComponent } from '../../components/canvas/canvas.component';
 import { CommonModule } from '@angular/common';
-import { ImageService } from '../../services/image.service';
+import { ImageService } from '../../services/image/image.service';
 import { UploadComponent } from '../../components/upload/upload.component';
-import { ResultFileType } from '../../components/image-selector-wrapper/image-selector-wrapper.component';
 import { Observable } from 'rxjs';
 import { ResultsDialogComponent } from '../../components/results-dialog/results-dialog.component';
+import { ResultFileType } from '../../api/types';
 
 @Component({
   selector: 'app-stickers',
@@ -27,7 +27,6 @@ export class StickersComponent implements OnInit {
 
   previewDialogVisible: boolean = false;
   imageBase64: string = "";
-  stickers: string[] = [];
   items: MenuItem[] = [];
   selectedItem!: MenuItem;
   serviceCall: Observable<any> | null = null;

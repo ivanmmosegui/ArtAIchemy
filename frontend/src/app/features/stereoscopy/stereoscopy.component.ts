@@ -10,16 +10,16 @@ import { SplitterModule } from 'primeng/splitter';
 import { StepList, StepperModule } from 'primeng/stepper';
 import { ColorPickerModule } from 'primeng/colorpicker';
 import { SliderModule } from 'primeng/slider';
-import { ImageContainerComponent } from "../../components/image-container/image-container.component";
+import { FileContainerComponent } from "../../components/file-container/file-container.component";
 import { first } from 'rxjs';
 import { SelectButtonModule } from 'primeng/selectbutton';
 import { InputGroupModule } from 'primeng/inputgroup';
 import { InputGroupAddonModule } from 'primeng/inputgroupaddon';
 import { DialogModule } from 'primeng/dialog';
-import { ImageService } from '../../services/image.service';
+import { ImageService } from '../../services/image/image.service';
 import { StereoscopyForm } from '../../api/types';
 import { ProgressSpinnerModule } from 'primeng/progressspinner';
-import { ImageSelectorWrapperComponent } from "../../components/image-selector-wrapper/image-selector-wrapper.component";
+import { FileSelectorWrapperComponent } from "../../components/file-selector-wrapper/file-selector-wrapper.component";
 import { Observable } from 'rxjs';
 import { ResultsDialogComponent } from '../../components/results-dialog/results-dialog.component';
 
@@ -40,7 +40,7 @@ import { ResultsDialogComponent } from '../../components/results-dialog/results-
     InputNumberModule, 
     ColorPickerModule, 
     SliderModule, 
-    ImageContainerComponent,
+    FileContainerComponent,
     ResultsDialogComponent
   ],
   templateUrl: './stereoscopy.component.html',
@@ -48,8 +48,8 @@ import { ResultsDialogComponent } from '../../components/results-dialog/results-
 })
 export class StereoscopyComponent {
 
-  @ViewChild('imageContainer1') imageContainer1!: ImageContainerComponent;
-  @ViewChild('imageContainer2') imageContainer2!: ImageContainerComponent;
+  @ViewChild('imageContainer1') imageContainer1!: FileContainerComponent;
+  @ViewChild('imageContainer2') imageContainer2!: FileContainerComponent;
 
   previewDialogVisible: boolean = false;
   serviceCall: Observable<any> | null = null;

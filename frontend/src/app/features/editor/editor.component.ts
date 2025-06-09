@@ -1,6 +1,6 @@
 import { ChangeDetectorRef, Component, OnInit, ViewChild } from '@angular/core';
 import { ButtonModule } from 'primeng/button';
-import { ImageService } from '../../services/image.service';
+import { ImageService } from '../../services/image/image.service';
 import { ImageModule } from 'primeng/image';
 import { MenuItem } from 'primeng/api';
 import { Menu } from 'primeng/menu';
@@ -10,14 +10,14 @@ import { Popover, PopoverModule } from 'primeng/popover';
 import { Image } from '../../models/image.model';
 import { UploadComponent } from '../../components/upload/upload.component';
 import { FormsModule } from '@angular/forms';
-import { ImageContainerComponent } from "../../components/image-container/image-container.component";
+import { FileContainerComponent } from "../../components/file-container/file-container.component";
 import { Observable } from 'rxjs';
 
 @Component({
   selector: 'app-editor',
   templateUrl: './editor.component.html',
   styleUrls: ['./editor.component.scss'],
-  imports: [ImageContainerComponent, ButtonModule, ImageModule, Menu, ProgressBarModule, CommonModule, FormsModule, PopoverModule, UploadComponent, ImageContainerComponent]
+  imports: [FileContainerComponent, ButtonModule, ImageModule, Menu, ProgressBarModule, CommonModule, FormsModule, PopoverModule, UploadComponent, FileContainerComponent]
 })
 export class EditorComponent implements OnInit {
 
@@ -27,7 +27,7 @@ export class EditorComponent implements OnInit {
   loading: boolean = false;
   @ViewChild('nstPopover') nstPopover!: Popover;
   //@ViewChild('stickersDialog') stickersDialog!: Stickers2Component;
-  @ViewChild('imageContainer') imageContainer!: ImageContainerComponent;
+  @ViewChild('imageContainer') imageContainer!: FileContainerComponent;
   
   removeBackground = (imageBase64: string): Observable<Image> => {
     return this.imageService.getCroppedImage(imageBase64);

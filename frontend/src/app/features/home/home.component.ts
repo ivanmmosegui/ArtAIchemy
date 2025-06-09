@@ -1,7 +1,7 @@
 import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FeatureSectionComponent } from '../../components/feature-section/feature-section.component';
-import { FeaturesDataService } from '../../shared/data/features-data.service';
+import { FeaturesDataService } from '../../services/features-data/features-data.service';
 import { ScrollTopModule } from 'primeng/scrolltop';
 import { RouterModule } from '@angular/router';
 

@@ -1,15 +1,15 @@
-import { ImageSelectorWrapperComponent } from './image-selector-wrapper.component';
+import { FileSelectorWrapperComponent } from './file-selector-wrapper.component';
 import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
 
 describe('ImageSelectorWrapperComponent', () => {
-  let spectator: Spectator<ImageSelectorWrapperComponent>;
+  let spectator: Spectator<FileSelectorWrapperComponent>;
 
   const mockImage = 'data:image/png;base64,TestImageString';
   const mockImage2 = 'data:image/png;base64,TestImageString2';
   const mockFileList = [mockImage, mockImage2];
 
   const createComponent = createComponentFactory({
-    component: ImageSelectorWrapperComponent,
+    component: FileSelectorWrapperComponent,
     imports: [],
     providers: [],
     mocks: [],

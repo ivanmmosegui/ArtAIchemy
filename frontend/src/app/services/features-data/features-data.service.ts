@@ -1,4 +1,5 @@
 import { Injectable } from '@angular/core';
+import { FeatureContent } from '../../models/feature-content.model';
 
 // Feature keys
 export const FEATURE_KEYS = {
@@ -47,16 +48,6 @@ export const FEATURE_CONTENT = {
     LINK: '/workspace/nst'
   }
 };
-
-export interface FeatureContent {
-  title: string;
-  subtitle: string;
-  description: string;
-  additionalText: string;
-  imageSrc: string;
-  imageAlt: string;
-  link: string;
-}
 
 @Injectable({
   providedIn: 'root'

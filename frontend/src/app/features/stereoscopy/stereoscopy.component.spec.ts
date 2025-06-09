@@ -13,11 +13,11 @@ jest.mock('primeng/dialog', () => ({}));
 jest.mock('primeng/progressspinner', () => ({}));
 
 import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
-import { ImageService } from '../../services/image.service';
+import { ImageService } from '../../services/image/image.service';
 import { of } from 'rxjs';
 import { TestBed } from '@angular/core/testing';
 import { StereoscopyTestWrapperComponent } from './stereoscopy-test-wrapper.component';
-import { ImageContainerComponent } from '../../components/image-container/image-container.component';
+import { FileContainerComponent } from '../../components/file-container/file-container.component';
 
 describe('SteroscopyComponent', () => {
   let spectator: Spectator<StereoscopyTestWrapperComponent>;
@@ -41,8 +41,8 @@ describe('SteroscopyComponent', () => {
     imageServiceMock.generateStereoscopy.mockReturnValue(of({
       base64: mockResultBase64
     }));
-    spectator.component.imageContainer1 = { currentBase64: mockLeftImageBase64 } as ImageContainerComponent;
-    spectator.component.imageContainer2 = { currentBase64: mockRightImageBase64 } as ImageContainerComponent;
+    spectator.component.imageContainer1 = { currentBase64: mockLeftImageBase64 } as FileContainerComponent;
+    spectator.component.imageContainer2 = { currentBase64: mockRightImageBase64 } as FileContainerComponent;
   });
 
   it('debería crear el componente', () => {

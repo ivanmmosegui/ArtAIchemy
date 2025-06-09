@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { StereoscopyComponent } from './stereoscopy.component';
 import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
-import { ImageService } from '../../services/image.service';
+import { ImageService } from '../../services/image/image.service';
 import { StereoscopyForm } from '../../api/types';
 import { Observable } from 'rxjs';
 

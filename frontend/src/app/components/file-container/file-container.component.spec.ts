@@ -1,18 +1,15 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-
-import { ImageContainerComponent } from './image-container.component';
+import { FileContainerComponent } from './file-container.component';
 import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
-import { RouterModule } from '@angular/router';
 import { Observable } from 'rxjs';
 
-describe('ImageContainerComponent', () => {
-  let spectator: Spectator<ImageContainerComponent>;
+describe('FileContainerComponent', () => {
+  let spectator: Spectator<FileContainerComponent>;
 
   const mockImage = 'data:image/png;base64,TestImageString';
   const mockImage2 = 'data:image/png;base64,TestImageString2';
 
   const createComponent = createComponentFactory({
-    component: ImageContainerComponent,
+    component: FileContainerComponent,
     imports: [],
     providers: [],
     mocks: [],

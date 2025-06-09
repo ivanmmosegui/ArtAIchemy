@@ -1,6 +1,6 @@
 import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
 import { FeatureSectionComponent } from './feature-section.component';
-import { FeaturesDataService, FeatureContent } from '../../shared/data/features-data.service';
+import { FeaturesDataService, FeatureContent } from '../../services/features-data/features-data.service';
 import { RouterModule } from '@angular/router';
 import { TestBed } from '@angular/core/testing';
 

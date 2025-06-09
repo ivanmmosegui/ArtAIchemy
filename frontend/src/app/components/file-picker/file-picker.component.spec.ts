@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { ImagePickerComponent } from './image-picker.component';
+import { FilePickerComponent } from './file-picker.component';
 import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
 import { generateAsync } from 'jszip';
 import { createTestPickableFile } from '../../api/types';
@@ -20,7 +20,7 @@ jest.mock('jszip', () => {
 });
 
 describe('ImagePickerComponent', () => {
-  let spectator: Spectator<ImagePickerComponent>;
+  let spectator: Spectator<FilePickerComponent>;
 
   const mockImage = 'data:image/png;base64,TestImageString';
   const mockImage2 = 'data:image/png;base64,TestImageString2';
@@ -30,7 +30,7 @@ describe('ImagePickerComponent', () => {
   );
 
   const createComponent = createComponentFactory({
-    component: ImagePickerComponent,
+    component: FilePickerComponent,
     imports: [],
     providers: [],
     mocks: [],

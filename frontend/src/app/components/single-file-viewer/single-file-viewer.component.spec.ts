@@ -1,16 +1,15 @@
-import { SingleImageViewerComponent } from './single-image-viewer.component';
+import { SingleFileViewerComponent } from './single-file-viewer.component';
 import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
-import { createTestPickableFile } from '../../api/types';
-import { ResultFileType } from '../image-selector-wrapper/image-selector-wrapper.component';
+import { createTestPickableFile, ResultFileType } from '../../api/types';
 
 describe('SingleImageViewerComponent', () => {
-  let spectator: Spectator<SingleImageViewerComponent>;
+  let spectator: Spectator<SingleFileViewerComponent>;
 
   const mockImage = 'data:image/png;base64,TestImageString';
   const mockFile = createTestPickableFile(mockImage);
 
   const createComponent = createComponentFactory({
-    component: SingleImageViewerComponent,
+    component: SingleFileViewerComponent,
     imports: [],
     providers: [],
     mocks: [],
