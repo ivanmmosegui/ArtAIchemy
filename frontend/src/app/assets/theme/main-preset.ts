@@ -36,6 +36,11 @@ const MyPreset = definePreset(Aura, {
                     }
                 }
             }
+        },
+        stepper: {
+            steppanels : {
+                padding: '0'
+            }
         } 
     }
 });

@@ -1,11 +1,21 @@
 :host {
-    display: block;
+    flex-grow: 1;
+    display: flex;
+    position: relative;
     width: 100%;
     height: 100%;
 }
 
 .step-form {
     @apply grid gap-2 mr-4;
+}
+
+.step-panel {
+    @apply flex flex-col gap-2 mx-auto w-full md:w-3/4 lg:w-1/2 h-full;
+}
+
+.step-container {
+    @apply absolute w-full h-[97%] flex flex-col gap-2 mx-auto;
 }
 
 // .form-select {

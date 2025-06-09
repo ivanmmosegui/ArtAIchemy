@@ -50,29 +50,33 @@ export class StereoscopyComponent {
 
   @ViewChild('imageContainer1') imageContainer1!: FileContainerComponent;
   @ViewChild('imageContainer2') imageContainer2!: FileContainerComponent;
+  leftImageBase64: string = '';
+  rightImageBase64: string = '';
 
   previewDialogVisible: boolean = false;
   serviceCall: Observable<any> | null = null;
+  showFileUpload: boolean = true;
+  activeStep: number = 1;
 
   readonly GIF_FILETYPE_VALUE = 'wiggle-gif';
   readonly GIF_FORMAT_VALUE = 'gif';
 
-  // Centralized literal data for reusability and maintainability
+  //Valores por defecto para el formulario
   readonly literalData = {
     form: {
       firstStep: {
-        fileType: 'side-by-side',
-        borderColor: { r: 0, g: 0, b: 0 },
-        borderColorAlpha: 1,
-        borderWidth: 1
+        fileType: 'side-by-side'
       },
       sideBySide: {
+        borderColor: { r: 0, g: 0, b: 0 },
+        borderColorAlpha: 1,
+        borderWidth: 1,
         type: 'parallel',
         squash: false,
         dividerWidth: 0
       },
       anaglyph: {
-        method: 'gray',
+        method: 'color',
         colorScheme: 'red-cyan',
         lumaCoding: 'rgb'
       },
@@ -102,9 +106,7 @@ export class StereoscopyComponent {
         { label: 'Entrelazado vertical', value: 'under-over' }
       ],
       methods: [
-        { label: 'Gris', value: 'gray' },
         { label: 'Color', value: 'color' },
-        { label: 'Medio color', value: 'half-color' },
         { label: 'Wimmer', value: 'wimmer' },
         { label: 'Dubois', value: 'dubois' }
       ],
@@ -147,12 +149,12 @@ export class StereoscopyComponent {
 
       firstStep: this.fb.group({
         fileType: [this.literalData.form.firstStep.fileType, Validators.required],
-        borderColor: [this.literalData.form.firstStep.borderColor, Validators.required],
-        borderColorAlpha: [this.literalData.form.firstStep.borderColorAlpha, Validators.required],
-        borderWidth: [this.literalData.form.firstStep.borderWidth, Validators.required],
       }),
 
       sideBySide: this.fb.group({
+        borderColor: [this.literalData.form.sideBySide.borderColor, Validators.required],
+        borderColorAlpha: [this.literalData.form.sideBySide.borderColorAlpha, Validators.required],
+        borderWidth: [this.literalData.form.sideBySide.borderWidth, Validators.required],
         type: [this.literalData.form.sideBySide.type, Validators.required],
         squash: [this.literalData.form.sideBySide.squash],
         dividerWidth: [this.literalData.form.sideBySide.dividerWidth, Validators.required],
@@ -175,7 +177,6 @@ export class StereoscopyComponent {
 
     });
 
-    // Use option values from literalData
     this.fileTypes = this.literalData.options.fileTypes;
     this.outputFormats = this.literalData.options.outputFormats;
     this.viewTypes = this.literalData.options.viewTypes;
@@ -228,8 +229,8 @@ export class StereoscopyComponent {
       this.previewDialogVisible = true;
       const stereoscopyForm = this.createStereoscopyForm(this.form.value);
       this.serviceCall = this.imageService.generateStereoscopy(
-        this.imageContainer1.currentBase64, 
-        this.imageContainer2.currentBase64, 
+        this.leftImageBase64, 
+        this.rightImageBase64, 
         stereoscopyForm
       );
     } else {
@@ -238,15 +239,21 @@ export class StereoscopyComponent {
     }
   }
 
+  saveImagesAndProceed() {
+    this.leftImageBase64 = this.imageContainer1.currentBase64;
+    this.rightImageBase64 = this.imageContainer2.currentBase64;
+    this.showFileUpload = false;
+  }
+
   createStereoscopyForm(formValue: any): StereoscopyForm {
     const newStereoscopyForm: StereoscopyForm = {
       firstStep: {
         fileType: formValue.firstStep.fileType,
-        borderColor: formValue.firstStep.borderColor,
-        borderColorAlpha: formValue.firstStep.borderColorAlpha,
-        borderWidth: formValue.firstStep.borderWidth,
       },
       sideBySide: formValue.sideBySide ? {
+        borderColor: formValue.sideBySide.borderColor,
+        borderColorAlpha: formValue.sideBySide.borderColorAlpha,
+        borderWidth: formValue.sideBySide.borderWidth,
         type: formValue.sideBySide.type,
         squash: formValue.sideBySide.squash,
         dividerWidth: formValue.sideBySide.dividerWidth,

@@ -58,11 +58,11 @@ export type FileTypeValue = 'side-by-side' | 'anaglyph' | 'wiggle-gif';
 export interface StereoscopyForm {
   firstStep: {
     fileType: { label: string; value: FileTypeValue };
+  };
+  sideBySide?: {
     borderColor: { r: number; g: number; b: number };
     borderColorAlpha: number;
     borderWidth: number;
-  };
-  sideBySide?: {
     type: { label: string; value: string };
     squash: boolean;
     dividerWidth: number;
