@@ -42,12 +42,12 @@
     
     <div class="features-tabs pt-4">
       <div class="container mx-auto px-4">
-        <div class="flex items-center space-x-8">
+        <div class="flex items-center space-x-8 overflow-x-auto overflow-y-hidden" #tabsContainer>
           <button 
             *ngFor="let key of featureKeys; let i = index" 
             [class.active-tab]="activeTabIndex === i"
-            (click)="setActiveTab(i)" 
-            class="tab-button whitespace-nowrap text-gray-400 text-lg font-medium py-2 px-4 relative transition-all duration-300 bg-transparent border-none cursor-pointer">
+            (click)="setActiveTab(i, $event)" 
+            class="tab-button whitespace-nowrap text-gray-400 md:text-base lg:text-lg font-medium py-2 px-4 relative transition-all duration-300 bg-transparent border-none cursor-pointer">
             {{getFeatureTitle(key)}}
           </button>
         </div>

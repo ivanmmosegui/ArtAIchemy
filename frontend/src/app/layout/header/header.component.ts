@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
 import { filter, map } from 'rxjs/operators';
 
@@ -11,8 +11,13 @@ import { filter, map } from 'rxjs/operators';
 export class HeaderComponent implements OnInit {
   headerTitle: string = '';
   defaultTitle: string = 'ArtAIchemy';
+  @Output() sidebarToggle = new EventEmitter<void>();
 
   constructor(private router: Router) {}
+
+  toggleSidebar() {
+    this.sidebarToggle.emit();
+  }
 
   ngOnInit(): void {
     this.router.events

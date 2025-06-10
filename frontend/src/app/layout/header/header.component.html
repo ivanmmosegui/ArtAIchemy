@@ -1,5 +1,11 @@
-<header>
-    <div class="logo">
-        <p class="text-xl font-bold tracking-wide">{{ headerTitle || defaultTitle }}</p>
+<header class="bg-primary text-primary-50 grid grid-cols-5 lg:grid-cols-3 items-center shadow-2xl shadow-black/30">
+    <div class="justify-self-start pl-4">
+        <button class="lg:hidden px-3 py-2 rounded-md bg-primary-700 hover:bg-primary-800 border border-primary-600 hover:border-primary-500 transition-colors"
+            (click)="toggleSidebar()">
+            <i class="pi pi-bars text-white"></i>
+        </button>
+    </div>
+    <div class="justify-self-center col-span-3 lg:col-span-1 text-center py-4 px-4 max-w-full overflow-hidden">
+        <p class="text-xl font-bold tracking-wide truncate">{{ headerTitle || defaultTitle }}</p>
     </div>
 </header>

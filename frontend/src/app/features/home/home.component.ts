@@ -14,6 +14,7 @@ import { RouterModule } from '@angular/router';
 })
 export class HomeComponent implements OnInit {
   @ViewChild('featuresSection') featuresSection!: ElementRef;
+  @ViewChild('tabsContainer') tabsContainer!: ElementRef;
   
   activeTabIndex = 0;
   featureKeys: string[] = [];
@@ -24,8 +25,17 @@ export class HomeComponent implements OnInit {
     this.featureKeys = this.featuresDataService.getAllFeatures();
   }
 
-  setActiveTab(index: number) {
+  setActiveTab(index: number, event?: Event) {
     this.activeTabIndex = index;
+    
+    if (event && this.tabsContainer) {
+      const button = event.target as HTMLButtonElement;
+      button.scrollIntoView({ 
+        behavior: 'smooth', 
+        block: 'nearest',
+        inline: 'center'
+      });
+    }
   }
   
   scrollToFeatures() {
