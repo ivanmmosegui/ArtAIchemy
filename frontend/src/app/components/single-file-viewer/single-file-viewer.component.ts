@@ -1,11 +1,12 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { ImageModule } from 'primeng/image';
 import { PickableFile, ResultFileType } from '../../api/types';
 
 @Component({
   selector: 'app-single-file-viewer',
-  imports: [FormsModule, CommonModule],
+  imports: [FormsModule, CommonModule, ImageModule],
   templateUrl: './single-file-viewer.component.html',
   styleUrl: './single-file-viewer.component.scss'
 })

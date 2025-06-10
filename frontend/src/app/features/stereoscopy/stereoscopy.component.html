@@ -31,7 +31,7 @@
     </button>
     </div>
 </div>
-<div class="absolute bg-white z-2 backdrop-blur-sm flex w-full h-full rounded-lg p-10 sm:p-0" *ngIf="!showFileUpload">
+<div class="absolute bg-white backdrop-blur-sm flex w-full h-full rounded-lg p-10 sm:p-0" *ngIf="!showFileUpload">
     <p-stepper [(value)]="activeStep" [linear]="true" class="w-full relative overflow-y-auto">
         <p-step-list class="mx-auto">
                 <p-step [value]="1" class="flex flex-row flex-auto gap-2">
@@ -216,7 +216,7 @@
                     </div>
                     <div class="flex justify-between md:mx-auto w-full sm:w-1/2 py-6 gap-2">
                         <p-button label="Retroceder" severity="secondary" (onClick)="activateCallback(1)" />
-                        <p-button icon="pi pi-trash" severity="danger" (onClick)="showFileUpload = false" />
+                        <p-button icon="pi pi-trash" severity="danger" (onClick)="showFileUpload = true" />
                         <p-button 
                             label="Siguiente" 
                             [disabled]="
@@ -252,7 +252,7 @@
                         </div>
                         <div class="flex justify-between sm:mx-auto w-full sm:w-1/2 py-6">
                             <p-button label="Retroceder" severity="secondary" (onClick)="activateCallback(2)" />
-                            <p-button icon="pi pi-trash" severity="danger" (onClick)="showFileUpload = false" />
+                            <p-button icon="pi pi-trash" severity="danger" (onClick)="showFileUpload = true" />
                             <p-button type="button" [disabled]="!finalStepGroup.valid" label="Generar" (click)="showPreviewDialog(true)"></p-button>
                         </div>
                     </div>

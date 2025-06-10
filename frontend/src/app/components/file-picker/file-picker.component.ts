@@ -4,10 +4,12 @@ import { FormsModule } from '@angular/forms';
 import JSZip from 'jszip';
 import { saveAs } from 'file-saver';
 import { PickableFile } from '../../api/types';
+import { ImageModule } from 'primeng/image';
+import { CheckboxModule } from 'primeng/checkbox';
 
 @Component({
   selector: 'app-file-picker',
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, ImageModule, CheckboxModule],
   templateUrl: './file-picker.component.html',
   styleUrl: './file-picker.component.scss'
 })
