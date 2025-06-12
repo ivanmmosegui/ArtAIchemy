@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FeatureSectionComponent } from '../../components/feature-section/feature-section.component';
 import { FeaturesDataService } from '../../services/features-data/features-data.service';
 import { ScrollTopModule } from 'primeng/scrolltop';
-import { RouterModule } from '@angular/router';
+import { RouterModule, ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-home',
@@ -19,10 +19,22 @@ export class HomeComponent implements OnInit {
   activeTabIndex = 0;
   featureKeys: string[] = [];
   
-  constructor(private featuresDataService: FeaturesDataService) {}
+  constructor(
+    private featuresDataService: FeaturesDataService,
+    private route: ActivatedRoute
+  ) {}
   
   ngOnInit() {
     this.featureKeys = this.featuresDataService.getAllFeatures();
+    
+    // Handle fragment navigation
+    this.route.fragment.subscribe(fragment => {
+      if (fragment === 'features') {
+        setTimeout(() => {
+          this.scrollToFeatures();
+        }, 100);
+      }
+    });
   }
 
   setActiveTab(index: number, event?: Event) {
@@ -39,12 +51,13 @@ export class HomeComponent implements OnInit {
   }
   
   scrollToFeatures() {
-    setTimeout(() => {
-      this.featuresSection?.nativeElement.scrollIntoView({ 
+    const element = document.getElementById('features-section');
+    if (element) {
+      element.scrollIntoView({ 
         behavior: 'smooth',
         block: 'start'
       });
-    }, 100);
+    }
   }
   
   getFeatureTitle(key: string): string {

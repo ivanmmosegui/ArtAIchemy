@@ -6,9 +6,9 @@ import { mapStereoscopyFormToDto } from '../../features/stereoscopy/stereoscopy.
 import { StereoscopyForm } from '../../api/types';
 import { createFileResponse, createFileListResponse } from '../../api/types';
 
-jest.mock('../features/stereoscopy/stereoscopy.mapper');
+jest.mock('../../features/stereoscopy/stereoscopy.mapper');
 
-describe('ImageService with Spectator', () => {
+describe('ImageService', () => {
     let spectator: SpectatorService<ImageService>;
     let httpMock: HttpTestingController;
 
@@ -106,12 +106,12 @@ describe('ImageService with Spectator', () => {
     it('debería hacer la llamada para generar estereogramas y gestionar la respuesta adecuadamente', (done) => {
         const mockForm : StereoscopyForm = {
             firstStep: {
-                fileType: { label: 'Lado a lado', value: 'side-by-side' },
-                borderColor: { r: 0, g: 0, b: 0 },
-                borderColorAlpha: 1,
-                borderWidth: 1
+                fileType: { label: 'Lado a lado', value: 'side-by-side' }
             },
             sideBySide: {
+                borderColor: { r: 0, g: 0, b: 0 },
+                borderColorAlpha: 1,
+                borderWidth: 1,
                 type: { label: 'Paralelo', value: 'parallel' },
                 squash: false,
                 dividerWidth: 0

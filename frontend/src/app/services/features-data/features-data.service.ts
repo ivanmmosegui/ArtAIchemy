@@ -21,7 +21,7 @@ export const FEATURE_CONTENT = {
     LINK: '/workspace/stickers'
   },
   STEREOSCOPY: {
-    TITLE: 'Estereoscopia',
+    TITLE: 'Estereoscopía',
     SUBTITLE: 'Añade profundidad y movimiento',
     DESCRIPTION: 'Visualiza tus fotos en 3D sin salir de casa con nuestro generador de estereogramas. ¿Tienes gafas VR? ¡Perfecto! ¿No las tienes? No hay problema, te ofrecemos formatos para ello.',
     ADDITIONAL_TEXT: 'Selecciona el formato y configura el resultado a tu gusto. Puedes ajustar parámetros para cada formato. Ideal para artistas, fotógrafos y entusiastas de la realidad virtual.',

@@ -7,19 +7,15 @@ import { InputNumberModule } from 'primeng/inputnumber';
 import { InputTextModule } from 'primeng/inputtext';
 import { SelectChangeEvent, SelectModule } from 'primeng/select';
 import { SplitterModule } from 'primeng/splitter';
-import { StepList, StepperModule } from 'primeng/stepper';
+import { StepperModule } from 'primeng/stepper';
 import { ColorPickerModule } from 'primeng/colorpicker';
 import { SliderModule } from 'primeng/slider';
 import { FileContainerComponent } from "../../components/file-container/file-container.component";
-import { first } from 'rxjs';
 import { SelectButtonModule } from 'primeng/selectbutton';
 import { InputGroupModule } from 'primeng/inputgroup';
 import { InputGroupAddonModule } from 'primeng/inputgroupaddon';
-import { DialogModule } from 'primeng/dialog';
 import { ImageService } from '../../services/image/image.service';
 import { StereoscopyForm } from '../../api/types';
-import { ProgressSpinnerModule } from 'primeng/progressspinner';
-import { FileSelectorWrapperComponent } from "../../components/file-selector-wrapper/file-selector-wrapper.component";
 import { Observable } from 'rxjs';
 import { ResultsDialogComponent } from '../../components/results-dialog/results-dialog.component';
 
@@ -91,7 +87,7 @@ export class StereoscopyComponent {
     options: {
       fileTypes: [
         { label: 'Lado a lado', value: 'side-by-side' },
-        { label: 'Anaglifo (método Dubois)', value: 'anaglyph' },
+        { label: 'Anaglifo', value: 'anaglyph' },
         { label: 'Wiggle GIF', value: 'wiggle-gif' }
       ],
       outputFormats: [
@@ -111,9 +107,9 @@ export class StereoscopyComponent {
         { label: 'Dubois', value: 'dubois' }
       ],
       colorSchemes: [
-        { label: 'Red-Cyan', value: 'red-cyan' },
-        { label: 'Green-Magenta', value: 'green-magenta' },
-        { label: 'Amber-Blue', value: 'amber-blue' }
+        { label: 'Rojo-Cian', value: 'red-cyan' },
+        { label: 'Verde-Magenta', value: 'green-magenta' },
+        { label: 'Ámbar-Azul', value: 'amber-blue' }
       ],
       lumaCodings: [
         { label: 'RGB', value: 'rgb' },

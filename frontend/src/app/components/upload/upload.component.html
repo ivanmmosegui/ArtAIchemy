@@ -13,13 +13,15 @@
       <i class="pi" [ngClass]="isVideo ? 'pi-video' : 'pi-image'"></i>
     </div>
     <div class="text-center text-gray-800 text-base">
-      <p>Arrastra {{ isVideo ? 'video' : 'imagen' }} o <span class="text-[#4285F4] font-semibold cursor-pointer underline" (click)="$event.stopPropagation(); fileInput.click()">pincha para subir</span></p>
+      <p>Arrastra {{ isVideo ? 'video' : 'imagen' }} o <span data-testid="upload-link" class="text-[#4285F4] font-semibold cursor-pointer underline" (click)="$event.stopPropagation(); fileInput.click()">pincha para subir</span></p>
     </div>
     <input
       #fileInput
       type="file"
       [accept]="accept"
       class="hidden"
+      [attr.data-testid]="testId || 'file-input'"
+      name="file-input"
       (change)="onFileSelected($event)"
     />
   </div>

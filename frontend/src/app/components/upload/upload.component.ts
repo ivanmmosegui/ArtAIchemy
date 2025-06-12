@@ -13,6 +13,7 @@ export class UploadComponent implements OnInit {
 
     @Input() accept: string | undefined;
     @Input() isVideo: boolean = false;
+    @Input() testId?: string;
 
     @Output() onUploadSuccess = new EventEmitter<any>();
     @Output() onUploadError = new EventEmitter<any>();

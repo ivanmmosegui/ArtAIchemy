@@ -14,8 +14,8 @@ import { ButtonModule } from 'primeng/button';
   styleUrl: './file-container.component.scss'
 })
 export class FileContainerComponent {
-
   @Input() isVideo: boolean = false;
+  @Input() testId?: string;
   currentBase64: string = '';
   loading: boolean = false;
 
