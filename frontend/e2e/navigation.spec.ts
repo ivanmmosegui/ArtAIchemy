@@ -5,6 +5,18 @@ test.describe('Usuario que está en la página principal', () => {
     await page.goto('/home');
   });
 
+  test('puede ir al about y volver', async ({ page }) => {
+    await page.getByTestId('home-about-button').click();
+    await expect(page).toHaveURL('/about');
+    await expect(page.getByTestId('about-component')).toBeVisible();
+  });
+
+  test('puede ir al espacio de trabajo', async ({ page }) => {
+    await page.getByTestId('home-start-button').click();
+    await expect(page).toHaveURL('/workspace');
+    await expect(page.getByTestId('workspace-welcome-title')).toBeVisible();
+  });
+
   test.describe('Usuario puede aceeder a las secciones informativas', () => {
     test.beforeEach(async ({ page }) => {
       await page.getByTestId('home-features-button').click();
@@ -45,18 +57,6 @@ test.describe('Usuario que está en la página principal', () => {
       await expect(page.getByRole('heading', { name: 'Imagen con contenido', level: 3 })).toBeVisible();
       await expect(page.getByRole('heading', { name: 'Imagen con estilo', level: 3 })).toBeVisible();
     });
-  });
-
-  test('puede ir al espacio de trabajo', async ({ page }) => {
-    await page.getByTestId('home-start-button').click();
-    await expect(page).toHaveURL('/workspace');
-    await expect(page.getByTestId('workspace-welcome-title')).toBeVisible();
-  });
-
-  test('puede ir al about', async ({ page }) => {
-    await page.getByTestId('home-about-button').click();
-    await expect(page).toHaveURL('/about');
-    await expect(page.getByTestId('about-component')).toBeVisible();
   });
 });
 

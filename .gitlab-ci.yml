@@ -1,5 +1,6 @@
 stages:
   - test
+  - e2e
   - build
   - deploy
 
@@ -47,6 +48,35 @@ variables:
 #     changes:
 #       - frontend/**/*
 #       - .gitlab-ci.yml
+
+test_e2e:
+  stage: e2e
+  image: mcr.microsoft.com/playwright:v1.53.0-noble
+  before_script:
+    # Install Python for backend
+    - apt-get update -qq && apt-get install -y python3 python3-pip
+    # Install frontend dependencies
+    - cd frontend
+    - npm ci --no-optional
+    - npx playwright install
+    # Install backend dependencies
+    - cd ../backend
+    - pip install -r requirements-render.txt
+    - cd ../frontend
+  script:
+    - npm run e2e
+  artifacts:
+    when: always
+    paths:
+      - frontend/playwright-report/
+      - frontend/test-results/
+    expire_in: 1 week
+  timeout: 20 minutes
+  only:
+    changes:
+      - frontend/**/*
+      - backend/**/*
+      - .gitlab-ci.yml
 
 frontend-build:
   stage: build

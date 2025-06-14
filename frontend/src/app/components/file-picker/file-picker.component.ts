@@ -3,7 +3,7 @@ import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import JSZip from 'jszip';
 import { saveAs } from 'file-saver';
-import { PickableFile } from '../../api/types';
+import { PickableFile, ResultFileType } from '../../api/types';
 import { ImageModule } from 'primeng/image';
 import { CheckboxModule } from 'primeng/checkbox';
 
@@ -16,7 +16,7 @@ import { CheckboxModule } from 'primeng/checkbox';
 export class FilePickerComponent {
 
     @Input() files: PickableFile[] = [];
-    @Input() fileType: string = "";
+    @Input() fileType: ResultFileType = ResultFileType.PNG;
   
     pickFile(file: PickableFile): void {
       file.selected = !file.selected;

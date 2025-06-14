@@ -88,7 +88,7 @@ export class StereoscopyComponent {
       fileTypes: [
         { label: 'Lado a lado', value: 'side-by-side' },
         { label: 'Anaglifo', value: 'anaglyph' },
-        { label: 'Wiggle GIF', value: 'wiggle-gif' }
+        { label: 'Wiggly GIF', value: 'wiggle-gif' }
       ],
       outputFormats: [
         { label: 'PNG', value: 'png' },

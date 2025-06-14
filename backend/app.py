@@ -45,36 +45,58 @@ if not TESTING:
         logger.error(f"Error initializing models: {str(e)}")
         raise
 else:
-    # Mock implementation for testing
-    logger.info("Running in test mode with mock implementations")
+    # Mock implementation for testing with real dummy asset files
+    logger.info("Running in test mode with mock implementations using dummy asset files")
+    
+    def _load_dummy_asset_base64(filename):
+        """Load a dummy asset file as base64"""
+        asset_path = os.path.join(os.path.dirname(__file__), 'tests', 'assets', filename)
+        try:
+            with open(asset_path, 'rb') as f:
+                return base64.b64encode(f.read()).decode('utf-8')
+        except FileNotFoundError:
+            logger.warning(f"Dummy asset {filename} not found, returning mock data")
+            return "mock_base64_data"
     
     def remove(image_data):
-        """Mock background removal function"""
-        return "mocked_bg_removal_result"
+        """Mock background removal function using dummy PNG"""
+        return _load_dummy_asset_base64('test_anaglyph.png')
     
     class StereoscopyGenerator:
         def generate_stereo(self, *args, **kwargs):
-            """Mock stereoscopy generation"""
-            return "mocked_stereo_result"
+            """Mock stereoscopy generation using appropriate dummy asset"""
+            settings = args[2] if len(args) > 2 else kwargs.get('settings', {})
+            file_type = settings.get('fileType', 'side-by-side')
+            
+            if file_type == 'wiggle-gif':
+                return _load_dummy_asset_base64('test_wiggly.gif')
+            elif file_type == 'anaglyph':
+                return _load_dummy_asset_base64('test_anaglyph.png')
+            else:
+                return _load_dummy_asset_base64('test_sidebyside.jpg')
     
     class StickerGenerator:
         def generate_stickers(self, *args, **kwargs):
-            """Mock sticker generation"""
-            return ["mocked_sticker_1", "mocked_sticker_2"]
+            """Mock sticker generation using dummy sticker assets"""
+            return [
+                _load_dummy_asset_base64('test_sticker_1.png'),
+                _load_dummy_asset_base64('test_sticker_2.png')
+            ]
     
     class StyleTransfer:
         def apply_style(self, *args, **kwargs):
-            """Mock style transfer"""
-            return "mocked_style_transfer_result"
+            """Mock style transfer using dummy NST result"""
+            return _load_dummy_asset_base64('test_nst.jpg')
     
     class ImageUpscaler:
         def upscale(self, *args, **kwargs):
-            """Mock image upscaling"""
-            return "mocked_upscale_result"
+            """Mock image upscaling using dummy upscaled result"""
+            return _load_dummy_asset_base64('test_anaglyph.png')
+    
     class PortraitAnimator:
         def animate(self, *args, **kwargs):
-            """Mock portrait animation"""
-            return "mocked_animation_result"
+            """Mock portrait animation using dummy video"""
+            return _load_dummy_asset_base64('test_portrait.mp4')
     
     # Initialize the mock objects
     stereo_generator = StereoscopyGenerator()
@@ -84,6 +106,15 @@ else:
     portrait_animator = PortraitAnimator()
 
 # Route definitions
+@app.route('/')
+def health_check():
+    """Health check endpoint for Playwright server readiness detection"""
+    return jsonify({
+        'status': 'healthy',
+        'message': 'ArtAlchemy Backend is running',
+        'testing_mode': TESTING
+    })
+
 @app.route('/api/data')
 def get_data():
     return jsonify({'message': 'Hello from Python backend!'})
@@ -206,8 +237,9 @@ def load_images_from_folder(folder):
     return images
 
 if __name__ == '__main__':
-    # Desarrollo
-    app.run(debug=True, port=5000)
+    # Use PORT environment variable, default to 5000
+    port = int(os.environ.get('PORT', 5000))
+    app.run(debug=True, port=port)
     # # Produccion
     # app.run(host='0.0.0.0', port=int(os.environ.get('PORT', 5000)), debug=False)
     # # Testing: 

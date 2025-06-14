@@ -24,6 +24,7 @@ huggingface-cli download KwaiVGI/LivePortrait --local-dir pretrained_weights --e
 curl -L -o ffmpeg.exe https://huggingface.co/lj1995/VoiceConversionWebUI/resolve/main/ffmpeg.exe
 curl -L -o ffprobe.exe https://huggingface.co/lj1995/VoiceConversionWebUI/resolve/main/ffprobe.exe
 cd ..
+# Instalacion de CUDA para aceleración por GPU (OPCIONAL)
 cd gpu-settings
 cuda_11_8.exe -s
 mkdir cuda
