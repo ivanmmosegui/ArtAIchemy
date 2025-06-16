@@ -117,7 +117,7 @@ class StickerGenerator:
             point_coords=input_points if len(input_points) > 0 else None,
             point_labels=labels,
             box=input_boxes,
-            multimask_output=False,
+            multimask_output= False,
         )
 
         result = []

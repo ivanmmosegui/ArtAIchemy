@@ -24,7 +24,7 @@ export class ImageService {
     return this.http.post<FileResponse>(ApiRoutes.backgroundRemoval(), body);
   }
 
-  getNSTImage(baseImage: string, nstImage: string): Observable<FileResponse> {
+  generateNSTImage(baseImage: string, nstImage: string): Observable<FileResponse> {
     const body: NSTRequest = { mainImage: baseImage, styleImage: nstImage };
     return this.http.post<FileResponse>(ApiRoutes.neuralStyleTransfer(), body);
   }

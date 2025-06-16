@@ -26,7 +26,7 @@ describe('NstComponent', () => {
     spectator = createComponent();
     imageServiceMock = TestBed.inject(ImageService) as jest.Mocked<ImageService>;
     
-    imageServiceMock.getNSTImage.mockReturnValue(of({
+    imageServiceMock.generateNSTImage.mockReturnValue(of({
       base64: mockResultBase64
     }));
         
@@ -46,7 +46,7 @@ describe('NstComponent', () => {
 
   it('debería llamar al servicio con los parámetros correctos para aplicar NST', () => {
     spectator.component.applyNST();
-    expect(imageServiceMock.getNSTImage).toHaveBeenCalledWith(
+    expect(imageServiceMock.generateNSTImage).toHaveBeenCalledWith(
       mockImageBase64,
       mockStyleBase64
     );

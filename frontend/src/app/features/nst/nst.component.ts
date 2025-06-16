@@ -29,7 +29,7 @@ export class NstComponent {
 
   applyNST() {
     this.previewDialogVisible = true;
-    this.serviceCall = this.imageService.getNSTImage(
+    this.serviceCall = this.imageService.generateNSTImage(
       this.imageContainer1.currentBase64, 
       this.imageContainer2.currentBase64
     );

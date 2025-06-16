@@ -58,7 +58,7 @@ describe('ImageService', () => {
     });
 
     it('debería hacer la llamada para aplicar NST y gestionar la respuesta adecuadamente', (done) => {
-        spectator.service.getNSTImage(MOCK_CONTENT_IMAGE, MOCK_STYLE_IMAGE).subscribe(res => {
+        spectator.service.generateNSTImage(MOCK_CONTENT_IMAGE, MOCK_STYLE_IMAGE).subscribe(res => {
             expect(res).toEqual(mockNSTResponse);
             done();
         });

@@ -34,7 +34,7 @@ export class EditorComponent implements OnInit {
   };
 
   getNSTImage = (imageBase64: string, nstImageBase64: string): Observable<Image> => {
-    return this.imageService.getNSTImage(imageBase64, nstImageBase64);
+    return this.imageService.generateNSTImage(imageBase64, nstImageBase64);
   };
 
   constructor(
