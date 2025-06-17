@@ -8,7 +8,7 @@
     <img *ngIf="currentBase64" [src]="currentBase64" alt="Image" class="w-9/10" />
     <p-image id="image" [src]="currentBase64" alt="Image" imageClass="workspace-image" [preview]="true" />
   </div> -->
-  <app-file-container #imageContainer/>
+  <app-file-container #imageContainer testId="editor-image-input" altText="Imagen para editar"/>
   <p-menu class="flex min-h-[75vh]" [model]="items"></p-menu>
 
   <!-- <app-stickers2 #stickersDialog></app-stickers2> -->

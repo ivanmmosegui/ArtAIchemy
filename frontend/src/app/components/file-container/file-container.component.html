@@ -1,20 +1,20 @@
 <div class="relative w-full h-full">
     <div id="image-container" class="flex relative justify-center items-center w-full h-full">
-        <app-file-upload [isVideo]="isVideo" [testId]="testId" *ngIf="!currentBase64"
+        <app-file-upload [isVideo]="isVideo" *ngIf="!currentBase64"
             (onUploadSuccess)="loadImage($event.imageBase64)">
         </app-file-upload>
         <p-progressBar id="progress-overlay" *ngIf="loading" mode="indeterminate"></p-progressBar>
-          <div *ngIf="!isVideo && currentBase64" class="flex justify-center items-center w-full h-full">
+        <div *ngIf="!isVideo && currentBase64" class="flex justify-center items-center w-full h-full">
             <div class="relative group flex justify-center">
-                <img [src]="currentBase64" alt="Image" class="object-contain w-64 h-48 sm:w-80 sm:h-60 md:w-96 md:h-72 lg:w-[32rem] lg:h-96" />
+                <img [src]="currentBase64" [alt]="altText" class="object-contain w-64 h-48 sm:w-80 sm:h-60 md:w-96 md:h-72 lg:w-[32rem] lg:h-96" />
                 <div (click)="clearFile()" class="absolute inset-0 group-hover:bg-red-600/60 transition-colors duration-300 flex items-center justify-center">
                     <i class="pi pi-trash opacity-0 group-hover:opacity-100 transition-opacity text-white text-xl"></i>
                 </div>
             </div>
         </div>
-          <div *ngIf="isVideo && currentBase64" class="flex justify-center items-center w-full h-full">
+        <div *ngIf="isVideo && currentBase64" class="flex justify-center items-center w-full h-full">
             <div class="relative group flex justify-center">
-                <video [src]="currentBase64" controls autoplay loop 
+                <video [src]="currentBase64" controls autoplay loop muted
                     class="object-contain w-64 h-48 sm:w-80 sm:h-60 md:w-96 md:h-72 lg:w-[32rem] lg:h-96"
                     controlsList="nodownload">
                 </video>

@@ -15,13 +15,19 @@
       controlsList="nodownload"
     ></video>
 
-    <input
-      [(ngModel)]="filename"
-      type="text"
-      placeholder="Nombre del archivo"
-      class="border rounded-xl px-4 py-2 text-center w-64 shadow"
-    />
-  
+    <div class="flex flex-col gap-2">
+      <label for="filename-input" class="text-base font-semibold text-gray-800">
+        Nombre de archivo:
+      </label>
+      <input
+        id="filename-input"
+        [(ngModel)]="filename"
+        type="text"
+        placeholder="Nombre del archivo"
+        class="border rounded-xl px-4 py-2 text-center w-64 shadow"
+      />
+    </div>
+
     <button
       class="bg-blue-600 text-white px-6 py-2 rounded-xl hover:bg-blue-700 transition-all"
       (click)="downloadFile()"

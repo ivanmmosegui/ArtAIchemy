@@ -6,12 +6,12 @@
 }
 
 .start-button {
-  background: rgba(59, 130, 246, 0.2);
+  background: rgba(59, 130, 246, 0.3);
   transition: all 0.3s ease;
   backdrop-filter: blur(4px);
   
   &:hover {
-    background: rgba(59, 130, 246, 0.4);
+    background: rgba(59, 130, 246, 0.6);
     transform: translateY(-2px);
   }
   
@@ -21,12 +21,12 @@
 }
 
 .about-button {
-  background: rgba(16, 185, 129, 0.2);
+  background: rgba(16, 185, 129, 0.3);
   transition: all 0.3s ease;
   backdrop-filter: blur(4px);
   
   &:hover {
-    background: rgba(16, 185, 129, 0.4);
+    background: rgba(16, 185, 129, 0.6);
     transform: translateY(-2px);
   }
   
@@ -36,7 +36,6 @@
 }
 
 .features-section {
-  // background-color: rgba(10, 15, 30, 0.85);
   box-shadow: 
     0 25px 50px -12px rgba(0, 0, 0, 0.5),
     0 0 30px rgba(59, 130, 246, 0.15);

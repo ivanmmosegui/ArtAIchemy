@@ -1,6 +1,6 @@
 <div class="grid grid-cols-2 grid-rows-2 sm:grid-rows-1 sm:grid-cols-3 md:grid-cols-4 gap-4 p-4 basis-[90%] overflow-y-auto">
   <div
-    *ngFor="let file of files"
+    *ngFor="let file of files; index as i"
     class="flex flex-col justify-between pb-4 gap-2 relative rounded-xl border-2 border-primary-500 hover:shadow-2xl hover:shadow-primary-700 transition-all cursor-pointer"
     >
           
@@ -8,15 +8,16 @@
       [(ngModel)]="file.selected"
       [binary]="true"
       (click)="pickFile(file)"
+      ariaLabel="Seleccionar archivo"
       class="absolute top-2 right-2 z-10"
     ></p-checkbox>
     
     <p-image 
     [src]="file.base64"
-    title="Imagen {{file.name || 'desconocida'}}"
+    title="Imagen generada número {{i + 1}}"
     imageClass="basis-[30%] p-8 border-b border-primary-500 rounded-t-xl"
     [preview]="true"
-    [alt]="'Imagen ' + (file.name || 'desconocida')"
+    alt="Imagen generada número {{i + 1}}"
     />
     <!-- <video
     *ngIf="file.isVideo"
@@ -50,12 +51,13 @@
     [(ngModel)]="file.name"
     (click)="$event.stopPropagation()"
     type="text"
-    placeholder="Nombre de archivo"
+    aria-label="Nombre del archivo"
+    placeholder="Nombre del archivo"
     class="w-[90%] mx-auto px-3 py-2 bg-gray-100 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-center"
     />
 
     <button
-      class="w-[90%] mx-auto px-3 py-2 bg-primary-500 hover:bg-primary-700 text-primary-50 rounded"
+      class="w-[90%] mx-auto px-3 py-2 bg-[#1A6EF4] hover:bg-primary-700 text-white rounded"
       (click)="downloadPickedFile(file); $event.stopPropagation()"
     >
       Descargar
@@ -65,7 +67,7 @@
   
 <div class="flex justify-end basis-[10%]">
     <button
-      class="px-2 py-2 lg:px-4 lg:py-4 bg-primary-500 text-white rounded-xl hover:bg-primary-700 transition-all"
+      class="px-2 py-2 lg:px-4 lg:py-4 bg-[#1A6EF4] text-white rounded-xl hover:bg-primary-700 transition-all"
       (click)="downloadPick()"
     >
       Descargar seleccionados

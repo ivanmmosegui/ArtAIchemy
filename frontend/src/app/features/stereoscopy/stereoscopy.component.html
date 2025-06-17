@@ -3,18 +3,17 @@
       <!-- Left panel -->
       <div class="w-full h-1/2 md:h-full md:w-1/2 flex flex-col rounded-lg overflow-hidden shadow-lg border border-blue-100">
         <div class="bg-gradient-to-r from-blue-500 to-sky-400 px-4 py-2">
-          <h3 class="text-white font-medium">Imagen izquierda</h3>
-        </div>        <div class="flex-grow bg-white">
-          <app-file-container #imageContainer1 testId="left-image-input" class="h-full"/>
+          <h2 class="text-white font-medium">Imagen izquierda</h2>
+        </div>        <div class="flex-grow bg-white">          <app-file-container #imageContainer1 testId="stereo-left-image-input" altText="Imagen izquierda para efecto estereoscópico" class="h-full"/>
         </div>
       </div>
       
       <!-- Right panel -->
       <div class="w-full h-1/2 md:h-full md:w-1/2 flex flex-col rounded-lg overflow-hidden shadow-lg border border-blue-100">
         <div class="bg-gradient-to-r from-sky-400 to-emerald-500 px-4 py-2">
-          <h3 class="text-white font-medium">Imagen derecha</h3>
+          <h2 class="text-white font-medium">Imagen derecha</h2>
         </div>        <div class="flex-grow bg-white">
-          <app-file-container #imageContainer2 testId="right-image-input" class="h-full"/>
+          <app-file-container #imageContainer2 testId="stereo-right-image-input" altText="Imagen derecha para efecto estereoscópico" class="h-full"/>
         </div>
       </div>
     </div>
@@ -35,7 +34,7 @@
         <p-step-list class="mx-auto">
                 <p-step [value]="1" class="flex flex-row flex-auto gap-2">
                     <ng-template #content let-activateCallback="activateCallback" let-value="value">
-                        <button class="bg-transparent border-0 inline-flex flex-col gap-2">
+                        <button id="first-step" aria-label="Primer paso" class="bg-transparent border-0 inline-flex flex-col gap-2">
                             <span
                                 class="rounded-full border-2 w-12 h-12 inline-flex items-center justify-center"
                                 [ngClass]="{
@@ -51,7 +50,7 @@
 
                 <p-step [value]="2" class="flex flex-row flex-auto gap-2">
                     <ng-template #content let-activateCallback="activateCallback" let-value="value">
-                        <button class="bg-transparent border-0 inline-flex flex-col gap-2">
+                        <button id="second-step" aria-label="Segundo paso" class="bg-transparent border-0 inline-flex flex-col gap-2">
                             <span
                                 class="rounded-full border-2 w-12 h-12 inline-flex items-center justify-center"
                                 [ngClass]="{
@@ -67,7 +66,7 @@
 
                 <p-step [value]="3" class="flex flex-row flex-auto gap-2">
                     <ng-template #content let-activateCallback="activateCallback" let-value="value">
-                        <button class="bg-transparent border-0 inline-flex flex-col gap-2">
+                        <button id="third-step" aria-label="Tercer paso" class="bg-transparent border-0 inline-flex flex-col gap-2">
                             <span
                                 class="rounded-full border-2 w-12 h-12 inline-flex items-center justify-center"
                                 [ngClass]="{
@@ -90,8 +89,9 @@
                         </div>
                         <div>
                             <form class="step-panel step-form" [formGroup]="firstStepGroup">
-                                <label for="fileType">Tipo de archivo</label>
+                                <span id="filetype-label">Tipo de archivo:</span>
                                 <p-select
+                                    ariaLabelledBy="filetype-label"
                                     inputId="fileType"
                                     [(ngModel)]="selectedFileType" 
                                     [options]="fileTypes"
@@ -105,13 +105,19 @@
                             </form>
                         </div>
                         <div class="flex justify-between sm:mx-auto w-full sm:w-1/2 py-6 gap-2">
-                            <p-button icon="pi pi-trash" label="Cambiar imágenes" severity="danger" (onClick)="showFileUpload = true" />
-                            <p-button 
-                                label="Siguiente" 
+                            <button
+                                id="change-images-button"
+                                aria-label="Cambiar imágenes"
+                                class="btn-danger" 
+                                (click)="showFileUpload = true" data-testid="change-images-button"><i class="pi pi-trash"></i> Cambiar imágenes</button>
+                            <button
+                                id="step1-next-button"
+                                aria-label="Siguiente"
+                                class="btn-next"  
                                 [disabled]="!firstStepGroup.valid" 
-                                (onClick)="firstStepGroup.valid && activateCallback(2)"
+                                (click)="firstStepGroup.valid && activateCallback(2)"
                                 data-testid="step1-next-button"
-                            />
+                            >Siguiente</button>
                         </div>
                     </div>
                 </ng-template>
@@ -148,7 +154,7 @@
                                 </div>
                             </fieldset>
                         
-                            <label for="borderWidth">Grosor del borde</label>
+                            <label for="borderWidth">Grosor del borde:</label>
                             <p-inputnumber [showButtons]="true" formControlName="borderWidth" inputId="borderWidth" buttonLayout="horizontal" spinnerMode="horizontal" [min]="0" [max]="5" [step]="0.1" mode="decimal" suffix=" px" [maxFractionDigits]="2" [inputStyle]="{ 'max-width': '4.5rem', height: '2rem' }">
                                 <ng-template #incrementbuttonicon>
                                     <span class="pi pi-plus"></span>
@@ -158,8 +164,9 @@
                                 </ng-template>
                             </p-inputnumber>
 
-                            <label for="viewType">Colocación</label>
+                            <span id="viewtype-label">Colocación:</span>
                             <p-select
+                                ariaLabelledBy="viewtype-label"
                                 inputId="viewType"
                                 [(ngModel)]="selectedViewType"
                                 [options]="viewTypes"
@@ -187,8 +194,9 @@
                 
                     <div *ngIf="firstStepGroup.get('fileType')?.value.value === 'anaglyph'" >
                         <form class="step-panel step-form" [formGroup]="anaglyphGroup">
-                            <label for="method">Método</label>
+                            <span id="method-label">Método:</span>
                             <p-select
+                                ariaLabelledBy="method-label"
                                 inputId="method"
                                 [(ngModel)]="selectedMethod"
                                 [options]="methods"
@@ -197,8 +205,9 @@
                                 formControlName="method"
                             ></p-select>
                             
-                            <label for="colorScheme">Esquema de color</label>
+                            <span id="colorScheme-label">Esquema de color:</span>
                             <p-select
+                                ariaLabelledBy="colorScheme-label"
                                 inputId="colorScheme"
                                 [(ngModel)]="selectedColorScheme"
                                 [options]="colorSchemes"
@@ -211,23 +220,24 @@
                 
                     <div *ngIf="firstStepGroup.get('fileType')?.value.value === GIF_FILETYPE_VALUE">
                         <form class="step-panel step-form" [formGroup]="wiggleGifGroup">
-                            <label for="duration">Duración (ms)</label>
+                            <label for="duration">Duración (ms):</label>
                             <input id="duration" type="number" pInputText formControlName="duration" />
                         </form>
                     </div>
                     <div class="flex justify-between md:mx-auto w-full sm:w-1/2 py-6 gap-2">
                         <p-button label="Retroceder" severity="secondary" (onClick)="activateCallback(1)" />
-                        <p-button icon="pi pi-trash" severity="danger" (onClick)="showFileUpload = true" />
-                        <p-button 
-                            label="Siguiente" 
+                        <button
+                            class="btn-danger-icon" 
+                            (onClick)="showFileUpload = true" data-testid="change-images-button" aria-label="Cambiar imágenes"><i class="pi pi-trash"></i></button>
+                        <button 
+                            class="btn-next"
                             [disabled]="
                             (firstStepGroup.get('fileType')?.value.value === 'side-by-side' && !sideBySideGroup.valid) ||
                             (firstStepGroup.get('fileType')?.value.value === 'anaglyph' && !anaglyphGroup.valid) ||
                             (firstStepGroup.get('fileType')?.value.value === GIF_FILETYPE_VALUE && !wiggleGifGroup.valid)
                             "
-                            (onClick)="activateCallback(3)" 
-                            data-testid="step2-next-button"
-                        />
+                            (click)="activateCallback(3)"
+                        >Siguiente</button>
                     </div>
                         
                     </div>
@@ -242,8 +252,8 @@
                         <div>
                             <form class="step-panel step-form" [formGroup]="finalStepGroup">
                                 <div *ngIf="firstStepGroup.get('fileType')?.value.value !== GIF_FILETYPE_VALUE">
-                                    <label class="block gap-2" for="outputFormat">Formato del archivo</label>
-                                    <p-selectbutton allowEmpty="false" [options]="imageOutputFormats" required="true" formControlName="outputFormat" optionLabel="label" optionValue="value" />
+                                    <span class="block gap-2" id="outputformat-label">Formato del archivo</span>
+                                    <p-selectbutton aria-labelledby="outputformat-label" allowEmpty="false" [options]="imageOutputFormats" required="true" formControlName="outputFormat" optionLabel="label" optionValue="value" />
                                 </div>
                                 <label for="outputFilename">Nombre del archivo</label>
                                 <p-inputgroup>
@@ -254,13 +264,15 @@
                         </div>
                         <div class="flex justify-between sm:mx-auto w-full sm:w-1/2 py-6">
                             <p-button label="Retroceder" severity="secondary" (onClick)="activateCallback(2)" />
-                            <p-button icon="pi pi-trash" severity="danger" (onClick)="showFileUpload = true" />
-                            <p-button type="button"
+                            <button
+                               class="btn-danger-icon" 
+                               (onClick)="showFileUpload = true" data-testid="change-images-button" aria-label="Cambiar imágenes"><i class="pi pi-trash"></i></button>
+                            <button
+                                class="btn-next"
                                 [disabled]="!finalStepGroup.valid"
-                                label="Generar"
                                 (click)="showPreviewDialog(true)"
-                                data-testid="generate-button">
-                            </p-button>
+                                data-testid="generate-button"
+                            >Generar</button>
                         </div>
                     </div>
                 </ng-template>

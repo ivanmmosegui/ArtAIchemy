@@ -1,15 +1,15 @@
 <section id="home-hero-section" data-testid="home-hero-section" class="relative z-10 flex flex-col justify-center items-center text-center h-screen w-full">
-  <h1 id="home-title" data-testid="home-title" class="text-5xl md:text-7xl font-bold mb-6">
+  <h1 id="home-title" data-testid="home-title" class="text-5xl md:text-7xl font-bold mb-6 text-white">
     Bienvenido a <span class="text-gradient">ArtAlchemy</span>
   </h1>
-  <p id="home-subtitle" data-testid="home-subtitle" class="text-xl md:text-2xl max-w-3xl mx-2 mb-10">
+  <h2 id="home-subtitle" data-testid="home-subtitle" class="text-xl md:text-2xl max-w-3xl mx-2 mb-10 text-white">
     Tu plataforma de modernización de obras de arte
-  </p>
+  </h2>
   <div class="flex justify-center gap-4 mb-10">
     <button 
       id="home-start-button"
       data-testid="home-start-button"
-      class="start-button flex items-center gap-2 border-2 border-blue-500 text-white font-semibold py-3 px-6 rounded-full" 
+      class="start-button flex items-center gap-2 border-2 border-blue-400 text-white font-semibold py-3 px-6 rounded-full" 
       routerLink="/workspace">
       Comenzar
       <i class="pi pi-caret-right"></i>
@@ -19,18 +19,18 @@
     <button 
       id="home-features-button"
       data-testid="home-features-button"
-      class="start-button border-2 border-blue-500 text-white font-semibold py-3 px-8 rounded-full" 
+      class="start-button border-2 border-blue-400 text-white font-semibold py-3 px-8 rounded-full" 
       routerLink="/home" 
       fragment="features">
       ¿Qué puedo hacer?
     </button>
-    <a 
+    <button 
       id="home-about-button"
       data-testid="home-about-button"
-      class="about-button border-2 border-[#10b981] text-white font-semibold py-3 px-8 rounded-full" 
+      class="about-button border-2 border-green-400 text-white font-semibold py-3 px-8 rounded-full" 
       routerLink="/about">
       ¿Qué es ArtAIchemy?
-    </a>
+    </button>
   </div>
   
   <!-- <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
@@ -51,7 +51,7 @@
             *ngFor="let key of featureKeys; let i = index" 
             [class.active-tab]="activeTabIndex === i"
             (click)="setActiveTab(i, $event)" 
-            class="tab-button whitespace-nowrap text-gray-400 md:text-base lg:text-lg font-medium py-2 px-4 relative transition-all duration-300 bg-transparent border-none cursor-pointer">
+            class="tab-button whitespace-nowrap text-gray-300 hover:text-white md:text-base lg:text-lg font-medium py-2 px-4 relative transition-all duration-300 border-none cursor-pointer">
             {{getFeatureTitle(key)}}
           </button>
         </div>

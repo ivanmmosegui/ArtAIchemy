@@ -41,7 +41,12 @@ const MyPreset = definePreset(Aura, {
             steppanels : {
                 padding: '0'
             }
-        } 
+        },
+        inputgroup: {
+            addon: {
+                color: 'black'
+            }
+        }
     }
 });
 

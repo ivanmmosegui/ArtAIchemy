@@ -16,6 +16,7 @@ import { ButtonModule } from 'primeng/button';
 export class FileContainerComponent {
   @Input() isVideo: boolean = false;
   @Input() testId?: string;
+  @Input() altText: string = 'Imagen subida por el usuario';
   currentBase64: string = '';
   loading: boolean = false;
 
