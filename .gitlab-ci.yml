@@ -53,20 +53,19 @@ test_e2e:
   stage: e2e
   image: mcr.microsoft.com/playwright:v1.53.0-noble
   before_script:
-    # Install Python for backend
-    - apt-get update -qq && apt-get install -y python3 python3-pip python3-venv
-    # Install frontend dependencies
+    # Only install frontend dependencies and Playwright
     - cd frontend
     - npm ci --no-optional
     - npx playwright install
-    # Install backend dependencies in virtual environment
+    # Install Python dependencies for the backend webServer
+    - apt-get update -qq && apt-get install -y python3 python3-pip python3-venv
     - cd ../backend
     - python3 -m venv venv
     - source venv/bin/activate
     - pip install -r requirements-render.txt
     - cd ../frontend
   script:
-    - cd ../backend && source venv/bin/activate && cd ../frontend
+    # Let Playwright handle starting both servers as configured
     - npm run e2e
   artifacts:
     when: always
