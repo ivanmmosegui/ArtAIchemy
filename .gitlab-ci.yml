@@ -64,7 +64,6 @@ test_e2e:
     - npm ci
     - npx playwright install --with-deps
   script:
-    - cd frontend
     - npx playwright test
   artifacts:
     when: always
