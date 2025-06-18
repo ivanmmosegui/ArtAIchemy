@@ -56,8 +56,10 @@ test_e2e:
     PYTHONUNBUFFERED: 1
     PLAYWRIGHT_BROWSERS_PATH: /ms-playwright
   before_script:
-    - apt-get update && apt-get install -y python3-pip curl
-    - pip3 install -r backend/requirements-render.txt
+    - apt-get update && apt-get install -y python3-venv python3-pip curl
+    - python3 -m venv venv
+    - source venv/bin/activate
+    - pip install -r backend/requirements-render.txt
     - cd frontend
     - npm ci
     - npx playwright install --with-deps
