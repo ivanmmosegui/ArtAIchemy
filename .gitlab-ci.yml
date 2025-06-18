@@ -51,12 +51,8 @@ variables:
 
 test_e2e:
   stage: e2e
-  image: mcr.microsoft.com/playwright:v1.52.0-jammy
-  variables:
-    PYTHONUNBUFFERED: 1
-    PLAYWRIGHT_BROWSERS_PATH: /ms-playwright
-  before_script:
-    - apt-get update && apt-get install -y python3-venv python3-pip curl
+  image: nikolaik/python-nodejs:python3.10-nodejs18
+  script:
     - cd backend
     - python3 -m venv venv
     - source venv/bin/activate
@@ -64,7 +60,6 @@ test_e2e:
     - cd ../frontend
     - npm ci
     - npx playwright install --with-deps
-  script:
     - npx playwright test
   artifacts:
     when: always
