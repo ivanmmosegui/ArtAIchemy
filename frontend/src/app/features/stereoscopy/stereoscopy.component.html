@@ -4,7 +4,9 @@
       <div class="w-full h-1/2 md:h-full md:w-1/2 flex flex-col rounded-lg overflow-hidden shadow-lg border border-blue-100">
         <div class="bg-gradient-to-r from-blue-500 to-sky-400 px-4 py-2">
           <h2 class="text-white font-medium">Imagen izquierda</h2>
-        </div>        <div class="flex-grow bg-white">          <app-file-container #imageContainer1 testId="stereo-left-image-input" altText="Imagen izquierda para efecto estereoscópico" class="h-full"/>
+        </div>
+        <div class="flex-grow bg-white">
+            <app-file-container #imageContainer1 testId="stereo-left-image-input" altText="Imagen izquierda para efecto estereoscópico" class="h-full"/>
         </div>
       </div>
       
@@ -237,6 +239,7 @@
                             (firstStepGroup.get('fileType')?.value.value === GIF_FILETYPE_VALUE && !wiggleGifGroup.valid)
                             "
                             (click)="activateCallback(3)"
+                            data-testid="step2-next-button"
                         >Siguiente</button>
                     </div>
                         

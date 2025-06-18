@@ -1,6 +1,6 @@
 <div class="relative w-full h-full">
     <div id="image-container" class="flex relative justify-center items-center w-full h-full">
-        <app-file-upload [isVideo]="isVideo" *ngIf="!currentBase64"
+        <app-file-upload [isVideo]="isVideo" *ngIf="!currentBase64" [testId]="testId"
             (onUploadSuccess)="loadImage($event.imageBase64)">
         </app-file-upload>
         <p-progressBar id="progress-overlay" *ngIf="loading" mode="indeterminate"></p-progressBar>

@@ -16,11 +16,11 @@
     ></video>
 
     <div class="flex flex-col gap-2">
-      <label for="filename-input" class="text-base font-semibold text-gray-800">
-        Nombre de archivo:
-      </label>
       <input
+        aria-label="Nombre del archivo"
         id="filename-input"
+        data-testid="filename-input"
+        [(ngModel)]="file.name"
         [(ngModel)]="filename"
         type="text"
         placeholder="Nombre del archivo"

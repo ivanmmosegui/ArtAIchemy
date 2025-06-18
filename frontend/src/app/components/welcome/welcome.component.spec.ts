@@ -19,7 +19,7 @@ describe('WelcomeComponent', () => {
     expect(spectator.component).toBeTruthy();
   });
   it('debería renderizar un título y un link por cada funcionalidad', () => {
-    const titleElement = spectator.query('#welcome-title');
+    const titleElement = spectator.query('#workspace-welcome-title');
     expect(titleElement).toBeTruthy();
     expect(titleElement?.textContent).toBe(spectator.component.welcomeTitle);
     

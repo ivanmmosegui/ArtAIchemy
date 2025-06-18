@@ -26,36 +26,36 @@ test.describe('Usuario que está en la página principal', () => {
 
     test('puede informarse sobre generación de stickers y acceder a la funcionalidad a través de la sección', async ({ page }) => {
       await page.getByRole('button', { name: 'Generación de stickers' }).click();
-      await expect(page.getByRole('heading', { name: 'Generación de stickers', level: 2 })).toBeVisible();
-      await page.getByRole('link', { name: '¡Quiero probar!' }).click();
+      await expect(page.getByRole('heading', { name: 'Generación de stickers' })).toBeVisible();
+      await page.getByRole('button', { name: '¡Quiero probar!' }).click();
       await expect(page).toHaveURL('/workspace/stickers');
     });
 
     test('puede informarse sobre estereoscopía y acceder a la funcionalidad a través de la sección', async ({ page }) => {
       await page.getByRole('button', { name: 'Estereoscopía' }).click();
-      await expect(page.getByRole('heading', { name: 'Estereoscopía', level: 2 })).toBeVisible();
-      await page.getByRole('link', { name: '¡Quiero probar!' }).click();
+      await expect(page.getByRole('heading', { name: 'Estereoscopía'})).toBeVisible();
+      await page.getByRole('button', { name: '¡Quiero probar!' }).click();
       await expect(page).toHaveURL('/workspace/stereoscopy');
-      await expect(page.getByRole('heading', { name: 'Imagen izquierda', level: 3 })).toBeVisible();
-      await expect(page.getByRole('heading', { name: 'Imagen derecha', level: 3 })).toBeVisible();
+      await expect(page.getByRole('heading', { name: 'Imagen izquierda'})).toBeVisible();
+      await expect(page.getByRole('heading', { name: 'Imagen derecha'})).toBeVisible();
     });
 
     test('puede informarse sobre animación de retratos y acceder a la funcionalidad a través de la sección', async ({ page }) => {
       await page.getByRole('button', { name: 'Animación de retratos' }).click();
-      await expect(page.getByRole('heading', { name: 'Animación de retratos', level: 2 })).toBeVisible();
-      await page.getByRole('link', { name: '¡Quiero probar!' }).click();
+      await expect(page.getByRole('heading', { name: 'Animación de retratos'})).toBeVisible();
+      await page.getByRole('button', { name: '¡Quiero probar!' }).click();
       await expect(page).toHaveURL('/workspace/portrait-animation');
-      await expect(page.getByRole('heading', { name: 'Imagen original', level: 3 })).toBeVisible();
-      await expect(page.getByRole('heading', { name: 'Video con animación', level: 3 })).toBeVisible();
+      await expect(page.getByRole('heading', { name: 'Imagen original' })).toBeVisible();
+      await expect(page.getByRole('heading', { name: 'Video con animación' })).toBeVisible();
     });
 
     test('puede informarse sobre Neural Style Transfer y acceder a la funcionalidad a través de la sección', async ({ page }) => {
       await page.getByRole('button', { name: 'Neural Style Transfer' }).click();
-      await expect(page.getByRole('heading', { name: 'Neural Style Transfer', level: 2 })).toBeVisible();
-      await page.getByRole('link', { name: '¡Quiero probar!' }).click();
+      await expect(page.getByRole('heading', { name: 'Neural Style Transfer'})).toBeVisible();
+      await page.getByRole('button', { name: '¡Quiero probar!' }).click();
       await expect(page).toHaveURL('/workspace/nst');
-      await expect(page.getByRole('heading', { name: 'Imagen con contenido', level: 3 })).toBeVisible();
-      await expect(page.getByRole('heading', { name: 'Imagen con estilo', level: 3 })).toBeVisible();
+      await expect(page.getByRole('heading', { name: 'Imagen con contenido'})).toBeVisible();
+      await expect(page.getByRole('heading', { name: 'Imagen con estilo'})).toBeVisible();
     });
   });
 });

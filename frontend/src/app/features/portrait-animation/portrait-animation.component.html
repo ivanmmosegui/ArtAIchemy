@@ -3,8 +3,9 @@
       <!-- Left panel -->
       <div class="w-full h-1/2 md:h-full md:w-1/2 flex flex-col rounded-lg overflow-hidden shadow-lg border border-blue-100">
         <div class="bg-gradient-to-r from-blue-500 to-sky-400 px-4 py-2">
-          <h2 class="text-white font-medium">Imagen Original</h2>
-        </div>        <div class="flex-grow bg-white">
+          <h2 class="text-white font-medium">Imagen original</h2>
+        </div>
+        <div class="flex-grow bg-white">
           <app-file-container [isVideo]="false" #imageContainer1 testId="portrait-image-input" altText="Imagen de retrato para animar" class="h-full"/>
         </div>
       </div>
@@ -22,7 +23,7 @@
     
     <div class="p-4 flex justify-end gap-3 bg-white/80 backdrop-blur-sm border-t border-blue-100">
       <p-button label="Cancelar" severity="secondary" styleClass="px-4 py-2" />
-      <button class="bg-[#1A6EF4] px-4 py-2 rounded-md" (click)="generateAnimation()">Generar</button>
+      <button data-testid="generate-button" class="bg-[#1A6EF4] px-4 py-2 rounded-md" (click)="generateAnimation()">Generar</button>
     </div>
 </div>
 

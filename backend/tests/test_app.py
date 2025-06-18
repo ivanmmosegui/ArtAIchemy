@@ -1,9 +1,6 @@
 import pytest
-import json
-import base64
 import sys
 import os
-from unittest.mock import MagicMock
 
 # Make sure TESTING environment variable is set to true before importing app
 if os.environ.get('TESTING', 'False').lower() != 'true':

@@ -7,13 +7,13 @@ test('puede crear retratos animados', async ({ page }) => {
     const leftImageFilePath = './fixtures/hedgehog.jpg';
     const rightImageFilePath = './fixtures/test_video.mp4';
     
-    await page.getByTestId('left-image-input').setInputFiles(path.join(__dirname, leftImageFilePath));
-    await page.getByTestId('right-image-input').setInputFiles(path.join(__dirname, rightImageFilePath));
+    await page.getByTestId('portrait-image-input').setInputFiles(path.join(__dirname, leftImageFilePath));
+    await page.getByTestId('driving-video-input').setInputFiles(path.join(__dirname, rightImageFilePath));
     
     await page.getByTestId('generate-button').click();
     await expect(page.getByText('Resultado de la Animación')).toBeVisible();
-    await page.getByRole('textbox', { name: 'Nombre del archivo' }).click({timeout: 100000});
-    await page.getByRole('textbox', { name: 'Nombre del archivo' }).fill('retrato');
+    await page.getByTestId("filename-input").click({timeout: 100000});
+    await page.getByTestId("filename-input").fill('retrato');
     const downloadPromise = page.waitForEvent('download');
     await page.getByRole('button', { name: 'Descargar archivo' }).click();
     const download = await downloadPromise;

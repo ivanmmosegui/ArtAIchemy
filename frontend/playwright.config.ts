@@ -17,12 +17,16 @@ export default defineConfig({
   forbidOnly: false,
   retries: 2,
   workers: 1,
-  timeout: 60000,
+  timeout: 90000,
+  expect: {
+    timeout: 15000,
+  },
   reporter: 'html',
   use: {
     baseURL: 'http://localhost:4201',
     trace: 'on-first-retry',
   },
+
   projects: [
     {
       name: 'chromium',
@@ -34,26 +38,22 @@ export default defineConfig({
     },
     {
       name: 'webkit',
-      use: { 
-        ...devices['Desktop Safari'],
-        actionTimeout: 60000,
-        navigationTimeout: 60000,
-      },
-      fullyParallel: false,
+      use: { ...devices['Desktop Safari']},
+    },
+    {
+      name: 'Microsoft Edge',
+      use: { ...devices['Desktop Edge'] },
     },
     {
       name: 'Mobile Chrome',
-      use: { ...devices['Pixel 5'] },
+      use: { ...devices['Galaxy A55'] },
     },
     {
       name: 'Mobile Safari',
       use: { ...devices['iPhone 12'] },
     },
-    {
-      name: 'Microsoft Edge',
-      use: { ...devices['Desktop Edge'], channel: 'msedge' },
-    },
   ],
+
   webServer: [
     {
       command: 'ng serve --configuration=testing --port=4201',

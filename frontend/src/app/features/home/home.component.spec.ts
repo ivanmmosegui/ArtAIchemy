@@ -5,7 +5,6 @@ import { FeatureSectionComponent } from '../../components/feature-section/featur
 import { ScrollTopModule } from 'primeng/scrolltop';
 import { RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
-import { ElementRef } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 
 describe('HomeComponent', () => {
@@ -64,24 +63,22 @@ describe('HomeComponent', () => {
     expect(featuresDataServiceMock.getFeatureContent).toHaveBeenCalledWith('feature1');
     expect(title).toBe('Test Feature');
   });
-
   it('debería desplazarse a la sección de características cuando se llama a scrollToFeatures', () => {
     spectator.detectChanges();
     const scrollIntoViewMock = jest.fn();
+    const mockElement = { scrollIntoView: scrollIntoViewMock };
     
-    spectator.component.featuresSection = {
-      nativeElement: {
-        scrollIntoView: scrollIntoViewMock
-      }
-    } as unknown as ElementRef;
+    const getElementByIdSpy = jest.spyOn(document, 'getElementById').mockReturnValue(mockElement as any);
 
     spectator.component.scrollToFeatures();
     
-    jest.advanceTimersByTime(100);
+    expect(getElementByIdSpy).toHaveBeenCalledWith('features-section');
     expect(scrollIntoViewMock).toHaveBeenCalledWith({
       behavior: 'smooth',
       block: 'start'
     });
+    
+    getElementByIdSpy.mockRestore();
   });
 
   it('debería mostrar el título y el subtítulo de bienvenida', () => {

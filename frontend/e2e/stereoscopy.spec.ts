@@ -8,8 +8,8 @@ test.describe('Usuario que está en la funcionalidad de estereoscopía', () => {
     const leftImageFilePath = './fixtures/left-stereo.jpg';
     const rightImageFilePath = './fixtures/right-stereo.jpg';
     
-    await page.getByTestId('left-image-input').setInputFiles(path.join(__dirname, leftImageFilePath));
-    await page.getByTestId('right-image-input').setInputFiles(path.join(__dirname, rightImageFilePath));
+    await page.getByTestId('stereo-left-image-input').setInputFiles(path.join(__dirname, leftImageFilePath));
+    await page.getByTestId('stereo-right-image-input').setInputFiles(path.join(__dirname, rightImageFilePath));
     
     await page.getByTestId('next-button').click();
   });

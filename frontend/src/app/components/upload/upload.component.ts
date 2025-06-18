@@ -25,7 +25,7 @@ export class UploadComponent implements OnInit {
 
     ngOnInit(): void {
         this.accept = this.isVideo ? 'video/*' : 'image/*';
-        this.inputId = this.testId ? `file-input-${this.testId}` : `file-input-${Math.random().toString(36).substr(2, 9)}`;
+        this.inputId = this.testId ? this.testId : `file-input-${Math.random().toString(36).substr(2, 9)}`;
     }
 
 	onDragEnter(event: DragEvent): void {

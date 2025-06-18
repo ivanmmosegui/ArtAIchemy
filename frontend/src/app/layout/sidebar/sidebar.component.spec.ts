@@ -29,7 +29,7 @@ describe('SidebarComponent', () => {
     expect(spectator.component).toBeTruthy();
     const headerElement = spectator.query('header');
     expect(headerElement).toBeTruthy();
-    const appTitleElement = spectator.query('header > p');
+    const appTitleElement = spectator.query('h2');
     expect(appTitleElement).toBeTruthy();
     expect(appTitleElement?.textContent).toContain('ArtAIchemy');
   });
@@ -45,14 +45,14 @@ describe('SidebarComponent', () => {
   it('debería tener una sección de Favoritos', () => {
     const favoritesSection = spectator.queryAll('section')[0];
     expect(favoritesSection).toBeTruthy();
-    const sectionTitle = favoritesSection.querySelector('h2');
+    const sectionTitle = favoritesSection.querySelector('h3');
     expect(sectionTitle?.textContent).toContain('Favoritos');
   });
 
   it('debería tener una sección de Operaciones con IA', () => {
     const operationsSection = spectator.queryAll('section')[1];
     expect(operationsSection).toBeTruthy();
-    const sectionTitle = operationsSection.querySelector('h2');
+    const sectionTitle = operationsSection.querySelector('h3');
     expect(sectionTitle?.textContent).toContain('Operaciones con IA');
   });
 

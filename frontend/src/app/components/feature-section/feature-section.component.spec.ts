@@ -1,8 +1,9 @@
 import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
 import { FeatureSectionComponent } from './feature-section.component';
-import { FeaturesDataService, FeatureContent } from '../../services/features-data/features-data.service';
+import { FeaturesDataService } from '../../services/features-data/features-data.service';
 import { RouterModule } from '@angular/router';
 import { TestBed } from '@angular/core/testing';
+import { FeatureContent } from '../../models/feature-content.model';
 
 const mockFeatureContent: FeatureContent = {
   title: 'Test Feature',
@@ -45,11 +46,11 @@ describe('FeatureSectionComponent', () => {
     const sectionElement = spectator.query('section');
     expect(sectionElement).toBeTruthy();
     
-    const titleElement = spectator.query('h2');
+    const titleElement = spectator.query('h3');
     expect(titleElement?.textContent?.trim()).toBe(mockFeatureContent.title);
     const descriptionElement = spectator.query('p:first-of-type');
     expect(descriptionElement?.textContent?.trim()).toBe(mockFeatureContent.description);
-    const linkElement = spectator.query('a');
+    const linkElement = spectator.query('button');
     expect(linkElement?.textContent?.trim()).toBe(spectator.component.linkText);
     const imageElement = spectator.query('img');
     expect(imageElement).toBeTruthy();
@@ -86,7 +87,7 @@ describe('FeatureSectionComponent', () => {
   });
   
   it('debería mostrar el subtítulo correctamente', () => {
-    const subtitleElement = spectator.query('h3');
+    const subtitleElement = spectator.query('h4');
     expect(subtitleElement).toBeTruthy();
     expect(subtitleElement?.textContent?.trim()).toBe(mockFeatureContent.subtitle);
   });
@@ -98,7 +99,7 @@ describe('FeatureSectionComponent', () => {
   });
   
   it('debería tener un enlace con la URL correcta', () => {
-    const linkElement = spectator.query('a.start-button');
+    const linkElement = spectator.query('button.start-button');
     expect(linkElement).toBeTruthy();
     expect(linkElement?.textContent?.trim()).toBe(spectator.component.linkText);
     
