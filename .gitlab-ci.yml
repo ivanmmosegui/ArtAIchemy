@@ -51,15 +51,15 @@ variables:
 
 test_e2e:
   stage: e2e
-  image: nikolaik/python-nodejs:python3.10-nodejs18
+  image: mcr.microsoft.com/playwright:v1.52.0-jammy
   script:
+    - apt-get update && apt-get install -y python3 python3-pip python3-venv
     - cd backend
     - python3 -m venv venv
     - source venv/bin/activate
     - pip install -r requirements-render.txt
     - cd ../frontend
     - npm ci
-    - npx playwright install --with-deps
     - npx playwright test
   artifacts:
     when: always
