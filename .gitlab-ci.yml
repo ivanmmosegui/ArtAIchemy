@@ -52,15 +52,22 @@ variables:
 test_e2e:
   stage: e2e
   image: mcr.microsoft.com/playwright:v1.53.0-noble
-  script:
+  variables:
+    PYTHONUNBUFFERED: 1
+    PLAYWRIGHT_BROWSERS_PATH: /ms-playwright
+  before_script:
+    - apt-get update && apt-get install -y python3-pip curl
+    - pip3 install -r backend/requirements-render.txt
     - cd frontend
     - npm ci
     - npx playwright install --with-deps
+  script:
+    - cd frontend
     - npx playwright test
   artifacts:
     when: always
     paths:
-      - playwright-report/
+      - frontend/playwright-report/
     expire_in: 1 week
 
 frontend-build:

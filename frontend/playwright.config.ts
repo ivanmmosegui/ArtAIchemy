@@ -62,7 +62,7 @@ export default defineConfig({
       reuseExistingServer: true
     },
     {
-      command: 'pip install -r requirements-render.txt && python app.py',
+      command: process.env.CI ? 'python app.py' : 'pip install -r requirements-render.txt && python app.py',
       url: 'http://localhost:5001',
       name: 'Backend',
       timeout: 120 * 1000,
