@@ -29,7 +29,7 @@ if not TESTING:
     from options.stickers import StickerGenerator
     from options.nst import StyleTransfer
     from options.upscaling import ImageUpscaler
-    from options.bg_removing import remove
+    # from options.bg_removing import remove
     from options.portrait_animation import PortraitAnimator
     
     # Inicializar modulos
