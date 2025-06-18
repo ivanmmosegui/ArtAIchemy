@@ -53,6 +53,7 @@ test_e2e:
   stage: e2e
   image: mcr.microsoft.com/playwright:v1.53.0-noble
   script:
+    - cd frontend
     - npm ci
     - npx playwright install --with-deps
     - npx playwright test
