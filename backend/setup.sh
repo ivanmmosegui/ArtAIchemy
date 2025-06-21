@@ -1,8 +1,6 @@
 
 # conda create -n conda-artaichemy python=3.11
 # conda activate conda-artaichemy
-
-git clone https://github.com/facebookresearch/sam2.git
 # cd sam2
 # pip install -e .
 # cd ..
@@ -10,7 +8,7 @@ git clone https://github.com/facebookresearch/sam2.git
 python -m venv venv_artaichemy
 
 pip install -r requirements.txt
-pip3 install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu118
+# pip3 install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu118
 
 python -m pip install git+https://github.com/facebookresearch/sam2.git
 mkdir checkpoints

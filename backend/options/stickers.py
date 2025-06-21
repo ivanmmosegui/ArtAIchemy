@@ -8,7 +8,7 @@ import os
 from flask import send_file
 import matplotlib
 import matplotlib.pyplot as plt
-
+import sam2
 from sam2.build_sam import build_sam2
 from sam2.sam2_image_predictor import SAM2ImagePredictor
 
@@ -20,6 +20,8 @@ class StickerGenerator:
         print("Creando StickerGenerator...")
         matplotlib.use('Agg')
         self.set_refdir()  # Definir REFDIR (solo para localhost)
+
+        os.chdir(os.path.dirname(os.path.abspath(__file__)))
         
         # Set device for model
         self.device = self.set_device()
@@ -68,9 +70,21 @@ class StickerGenerator:
 
         # Find checkpoint and config based on REFDIR
         refdir = os.getenv("REFDIR")
-        sam2_checkpoint = os.path.join(refdir, "checkpoints", "sam2.1_hiera_l.pt")
-        model_cfg = os.path.join(refdir, "sam2/sam2/configs/sam2.1/sam2.1_hiera_l.yaml")
-
+        current_dir = os.path.dirname(__file__)
+        sam2_checkpoint = os.path.join(current_dir, "..", "checkpoints", "sam2.1_hiera_l.pt")
+        sam2_package_path = os.path.dirname(os.path.abspath(sam2.__file__))
+        # Check if we're on Windows or WSL/Linux
+        if os.name == 'nt':  # Windows case
+            # Use the copied config file from setup
+            model_cfg = os.path.join(sam2_package_path, "configs", "sam2.1", "sam2.1_hiera_l.yaml")
+        else:  # WSL/Linux case
+            # Use config name directly for Hydra to find in the package
+            config_path = os.path.realpath(os.path.join(sam2.__file__), "..", "checkpoints", "sam2_config.yaml")
+            model_cfg = config_path
+        
+        print(f"Operating system: {os.name}")
+        print(f"Using config: {model_cfg}")
+        print(f"Using checkpoint: {sam2_checkpoint}")
         # Construir modelo
         self.sam2_model = build_sam2(model_cfg, sam2_checkpoint, device=self.device)
         self.predictor = None  # Será inicializado con cada imagen

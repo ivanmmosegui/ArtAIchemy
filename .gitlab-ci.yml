@@ -120,15 +120,30 @@ deploy-frontend-to-netlify:
   only:
     - main
 
-# Deploy backend (Render) - Using simple webhook
-# deploy-backend-to-render:
-#   stage: deploy
-#   image: curlimages/curl
-#   script:
-#     # Trigger Render deploy with a simple webhook call
-#     - 'curl -X POST $RENDER_DEPLOY_HOOK -H "Content-Type: application/json" -d "{\"deploy\": true}"'
-#   environment:
-#     name: backend-production
-#     url: $RENDER_SERVICE_URL
-#   only:
-#     - main
+# Deploy backend to Render
+deploy-backend-to-render:
+  stage: deploy
+  image: curlimages/curl
+  script:
+    # Trigger Render deploy with webhook
+    - echo "Triggering Render deployment..."
+    - |
+      response=$(curl -s -w "%{http_code}" -X POST $RENDER_DEPLOY_HOOK \
+        -H "Content-Type: application/json" \
+        -d '{"deploy": true}' \
+        -o /tmp/response_body)
+    - echo "HTTP Response Code: $response"
+    - |
+      if [ "$response" -eq 200 ] || [ "$response" -eq 201 ] || [ "$response" -eq 204 ]; then
+        echo "✅ Render deployment triggered successfully"
+        cat /tmp/response_body
+      else
+        echo "❌ Failed to trigger Render deployment"
+        cat /tmp/response_body
+        exit 1
+      fi
+  environment:
+    name: backend-production
+    url: $RENDER_SERVICE_URL
+  only:
+    - main

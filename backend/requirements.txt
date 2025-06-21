@@ -1,12 +1,19 @@
-Flask==3.1.1
-Flask_Cors==5.0.0
+flask==3.1.1
+Flask-Cors==5.0.0
+waitress==3.0.0
 matplotlib==3.10.0
-numpy==2.0.2
+numpy==1.26.4
 onnxruntime==1.20.1
 opencv_contrib_python==4.11.0.86
 opencv_python==4.11.0.86
 opencv_python_headless==4.11.0.86
-Pillow==11.1.0
+Pillow==10.4.0
 rembg==2.0.63
 tensorflow==2.18.0
 tensorflow_hub==0.16.1
+gunicorn==23.0.0
+stereoscopy==2.0.1
+torch==2.6.0+cu118
+torchvision==0.21.0+cu118
+torchaudio==2.6.0+cu118
+--extra-index-url https://download.pytorch.org/whl/cu118

@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: artalchemy-backend
+    runtime: python
+    repo: https://gitlab.com/YOUR_USERNAME/YOUR_REPO_NAME.git  # Update this with your actual GitLab repo URL
+    buildCommand: |
+      cd backend &&
+      pip install -r requirements-render.txt
+    startCommand: |
+      cd backend &&
+      python run_production.py
+    plan: free
+    envVars:
+      - key: TESTING
+        value: "false"
+      - key: FLASK_ENV
+        value: production
+      - key: PORT
+        value: 10000
+    healthCheckPath: /health
+    region: oregon
+    buildFilter:
+      paths:
+        - backend/**
+        - render.yaml
+        - .gitlab-ci.yml

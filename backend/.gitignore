@@ -1,6 +1,7 @@
 *.png
 *.jpg
 *.gif
+*.webp
 
 venv*/
 __pycache__/
@@ -11,5 +12,10 @@ checkpoints/
 !tests/assets/*.png
 !tests/assets/*.jpg
 !tests/assets/*.gif
+!tests/assets/*.webp
+!tests/locust_inputs/*.png
+!tests/locust_inputs/*.jpg
+!tests/locust_inputs/*.gif
+!tests/locust_inputs/*.webp
 stickers_utils/sam2_utils.py
 gpu-settings/*
