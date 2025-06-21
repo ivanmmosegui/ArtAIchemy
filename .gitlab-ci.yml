@@ -125,15 +125,13 @@ deploy-backend-to-render:
   stage: deploy
   image: curlimages/curl
   script:
-    # Trigger Render deploy with webhook
     - echo "Triggering Render deployment..."
     - |
       response=$(curl -s -w "%{http_code}" -X POST $RENDER_DEPLOY_HOOK \
         -H "Content-Type: application/json" \
         -d '{"deploy": true}' \
         -o /tmp/response_body)
-    - echo "HTTP Response Code: $response"
-    - |
+      echo "HTTP Response Code: $response"
       if [ "$response" -eq 200 ] || [ "$response" -eq 201 ] || [ "$response" -eq 204 ]; then
         echo "✅ Render deployment triggered successfully"
         cat /tmp/response_body
