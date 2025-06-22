@@ -21,7 +21,7 @@ app = Flask(__name__)
 # Configure CORS based on environment
 if TESTING:
     # Allow all origins during testing
-    CORS(app, origins="*", supports_credentials=True)
+    CORS(app, origins="*", allow_headers="*", supports_credentials=False)
 else:
     # Production: Allow specific origins
     CORS(app, origins=[
