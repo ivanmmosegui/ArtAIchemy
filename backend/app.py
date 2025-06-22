@@ -20,7 +20,7 @@ TESTING = os.environ.get('TESTING', 'False').lower() == 'true'
 
 # Create Flask app
 app = Flask(__name__)
-CORS(app, resources={r"/api/*": {"origins": "*"}})
+CORS(app, resources={r"/api/*": {"origins": "*"}}, supports_credentials=True, allow_headers=["Content-Type"])
 
 # Conditional imports based on testing mode
 if not TESTING:
@@ -130,6 +130,8 @@ def get_data():
 
 @app.route('/api/bg_remove', methods=['POST', 'OPTIONS'])
 def api_bg_remove():
+    if request.method == 'OPTIONS':
+        return '', 204
     data = request.get_json()
     if not data or MAIN_IMAGE_NAME not in data:
         return jsonify({'error': 'No image data provided'}), 400
@@ -144,6 +146,8 @@ def api_bg_remove():
 
 @app.route('/api/nst', methods=['POST', 'OPTIONS'])
 def api_nst():
+    if request.method == 'OPTIONS':
+        return '', 204
     data = request.get_json()
     if not data or MAIN_IMAGE_NAME not in data or NST_IMAGE_NAME not in data:
         return jsonify({'error': 'No image data provided'}), 400
@@ -173,6 +177,8 @@ def api_nst():
 
 @app.route('/api/stickers', methods=['POST', 'OPTIONS'])
 def api_stickers():
+    if request.method == 'OPTIONS':
+        return '', 204
     data = request.get_json()
     if not data or MAIN_IMAGE_NAME not in data or 'boxes' not in data or 'greenPoints' not in data or 'redPoints' not in data:
         return jsonify({'error': 'Invalid data provided'}), 400
@@ -187,6 +193,8 @@ def api_stickers():
 
 @app.route('/api/stereoscopy', methods=['POST', 'OPTIONS'])
 def api_stereoscopy():
+    if request.method == 'OPTIONS':
+        return '', 204
     data = request.get_json()
     if not data or MAIN_IMAGE_NAME not in data or STEREOSCOPY_IMAGE_NAME not in data:
         return jsonify({'error': 'No image data provided'}), 400
@@ -205,6 +213,8 @@ def api_stereoscopy():
 
 @app.route('/api/portrait_animation', methods=['POST', 'OPTIONS'])
 def api_portrait_animation():
+    if request.method == 'OPTIONS':
+        return '', 204
     data = request.get_json()
     if not data or MAIN_IMAGE_NAME not in data or PORTRAIT_ANIMATION_VIDEO not in data:
         return jsonify({'error': 'No image or video data provided'}), 400
