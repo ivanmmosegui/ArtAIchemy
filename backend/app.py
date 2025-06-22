@@ -114,6 +114,15 @@ def health_check():
         'message': 'ArtAlchemy Backend is running',
         'testing_mode': TESTING
     })
+    
+@app.route('/health')
+def health():
+    """Dedicated health check endpoint for Render monitoring"""
+    return jsonify({
+        'status': 'healthy',
+        'message': 'Service is running',
+        'testing_mode': TESTING
+    }), 200
 
 @app.route('/api/data')
 def get_data():
