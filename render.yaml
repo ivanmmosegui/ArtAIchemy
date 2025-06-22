@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: artalchemy-backend
+    name: artaichemy-backend
     runtime: python
     repo: https://gitlab.com/HP-SCDS/Observatorio/2024-2025/artaichemy/uniovi-artaichemy.git
     buildCommand: |
