@@ -12,7 +12,7 @@ rembg==2.0.63
 tensorflow==2.18.0
 tensorflow_hub==0.16.1
 gunicorn==23.0.0
-stereoscopy==2.0.1
+stereoscopy
 torch==2.6.0
 torchvision==0.21.0
 torchaudio==2.6.0

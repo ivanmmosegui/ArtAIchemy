@@ -2,10 +2,11 @@ services:
   - type: web
     name: artalchemy-backend
     runtime: python
-    repo: https://gitlab.com/HP-SCDS/Observatorio/2024-2025/artaichemy/uniovi-artaichemy.git  # TODO: Update this with your actual GitLab repo URL
+    repo: https://gitlab.com/HP-SCDS/Observatorio/2024-2025/artaichemy/uniovi-artaichemy.git
     buildCommand: |
       cd backend &&
-      pip install -r requirements-render-cpu.txt
+      pip install -r requirements-render-cpu.txt &&
+      echo "Build completed successfully"
     startCommand: |
       cd backend &&
       python run_production.py
