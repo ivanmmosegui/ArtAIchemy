@@ -4,16 +4,19 @@
 # Note: Run this script from WSL (Ubuntu/Debian) or Linux
 
 # Update system packages
-# sudo apt update && sudo apt upgrade -y
+sudo apt update && sudo apt upgrade -y
 
 # Install required system dependencies
-#csudo apt install -y curl git python3-venv python3-pip build-essential python3-dev wget unzip ffmpeg
+sudo apt install -y curl git python3-venv python3-pip build-essential python3-dev wget unzip ffmpeg
+
+# Clone SAM2 repository
+git clone https://github.com/facebookresearch/sam2.git
 
 # Create Python virtual environment
-python3 -m venv venv_server
+python3 -m venv venv_artaichemy
 
 # Activate virtual environment
-source venv_server/bin/activate
+source venv_artaichemy/bin/activate
 
 # Upgrade pip
 pip install --upgrade pip
@@ -22,21 +25,17 @@ pip install --upgrade pip
 pip install -r requirements.txt
 
 # Install SAM2
-# python -m pip install git+https://github.com/facebookresearch/sam2.git
-
-SAM2_CONFIG_SRC=$(python3 -c "import sam2, os; print(os.path.join(os.path.dirname(sam2.__file__), 'configs', 'sam2.1', 'sam2.1_hiera_l.yaml'))")
-SAM2_CONFIG_DEST="checkpoints/sam2_config.yaml"
+python -m pip install git+https://github.com/facebookresearch/sam2.git
 
 # Create checkpoints directory and download model
 mkdir -p checkpoints
-cp "$SAM2_CONFIG_SRC" "$SAM2_CONFIG_DEST"
-wget -nc -O checkpoints/sam2.1_hiera_l.pt https://dl.fbaipublicfiles.com/segment_anything_2/092824/sam2.1_hiera_large.pt
+wget -O checkpoints/sam2.1_hiera_l.pt https://dl.fbaipublicfiles.com/segment_anything_2/092824/sam2.1_hiera_large.pt
 
 # Install patch_ng
 pip install patch_ng
 
 # Clone and setup LivePortrait
-git clone https://github.com/KwaiVGI/LivePortrait.git || echo "LivePortrait already cloned"
+git clone https://github.com/KwaiVGI/LivePortrait.git
 cd LivePortrait
 
 # Install LivePortrait requirements
@@ -53,7 +52,7 @@ cd ..
 
 echo "Setup completed!"
 echo "To activate the virtual environment, run:"
-echo "source venv_server/bin/activate"
+echo "source venv_artaichemy/bin/activate"
 echo ""
 echo "To run the application:"
 echo "python app.py"

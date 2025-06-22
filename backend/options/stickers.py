@@ -73,14 +73,15 @@ class StickerGenerator:
         current_dir = os.path.dirname(__file__)
         sam2_checkpoint = os.path.join(current_dir, "..", "checkpoints", "sam2.1_hiera_l.pt")
         sam2_package_path = os.path.dirname(os.path.abspath(sam2.__file__))
+        model_cfg = os.path.join(sam2_package_path, "configs", "sam2.1", "sam2.1_hiera_l.yaml")
         # Check if we're on Windows or WSL/Linux
-        if os.name == 'nt':  # Windows case
-            # Use the copied config file from setup
-            model_cfg = os.path.join(sam2_package_path, "configs", "sam2.1", "sam2.1_hiera_l.yaml")
-        else:  # WSL/Linux case
-            # Use config name directly for Hydra to find in the package
-            config_path = os.path.realpath(os.path.join(sam2.__file__), "..", "checkpoints", "sam2_config.yaml")
-            model_cfg = config_path
+        # if os.name == 'nt':  # Windows case
+        #     # Use the copied config file from setup
+        #     model_cfg = os.path.join(sam2_package_path, "configs", "sam2.1", "sam2.1_hiera_l.yaml")
+        # else:  # WSL/Linux case
+        #     # Use config name directly for Hydra to find in the package
+        #     config_path = os.path.realpath(os.path.join(sam2.__file__), "..", "checkpoints", "sam2_config.yaml")
+        #     model_cfg = config_path
         
         print(f"Operating system: {os.name}")
         print(f"Using config: {model_cfg}")
