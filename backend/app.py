@@ -17,7 +17,19 @@ TESTING = os.environ.get('TESTING', 'False').lower() in ['true', '1', 'yes']
 
 # Create Flask app
 app = Flask(__name__)
-CORS(app)
+
+# Configure CORS based on environment
+if TESTING:
+    # Allow all origins during testing
+    CORS(app)
+else:
+    # Production: Allow specific origins
+    CORS(app, origins=[
+        "https://*.netlify.app",
+        "https://artaichemy.netlify.app",  # Replace with your actual Netlify domain
+        "http://localhost:4200",  # For local development
+        "http://localhost:4201"   # For testing
+    ])
 
 initialize_models()
 register_routes(app)

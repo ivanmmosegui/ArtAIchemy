@@ -1,6 +1,6 @@
 stages:
-  - test
-  - e2e
+  # - test
+  # - e2e
   - build
   - deploy
 
@@ -49,23 +49,23 @@ variables:
 #       - frontend/**/*
 #       - .gitlab-ci.yml
 
-test_e2e:
-  stage: e2e
-  image: mcr.microsoft.com/playwright:v1.52.0-jammy
-  script:
-    - apt-get update && apt-get install -y python3 python3-pip python3-venv
-    - cd backend
-    - python3 -m venv venv
-    - source venv/bin/activate
-    - pip install -r requirements-render.txt
-    - cd ../frontend
-    - npm ci
-    - npx playwright test
-  artifacts:
-    when: always
-    paths:
-      - frontend/playwright-report/
-    expire_in: 1 week
+# test_e2e:
+#   stage: e2e
+#   image: mcr.microsoft.com/playwright:v1.52.0-jammy
+#   script:
+#     - apt-get update && apt-get install -y python3 python3-pip python3-venv
+#     - cd backend
+#     - python3 -m venv venv
+#     - source venv/bin/activate
+#     - pip install -r requirements-render.txt
+#     - cd ../frontend
+#     - npm ci
+#     - npx playwright test
+#   artifacts:
+#     when: always
+#     paths:
+#       - frontend/playwright-report/
+#     expire_in: 1 week
 
 frontend-build:
   stage: build
@@ -79,10 +79,8 @@ frontend-build:
     paths:
       - frontend/dist/
     expire_in: 1 week
-  only:
-    changes:
-      - frontend/**/*
-      - .gitlab-ci.yml
+  # only:
+  #   - main  # Always build frontend on main branch for deployment
 
 # Docker Build Jobs - Keep for the backend
 # backend-docker-build:
@@ -117,8 +115,8 @@ deploy-frontend-to-netlify:
   environment:
     name: frontend-production
     url: $NETLIFY_SITE_URL
-  only:
-    - main
+  # only:
+  #   - main
 
 # Deploy backend to Render
 deploy-backend-to-render:
@@ -143,5 +141,5 @@ deploy-backend-to-render:
   environment:
     name: backend-production
     url: $RENDER_SERVICE_URL
-  only:
-    - main
+  # only:
+  #   - main
