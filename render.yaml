@@ -5,7 +5,7 @@ services:
     repo: https://gitlab.com/HP-SCDS/Observatorio/2024-2025/artaichemy/uniovi-artaichemy.git
     buildCommand: |
       cd backend &&
-      pip install -r requirements-render-cpu.txt
+      bash setup_render.sh
     startCommand: |
       cd backend &&
       python run_production.py
@@ -16,7 +16,7 @@ services:
       - key: FLASK_ENV
         value: production
       - key: PORT
-        value: 10000
+        value: 5000
       - key: PYTHON_VERSION
         value: 3.10.18
     healthCheckPath: /health
