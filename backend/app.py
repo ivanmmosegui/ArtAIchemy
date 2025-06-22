@@ -26,7 +26,7 @@ if TESTING:
 else:
     # Production: Allow specific origins
     CORS(app, origins=[
-        "https://artaichemy.netlify.app",  # Replace with your actual Netlify domain
+        "https://artaichemy.netlify.app",  #Replace with your actual Netlify domain
         "http://localhost:4200",  # For local development
         "http://localhost:4201"   # For testing
     ])
