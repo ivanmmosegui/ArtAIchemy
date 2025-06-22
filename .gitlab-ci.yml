@@ -79,8 +79,8 @@ frontend-build:
     paths:
       - frontend/dist/
     expire_in: 1 week
-  only:
-    - main  # Always build frontend on main branch for deployment
+  # only:
+  #   - main  # Always build frontend on main branch for deployment
 
 # Docker Build Jobs - Keep for the backend
 # backend-docker-build:
@@ -115,8 +115,8 @@ deploy-frontend-to-netlify:
   environment:
     name: frontend-production
     url: $NETLIFY_SITE_URL
-  only:
-    - main
+  # only:
+  #   - main
 
 # Deploy backend to Render
 # deploy-backend-to-render:
