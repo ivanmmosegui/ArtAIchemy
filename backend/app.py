@@ -21,7 +21,8 @@ app = Flask(__name__)
 # Configure CORS based on environment
 if TESTING:
     # Allow all origins during testing
-    CORS(app, origins="*", allow_headers="*", supports_credentials=False)
+    logger.info("CORS enabled for all origins in testing mode")
+    CORS(app, resources={r"/*": {"origins": "*"}}, allow_headers="*", expose_headers="*", methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"])
 else:
     # Production: Allow specific origins
     CORS(app, origins=[
@@ -46,10 +47,5 @@ register_routes(app)
 
 
 
-def main(option):
-    """Legacy test function"""
-    test_models(option)
-
-def load_images_from_folder(folder):
-    """Utility function to load test images"""
-    return load_images_from_folder(folder)
+# Removed redundant function definitions that shadow imports
+# main() and load_images_from_folder() are already imported from utils
