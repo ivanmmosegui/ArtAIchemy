@@ -21,7 +21,7 @@ app = Flask(__name__)
 # Configure CORS based on environment
 if TESTING:
     # Allow all origins during testing
-    CORS(app)
+    CORS(app, resources={r"/*": {"origins": "*"}}, supports_credentials=True)
 else:
     # Production: Allow specific origins
     CORS(app, origins=[
@@ -34,15 +34,15 @@ else:
 initialize_models()
 register_routes(app)
 
-if __name__ == '__main__':
-    port = int(os.environ.get('PORT', 5000))
-    debug = False
-    logger.info(f"Starting ArtAlchemy Backend")
-    logger.info(f"Testing mode: {TESTING}")
-    logger.info(f"Debug mode: {debug}")
-    logger.info(f"Port: {port}")
+# if __name__ == '__main__':
+#     port = int(os.environ.get('PORT', 5000))
+#     debug = False
+#     logger.info(f"Starting ArtAlchemy Backend")
+#     logger.info(f"Testing mode: {TESTING}")
+#     logger.info(f"Debug mode: {debug}")
+#     logger.info(f"Port: {port}")
     
-    app.run(debug=debug, port=port)
+#     app.run(debug=debug, port=port)
 
 
 

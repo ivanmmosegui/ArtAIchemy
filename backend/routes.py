@@ -38,7 +38,7 @@ def register_routes(app):
     def get_data():
         return jsonify({'message': 'Hello from Python backend!'})
 
-    @app.route('/api/bg_remove', methods=['POST'])
+    @app.route('/api/bg_remove', methods=['POST', 'OPTIONS'])
     def api_bg_remove():
         model = models.get_bg_remove()
         data = request.get_json()
@@ -53,7 +53,7 @@ def register_routes(app):
             logger.error(f"Error in background removal: {str(e)}")
             return jsonify({'error': f'Background removal failed: {str(e)}'}), 500
     
-    @app.route('/api/nst', methods=['POST'])
+    @app.route('/api/nst', methods=['POST', 'OPTIONS'])
     def api_nst():
         model = models.get_style_transfer()
         data = request.get_json()
@@ -69,7 +69,7 @@ def register_routes(app):
             logger.error(f"Error in neural style transfer: {str(e)}")
             return jsonify({'error': f'Style transfer failed: {str(e)}'}), 500
         
-    @app.route('/api/stickers', methods=['POST'])
+    @app.route('/api/stickers', methods=['POST', 'OPTIONS'])
     def api_stickers():
         model = models.get_sticker_generator()
         print(f"Route using model type: {type(model)}")
@@ -86,7 +86,7 @@ def register_routes(app):
             logger.error(f"Error in sticker generation: {str(e)}")
             return jsonify({'error': f'Sticker generation failed: {str(e)}'}), 500
         
-    @app.route('/api/stereoscopy', methods=['POST'])
+    @app.route('/api/stereoscopy', methods=['POST', 'OPTIONS'])
     def api_stereoscopy():
         model = models.get_stereo_generator()
         data = request.get_json()
@@ -105,7 +105,7 @@ def register_routes(app):
             logger.error(f"Error in stereoscopy generation: {str(e)}")
             return jsonify({'error': f'Stereoscopy generation failed: {str(e)}'}), 500
         
-    @app.route('/api/portrait_animation', methods=['POST'])
+    @app.route('/api/portrait_animation', methods=['POST', 'OPTIONS'])
     def api_portrait_animation():
         model = models.get_portrait_animator()
         data = request.get_json()
