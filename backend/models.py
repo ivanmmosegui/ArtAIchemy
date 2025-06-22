@@ -15,22 +15,26 @@ logger = logging.getLogger(__name__)
 _models = None
 
 TESTING = os.environ.get('TESTING', 'False').lower() in ['true', '1', 'yes']
-print(f"models.py: TESTING = {TESTING}")
-print(f"models.py: TESTING env var = '{os.environ.get('TESTING')}'")
+logger.info(f"models.py: TESTING = {TESTING}")
+logger.info(f"models.py: TESTING env var = '{os.environ.get('TESTING')}'")
+logger.info(f"models.py: PORT env var = '{os.environ.get('PORT')}'")
 
 def initialize_models():
     """Initialize AI models based on testing mode"""
     global _models
     
-    print("models.py: initialize_models() called")
+    logger.info("models.py: initialize_models() called")
+    logger.info(f"models.py: TESTING = {TESTING}")
+    logger.info(f"models.py: TESTING env var = '{os.environ.get('TESTING')}'")
+    logger.info(f"models.py: PORT env var = '{os.environ.get('PORT')}'")
     
     if _models is not None:
-        print("models.py: Models already initialized, returning existing")
+        logger.info("models.py: Models already initialized, returning existing")
         return _models
     
     if not TESTING:
         # Real implementation with actual AI models
-        print("models.py: Loading REAL models")
+        logger.info("models.py: Loading REAL models")
         logger.info("Initializing AI models...")
         try:
             from options.stereo import StereoscopyGenerator
@@ -51,12 +55,12 @@ def initialize_models():
             logger.info("All models initialized successfully")
             
         except Exception as e:
-            print(f"models.py: ERROR loading real models: {e}")
+            logger.info(f"models.py: ERROR loading real models: {e}")
             logger.error(f"Error initializing models: {str(e)}")
             raise
     else:
         # Mock implementation for testing
-        print("models.py: Loading MOCK models")
+        logger.info("models.py: Loading MOCK models")
         logger.info("Running in test mode with mock implementations")
         try:
             # from mock_models import (StereoscopyGenerator, StickerGenerator, 
@@ -79,26 +83,26 @@ def initialize_models():
 
 def get_models():
     """Get the initialized models. Initialize if not already done."""
-    print("models.py: get_models() called")
+    logger.info("models.py: get_models() called")
     if _models is None:
         return initialize_models()
     return _models
 
 def get_model(model_name):
     """Get a specific model by name"""
-    print(f"models.py: get_model('{model_name}') called")
+    logger.info(f"models.py: get_model('{model_name}') called")
     models = get_models()
     
     # DEBUG: Print what's actually in the models dictionary
-    print(f"models.py: Available models: {list(models.keys())}")
+    logger.info(f"models.py: Available models: {list(models.keys())}")
     for key, value in models.items():
-        print(f"models.py: {key} -> {type(value)} from {type(value).__module__}")
+        logger.info(f"models.py: {key} -> {type(value)} from {type(value).__module__}")
     
     if model_name not in models:
         raise ValueError(f"Model '{model_name}' not found. Available models: {list(models.keys())}")
     
     model = models[model_name]
-    print(f"models.py: Returning {model_name}: {type(model)} from {type(model).__module__}")
+    logger.info(f"models.py: Returning {model_name}: {type(model)} from {type(model).__module__}")
     return model
 
 def get_stereo_generator():
