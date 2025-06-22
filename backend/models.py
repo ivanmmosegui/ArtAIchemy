@@ -63,8 +63,8 @@ def initialize_models():
         logger.info("models.py: Loading MOCK models")
         logger.info("Running in test mode with mock implementations")
         try:
-            # from mock_models import (StereoscopyGenerator, StickerGenerator, 
-                                   # StyleTransfer, PortraitAnimator, remove)
+            from mock_models import (StereoscopyGenerator, StickerGenerator, 
+                                   StyleTransfer, PortraitAnimator, remove)
             
             _models = {
                 'stereo_generator': StereoscopyGenerator(),
