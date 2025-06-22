@@ -20,7 +20,7 @@ TESTING = os.environ.get('TESTING', 'False').lower() == 'true'
 
 # Create Flask app
 app = Flask(__name__)
-CORS(app)
+CORS(app, resources={r"/api/*": {"origins": "*"}})
 
 # Conditional imports based on testing mode
 if not TESTING:
@@ -128,7 +128,7 @@ def health():
 def get_data():
     return jsonify({'message': 'Hello from Python backend!'})
 
-@app.route('/api/bg_remove', methods=['POST'])
+@app.route('/api/bg_remove', methods=['POST', 'OPTIONS'])
 def api_bg_remove():
     data = request.get_json()
     if not data or MAIN_IMAGE_NAME not in data:
@@ -142,7 +142,7 @@ def api_bg_remove():
         logger.error(f"Error in background removal: {str(e)}")
         return jsonify({'error': f'Background removal failed: {str(e)}'}), 500
 
-@app.route('/api/nst', methods=['POST'])
+@app.route('/api/nst', methods=['POST', 'OPTIONS'])
 def api_nst():
     data = request.get_json()
     if not data or MAIN_IMAGE_NAME not in data or NST_IMAGE_NAME not in data:
@@ -157,7 +157,7 @@ def api_nst():
         logger.error(f"Error in neural style transfer: {str(e)}")
         return jsonify({'error': f'Style transfer failed: {str(e)}'}), 500
             
-# @app.route('/api/ups', methods=['POST'])
+# @app.route('/api/ups', methods=['POST', 'OPTIONS'])
 # def api_upscaling():
 #     data = request.get_json()
 #     if not data or MAIN_IMAGE_NAME not in data:
@@ -171,7 +171,7 @@ def api_nst():
 #         logger.error(f"Error in image upscaling: {str(e)}")
 #         return jsonify({'error': f'Image upscaling failed: {str(e)}'}), 500
 
-@app.route('/api/stickers', methods=['POST'])
+@app.route('/api/stickers', methods=['POST', 'OPTIONS'])
 def api_stickers():
     data = request.get_json()
     if not data or MAIN_IMAGE_NAME not in data or 'boxes' not in data or 'greenPoints' not in data or 'redPoints' not in data:
@@ -185,7 +185,7 @@ def api_stickers():
         logger.error(f"Error in sticker generation: {str(e)}")
         return jsonify({'error': f'Sticker generation failed: {str(e)}'}), 500
 
-@app.route('/api/stereoscopy', methods=['POST'])
+@app.route('/api/stereoscopy', methods=['POST', 'OPTIONS'])
 def api_stereoscopy():
     data = request.get_json()
     if not data or MAIN_IMAGE_NAME not in data or STEREOSCOPY_IMAGE_NAME not in data:
@@ -203,7 +203,7 @@ def api_stereoscopy():
         logger.error(f"Error in stereoscopy generation: {str(e)}")
         return jsonify({'error': f'Stereoscopy generation failed: {str(e)}'}), 500
 
-@app.route('/api/portrait_animation', methods=['POST'])
+@app.route('/api/portrait_animation', methods=['POST', 'OPTIONS'])
 def api_portrait_animation():
     data = request.get_json()
     if not data or MAIN_IMAGE_NAME not in data or PORTRAIT_ANIMATION_VIDEO not in data:
