@@ -9,13 +9,15 @@ import cv2
 import numpy as np
 import sys
 
+import logging
+logger = logging.getLogger(__name__)
 
 class PortraitAnimator:
     def __init__(self):
         # Inicializar rutas y configuraciones al crear el objeto
-        print("Inicializando PortraitAnimator...")
+        logger.info("Inicializando PortraitAnimator...")
         self.setup_paths()
-        print("PortraitAnimator inicializado")
+        logger.info("PortraitAnimator inicializado")
         
     def setup_paths(self):
         # Configurar rutas al directorio LivePortrait y modelos
@@ -34,10 +36,10 @@ class PortraitAnimator:
         
         # Verificar rutas
         if not os.path.exists(self.liveportrait_dir):
-            print(f"Advertencia: Directorio LivePortrait no encontrado en {self.liveportrait_dir}")
+            logger.info(f"Advertencia: Directorio LivePortrait no encontrado en {self.liveportrait_dir}")
         
         if not os.path.exists(self.liveportrait_script):
-            print(f"Advertencia: Script de inferencia LivePortrait no encontrado en {self.liveportrait_script}")
+            logger.info(f"Advertencia: Script de inferencia LivePortrait no encontrado en {self.liveportrait_script}")
         
         # Determinar la ruta del intérprete de Python
         if os.name == 'nt':  # Windows
@@ -47,7 +49,7 @@ class PortraitAnimator:
         
         # Verificar intérprete de Python
         if not os.path.exists(self.python_path):
-            print(f"Advertencia: Intérprete de Python no encontrado en {self.python_path}, usando Python del sistema")
+            logger.info(f"Advertencia: Intérprete de Python no encontrado en {self.python_path}, usando Python del sistema")
             self.python_path = sys.executable
     
     def animate(self, portrait_base64, animation_video_base64):

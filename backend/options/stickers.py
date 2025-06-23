@@ -1,3 +1,4 @@
+import logging
 import torch
 import numpy as np
 import cv2
@@ -14,10 +15,11 @@ from sam2.sam2_image_predictor import SAM2ImagePredictor
 
 from stickers_utils.cropper import crop
 
+logger = logging.getLogger(__name__)
 
 class StickerGenerator:
     def __init__(self):
-        print("Creando StickerGenerator...")
+        logger.info("Creando StickerGenerator...")
         matplotlib.use('Agg')
         self.set_refdir()  # Definir REFDIR (solo para localhost)
 
@@ -28,7 +30,7 @@ class StickerGenerator:
         
         # Load model only once during initialization
         self.load_model()
-        print("StickerGenerator listo")
+        logger.info("StickerGenerator listo")
         
     def set_device(self):
         """
@@ -82,9 +84,9 @@ class StickerGenerator:
         #     config_path = os.path.realpath(os.path.join(sam2.__file__), "..", "checkpoints", "sam2_config.yaml")
         #     model_cfg = config_path
         
-        print(f"Operating system: {os.name}")
-        print(f"Using config: {model_cfg}")
-        print(f"Using checkpoint: {sam2_checkpoint}")
+        logger.info(f"Operating system: {os.name}")
+        logger.info(f"Using config: {model_cfg}")
+        logger.info(f"Using checkpoint: {sam2_checkpoint}")
         # Construir modelo
         self.sam2_model = build_sam2(model_cfg, sam2_checkpoint, device=self.device)
         self.predictor = None  # Será inicializado con cada imagen

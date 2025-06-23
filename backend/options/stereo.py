@@ -4,12 +4,16 @@ import base64
 from PIL import Image, ImageOps
 from io import BytesIO
 
+import logging
+
 from stereoscopy import AnaglyphMethod, create_side_by_side_image, fix_orientation, auto_align, create_anaglyph, squash
+
+logger = logging.getLogger(__name__)
 
 class StereoscopyGenerator:
     def __init__(self):
-        print("Creando StereoscopyGenerator...")
-        print("StereoscopyGenerator listo")
+        logger.info("Creando StereoscopyGenerator...")
+        logger.info("StereoscopyGenerator listo")
     
     def generate_stereo(self, image_base64, pair_image_base64, settings):
         print("Ajustes:", settings)

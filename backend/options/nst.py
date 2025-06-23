@@ -1,3 +1,4 @@
+import logging
 import numpy as np
 import tensorflow as tf
 import tensorflow_hub as hub
@@ -11,16 +12,17 @@ import cv2
 import re
 import tempfile
 
+logger = logging.getLogger(__name__)
 
 class StyleTransfer:
     def __init__(self):
-        print("Inicializando modelo StyleTransfer...")
+        logger.info("Inicializando modelo StyleTransfer...")
         # Establecer directorio caché por defecto
         self.set_hub_cache()
         
         # Cargar el modelo una vez durante la inicialización
         self.load_model()
-        print("Modelo StyleTransfer inicializado")
+        logger.info("Modelo StyleTransfer inicializado")
         
     def set_hub_cache(self):
         """
