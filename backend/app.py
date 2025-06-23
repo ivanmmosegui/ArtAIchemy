@@ -71,6 +71,9 @@ else:
         """Mock background removal function using dummy PNG"""
         return _load_dummy_asset_base64('test_anaglyph.png')
     
+    def load_models_async():
+        pass
+    
     class StereoscopyGenerator:
         def generate_stereo(self, *args, **kwargs):
             """Mock stereoscopy generation using appropriate dummy asset"""
