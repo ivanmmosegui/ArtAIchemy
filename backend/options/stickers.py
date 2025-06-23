@@ -73,8 +73,8 @@ class StickerGenerator:
         # Find checkpoint and config based on REFDIR
         refdir = os.getenv("REFDIR")
         current_dir = os.path.dirname(__file__)
-        sam2_checkpoint = os.path.join(current_dir, "checkpoints", "sam2.1_hiera_l.pt")
-        model_cfg = os.path.join(current_dir, "configs", "sam2.1_hiera_l.yaml")
+        sam2_checkpoint = "checkpoints/sam2.1_hiera_l.pt"
+        model_cfg = "configs/sam2.1_hiera_l.yaml"
         # Check if we're on Windows or WSL/Linux
         # if os.name == 'nt':  # Windows case
         #     # Use the copied config file from setup
@@ -88,8 +88,8 @@ class StickerGenerator:
         logger.info(f"Using config: {model_cfg}")
         logger.info(f"Using checkpoint: {sam2_checkpoint}")
         # Construir modelo
-        self.sam2_model = build_sam2(model_cfg, sam2_checkpoint, device=self.device)
-        self.predictor = None  # Será inicializado con cada imagen
+        # self.sam2_model = build_sam2(model_cfg, sam2_checkpoint, device=self.device)
+        self.predictor = SAM2ImagePredictor.from_pretrained("facebook/sam2-hiera-large")  # Será inicializado con cada imagen
 
     def generate_stickers(self, imageBase64, boxes, greenPoints, redPoints):
         
@@ -98,7 +98,7 @@ class StickerGenerator:
         img = Image.open(BytesIO(binary_data)).convert("RGB")
 
         # Crear predictor con la imagen 
-        self.predictor = SAM2ImagePredictor(self.sam2_model)
+        # self.predictor = SAM2ImagePredictor(self.sam2_model)
         self.predictor.set_image(img)
         
         num_green_points = len(greenPoints)
