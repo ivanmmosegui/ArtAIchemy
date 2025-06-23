@@ -13,8 +13,10 @@ pip install -r requirements-render-cpu.txt
 pip install git+https://github.com/facebookresearch/sam2.git
 
 # Download SAM2 model weights
+cd options
 mkdir -p checkpoints
 wget -nc -O checkpoints/sam2.1_hiera_l.pt https://dl.fbaipublicfiles.com/segment_anything_2/092824/sam2.1_hiera_large.pt
+cd ..
 
 # Install patch_ng
 pip install patch_ng
