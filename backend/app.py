@@ -3,6 +3,7 @@ from flask_cors import CORS
 import os
 import base64
 import logging
+import threading
 
 # Constants - defined at module level so they can be imported directly
 MAIN_IMAGE_NAME = 'mainImage'
@@ -24,26 +25,34 @@ CORS(app, resources={r"/api/*": {"origins": "*"}}, supports_credentials=True, al
 
 # Conditional imports based on testing mode
 if not TESTING:
-    # Real implementation with actual AI models
     from options.stereo import StereoscopyGenerator
     from options.stickers import StickerGenerator
     from options.nst import StyleTransfer
     from options.upscaling import ImageUpscaler
     # from options.bg_removing import remove
     from options.portrait_animation import PortraitAnimator
-    
-    # Inicializar modulos
-    logger.info("Initializing AI models...")
-    try:
-        stereo_generator = StereoscopyGenerator()
-        sticker_generator = StickerGenerator()
-        style_transfer = StyleTransfer()
-        # upscaler = ImageUpscaler()  # Currently commented out
-        portrait_animator = PortraitAnimator()
-        logger.info("All models initialized successfully")
-    except Exception as e:
-        logger.error(f"Error initializing models: {str(e)}")
-        raise
+
+    # Initialize as None first
+    stereo_generator = None
+    sticker_generator = None
+    style_transfer = None
+    # upscaler = None
+    portrait_animator = None
+
+    def load_models_async():
+        global stereo_generator, sticker_generator, style_transfer, portrait_animator
+        try:
+            stereo_generator = StereoscopyGenerator()
+            sticker_generator = StickerGenerator()
+            style_transfer = StyleTransfer()
+            # upscaler = ImageUpscaler()  # Uncomment if needed
+            portrait_animator = PortraitAnimator()
+            logger.info("All models initialized successfully (async)")
+        except Exception as e:
+            logger.error(f"Error initializing models asynchronously: {str(e)}")
+
+    # Start model loading in a background thread
+    #threading.Thread(target=load_models_async, daemon=True).start()
 else:
     # Mock implementation for testing with real dummy asset files
     logger.info("Running in test mode with mock implementations using dummy asset files")
@@ -118,10 +127,19 @@ def health_check():
 @app.route('/health')
 def health():
     """Dedicated health check endpoint for Render monitoring"""
+    models_ready = True
+    if not TESTING:
+        models_ready = all([
+            stereo_generator is not None,
+            sticker_generator is not None,
+            style_transfer is not None,
+            portrait_animator is not None
+        ])
     return jsonify({
         'status': 'healthy',
         'message': 'Service is running',
-        'testing_mode': TESTING
+        'testing_mode': TESTING,
+        'models_ready': models_ready
     }), 200
 
 @app.route('/api/data')
@@ -132,6 +150,8 @@ def get_data():
 def api_bg_remove():
     if request.method == 'OPTIONS':
         return '', 204
+    if not TESTING and ("remove" not in globals() or stereo_generator is None):
+        return jsonify({'error': 'Model is still loading, please try again later.'}), 503
     data = request.get_json()
     if not data or MAIN_IMAGE_NAME not in data:
         return jsonify({'error': 'No image data provided'}), 400
@@ -148,6 +168,8 @@ def api_bg_remove():
 def api_nst():
     if request.method == 'OPTIONS':
         return '', 204
+    if not TESTING and style_transfer is None:
+        return jsonify({'error': 'Model is still loading, please try again later.'}), 503
     data = request.get_json()
     if not data or MAIN_IMAGE_NAME not in data or NST_IMAGE_NAME not in data:
         return jsonify({'error': 'No image data provided'}), 400
@@ -179,6 +201,8 @@ def api_nst():
 def api_stickers():
     if request.method == 'OPTIONS':
         return '', 204
+    if not TESTING and sticker_generator is None:
+        return jsonify({'error': 'Model is still loading, please try again later.'}), 503
     data = request.get_json()
     if not data or MAIN_IMAGE_NAME not in data or 'boxes' not in data or 'greenPoints' not in data or 'redPoints' not in data:
         return jsonify({'error': 'Invalid data provided'}), 400
@@ -195,6 +219,8 @@ def api_stickers():
 def api_stereoscopy():
     if request.method == 'OPTIONS':
         return '', 204
+    if not TESTING and stereo_generator is None:
+        return jsonify({'error': 'Model is still loading, please try again later.'}), 503
     data = request.get_json()
     if not data or MAIN_IMAGE_NAME not in data or STEREOSCOPY_IMAGE_NAME not in data:
         return jsonify({'error': 'No image data provided'}), 400
@@ -215,6 +241,8 @@ def api_stereoscopy():
 def api_portrait_animation():
     if request.method == 'OPTIONS':
         return '', 204
+    if not TESTING and portrait_animator is None:
+        return jsonify({'error': 'Model is still loading, please try again later.'}), 503
     data = request.get_json()
     if not data or MAIN_IMAGE_NAME not in data or PORTRAIT_ANIMATION_VIDEO not in data:
         return jsonify({'error': 'No image or video data provided'}), 400
@@ -255,10 +283,12 @@ def load_images_from_folder(folder):
             images[filename] = base64.b64encode(open(os.path.join(folder, filename), "rb").read()).decode('utf-8')
     return images
 
-if __name__ == '__main__':
+#if __name__ == '__main__':
     # Use PORT environment variable, default to 5000
-    port = int(os.environ.get('PORT', 5000))
-    app.run(debug=False, port=port)
+    # port = int(os.environ.get('PORT', 5000))
+    # if not TESTING:
+    #     threading.Thread(target=load_models_async, daemon=True).start()
+    # app.run(debug=False, port=port)
     # # Produccion
     # app.run(host='0.0.0.0', port=int(os.environ.get('PORT', 5000)), debug=False)
     # # Testing: 
