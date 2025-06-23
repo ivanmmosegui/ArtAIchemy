@@ -39,17 +39,18 @@ class StickerGenerator:
         # Si hay GPU, usarla. Si no, MPS y CPU como último recurso
         if torch.cuda.is_available():
             device = torch.device("cuda")
-        elif torch.backends.mps.is_available():
-            device = torch.device("mps")
-        else:
-            device = torch.device("cpu")
-
-        # Configuración con cuda
-        if device.type == "cuda":
+            logger.info("Using CUDA device")
+            # CUDA-specific config here
             torch.autocast("cuda", dtype=torch.bfloat16).__enter__()
             if torch.cuda.get_device_properties(0).major >= 8:
                 torch.backends.cuda.matmul.allow_tf32 = True
                 torch.backends.cudnn.allow_tf32 = True
+        elif hasattr(torch.backends, "mps") and torch.backends.mps.is_available():
+            device = torch.device("mps")
+            logger.info("Using MPS device")
+        else:
+            device = torch.device("cpu")
+            logger.info("Using CPU device")
         return device
 
     # Dado que Sam 2 ha sido instalado con pip install, build_sam se encuentra en node modules,
@@ -89,7 +90,7 @@ class StickerGenerator:
         logger.info(f"Using checkpoint: {sam2_checkpoint}")
         # Construir modelo
         # self.sam2_model = build_sam2(model_cfg, sam2_checkpoint, device=self.device)
-        self.predictor = SAM2ImagePredictor.from_pretrained("facebook/sam2-hiera-large")  # Será inicializado con cada imagen
+        self.predictor = SAM2ImagePredictor.from_pretrained("facebook/sam2-hiera-large",  device="cpu" if os.name != 'nt' else self.device)  # Será inicializado con cada imagen
 
     def generate_stickers(self, imageBase64, boxes, greenPoints, redPoints):
         
