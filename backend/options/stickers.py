@@ -72,8 +72,7 @@ class StickerGenerator:
         refdir = os.getenv("REFDIR")
         current_dir = os.path.dirname(__file__)
         sam2_checkpoint = os.path.join(current_dir, "..", "checkpoints", "sam2.1_hiera_l.pt")
-        sam2_package_path = os.path.dirname(os.path.abspath(sam2.__file__))
-        model_cfg = os.path.join(sam2_package_path, "configs", "sam2.1", "sam2.1_hiera_l.yaml")
+        model_cfg = os.path.join(current_dir, "..", "configs", "sam2.1_hiera_l.yaml")
         # Check if we're on Windows or WSL/Linux
         # if os.name == 'nt':  # Windows case
         #     # Use the copied config file from setup

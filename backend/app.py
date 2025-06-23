@@ -25,12 +25,6 @@ CORS(app, resources={r"/api/*": {"origins": "*"}}, supports_credentials=True, al
 
 # Conditional imports based on testing mode
 if not TESTING:
-    from options.stereo import StereoscopyGenerator
-    from options.stickers import StickerGenerator
-    from options.nst import StyleTransfer
-    from options.upscaling import ImageUpscaler
-    # from options.bg_removing import remove
-    from options.portrait_animation import PortraitAnimator
 
     # Initialize as None first
     stereo_generator = None
@@ -41,6 +35,12 @@ if not TESTING:
 
     def load_models_async():
         global stereo_generator, sticker_generator, style_transfer, portrait_animator
+        from options.stereo import StereoscopyGenerator
+        from options.stickers import StickerGenerator
+        from options.nst import StyleTransfer
+        from options.upscaling import ImageUpscaler
+        # from options.bg_removing import remove
+        from options.portrait_animation import PortraitAnimator
         try:
             stereo_generator = StereoscopyGenerator()
             sticker_generator = StickerGenerator()
