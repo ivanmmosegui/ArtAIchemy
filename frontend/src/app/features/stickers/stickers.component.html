@@ -9,7 +9,7 @@
             <div class="absolute top-0 left-0 right-0">                
                 <p-dock [model]="items" position="top">
                 <ng-template #item let-item>
-                    <p-button [icon]="item.icon" [ariaLabel]="item.label" />
+                    <p-button [icon]="item.icon" [ariaLabel]="item.label" [pTooltip]="item.tooltip" tooltipPosition="top"/>
                 </ng-template>
                 </p-dock>
             </div>

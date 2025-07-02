@@ -28,7 +28,7 @@ class PortraitAnimator:
         
         # Configurar rutas
         self.liveportrait_dir = os.path.join(base_dir, "LivePortrait")
-        self.venv_dir = os.path.join(base_dir, "venv_artaichemy")
+        self.venv_dir = os.path.join(base_dir, "venv_windows")
         self.liveportrait_script = os.path.join(self.liveportrait_dir, "inference.py")
         self.ffmpeg_dir = os.path.join(self.liveportrait_dir, "ffmpeg")
         self.ffmpeg_exe = os.path.join(self.ffmpeg_dir, "ffmpeg.exe")
@@ -45,7 +45,7 @@ class PortraitAnimator:
         if os.name == 'nt':  # Windows
             self.python_path = os.path.join(self.venv_dir, "Scripts", "python.exe")
         else:  # Linux/Mac
-            self.python_path = os.path.join(self.venv_dir, "bin", "python")
+            self.python_path = sys.executable
         
         # Verificar intérprete de Python
         if not os.path.exists(self.python_path):

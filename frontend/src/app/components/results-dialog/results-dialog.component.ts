@@ -25,6 +25,7 @@ export class ResultsDialogComponent {
 
   loading: boolean = false;
   resultBase64List: string[] = [];
+  errorMessage: string | null = null;
 
   constructor() {}
 
@@ -32,17 +33,15 @@ export class ResultsDialogComponent {
     if (serviceCall) {
       this.loading = true;
       this.resultBase64List = [];
-      
+      this.errorMessage = null;
       serviceCall.subscribe({
         next: (response) => {
           this.loading = false;
-          
+          this.errorMessage = null;
           if (response.base64) {
-            // Single image response
             this.resultBase64List = [response.base64];
             this.resultGenerated.emit(response.base64);
           } else if (response.base64List && response.base64List.length > 0) {
-            // Multiple images response
             this.resultBase64List = response.base64List;
             this.resultGenerated.emit(response.base64List);
           }
@@ -50,6 +49,8 @@ export class ResultsDialogComponent {
         error: (error) => {
           console.error('Error generating result:', error);
           this.loading = false;
+          this.resultBase64List = [];
+          this.errorMessage = 'No se pudo generar el resultado. Inténtalo de nuevo.';
         }
       });
     }

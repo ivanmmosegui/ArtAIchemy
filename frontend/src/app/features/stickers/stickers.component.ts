@@ -9,6 +9,7 @@ import { UploadComponent } from '../../components/upload/upload.component';
 import { Observable } from 'rxjs';
 import { ResultsDialogComponent } from '../../components/results-dialog/results-dialog.component';
 import { ResultFileType } from '../../api/types';
+import { TooltipModule } from 'primeng/tooltip';
 
 @Component({
   selector: 'app-stickers',
@@ -20,7 +21,8 @@ import { ResultFileType } from '../../api/types';
     ButtonModule, 
     CanvasComponent, 
     CommonModule, 
-    ResultsDialogComponent
+    ResultsDialogComponent,
+    TooltipModule
   ]
 })
 export class StickersComponent implements OnInit {
@@ -39,10 +41,10 @@ export class StickersComponent implements OnInit {
 
   ngOnInit() {
     this.items = [
-      { label: 'Dibujar puntos', icon: 'pi pi-pencil', command: () => this.canvasComponent.isPointsMode = true },
-      { label: 'Dibujar cajas', icon: 'pi pi-stop', command: () => this.canvasComponent.isPointsMode = false },
-      { label: 'Deshacer', icon: 'pi pi-undo', command: () => this.canvasComponent.undo() },
-      { label: 'Dibujar cajas', icon: 'pi pi-refresh', command: () => this.canvasComponent.redo() }
+      { label: 'Dibujar puntos', icon: 'pi pi-pencil', tooltip: 'Modo puntos', command: () => this.canvasComponent.isPointsMode = true },
+      { label: 'Dibujar cajas', icon: 'pi pi-stop', tooltip: 'Modo cajas', command: () => this.canvasComponent.isPointsMode = false },
+      { label: 'Deshacer', icon: 'pi pi-undo', tooltip: 'Deshacer', command: () => this.canvasComponent.undo() },
+      { label: 'Dibujar cajas', icon: 'pi pi-refresh', tooltip: 'Rehacer', command: () => this.canvasComponent.redo() }
     ];
   }
 

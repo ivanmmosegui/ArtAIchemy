@@ -20,6 +20,8 @@ class ArtAlchemyUser(HttpUser):
             'stickers_image': 'locust_stereo_left.png',
             'left_stereo': 'locust_stereo_left.png', 
             'right_stereo': 'locust_stereo_right.png', 
+            'portrait_image': 'portrait.jpg',
+            'animation_video': 'animation.mp4',
             'nst_content_image': 'nst_content_image.webp',
             'nst_style_image': 'nst_style_image.jpg'
         }
@@ -124,11 +126,11 @@ class ArtAlchemyUser(HttpUser):
         }
         self.client.post("/api/stickers", json=payload)
     
-    # @task()
-    # def portrait_animation_test(self):
-    #     """Test portrait animation with actual test files."""
-    #     payload = {
-    #         "mainImage": self.test_images['main_image'],
-    #         "animationVideo": self.test_images['animation_video']
-    #     }
-    #     self.client.post("/api/portrait_animation", json=payload)
+    @task()
+    def portrait_animation_test(self):
+        """Test portrait animation with actual test files."""
+        payload = {
+            "mainImage": self.test_images['portrait_image'],
+            "animationVideo": self.test_images['animation_video']
+        }
+        self.client.post("/api/portrait_animation", json=payload)

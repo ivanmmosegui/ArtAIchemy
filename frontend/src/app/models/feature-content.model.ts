@@ -6,4 +6,5 @@ export interface FeatureContent {
   imageSrc: string;
   imageAlt: string;
   link: string;
+  isVideo?: boolean;
 }

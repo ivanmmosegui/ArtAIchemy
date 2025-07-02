@@ -1,12 +1,15 @@
 import { Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { MessageService } from 'primeng/api';
+import { ToastModule } from 'primeng/toast';
 
 @Component({
     selector: 'app-file-upload',
     templateUrl: './upload.component.html',
     styleUrl: './upload.component.scss',
     standalone: true,
-    imports: [CommonModule]
+    imports: [CommonModule, ToastModule],
+	providers: [MessageService]
 })
 export class UploadComponent implements OnInit {
     @ViewChild('fileInput') fileInput!: ElementRef<HTMLInputElement>;
@@ -21,7 +24,7 @@ export class UploadComponent implements OnInit {
     isDragActive: boolean = false;
     inputId: string = '';
 
-    constructor() { }
+    constructor(private messageService: MessageService) { }
 
     ngOnInit(): void {
         this.accept = this.isVideo ? 'video/*' : 'image/*';
@@ -62,11 +65,13 @@ export class UploadComponent implements OnInit {
 			
 			if (this.isValidFileType(file)) {
 				this.processFile(file);
-			} else {
-				this.onUploadError.emit({
-					error: 'Invalid file type',
-					message: 'Please upload an ' + (this.isVideo ? 'video' : 'image') + ' file.'
-				});
+			} 
+			else {
+				this.messageService.add({severity: 'error', summary: 'Tipo de archivo inválido', detail: `Por favor, suba ${this.isVideo ? 'un video' : 'una imagen'}`});
+				// this.onUploadError.emit({
+				// 	error: 'Invalid file type',
+				// 	message: 'Please upload an ' + (this.isVideo ? 'video' : 'image') + ' file.'
+				// });
 			}
 		}
 	}

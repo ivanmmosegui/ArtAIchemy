@@ -16,7 +16,7 @@ export const FEATURE_CONTENT = {
     SUBTITLE: 'Crea tus propios stickers en segundos',
     DESCRIPTION: 'Extrae stickers de cualquier imagen con nuestra herramienta de generación de stickers. Simplemente sube tu imagen y deja que ArtAIchemy haga el trabajo por ti.',
     ADDITIONAL_TEXT: 'Usa nuestro canvas interactivo para señalar las áreas que deseas convertir en stickers. Ideal para creadores de contenido, diseñadores y cualquier persona que quiera añadir un toque personal a sus imágenes.',
-    IMAGE_SRC: 'assets/images/image-generation-demo.jpg',
+    IMAGE_SRC: 'assets/images/sticker.png',
     IMAGE_ALT: 'Ejemplo de stickers generados',
     LINK: '/workspace/stickers'
   },
@@ -33,8 +33,8 @@ export const FEATURE_CONTENT = {
     TITLE: 'Animación de retratos',
     SUBTITLE: 'Da vida a tus retratos',
     DESCRIPTION: 'Convierte tus retratos en vídeos animados, dotando de expresiones faciales. Sube un vídeo con la expresión facial que quieras y, en unos minutos, tendrás tu retrato animado.',
-    ADDITIONAL_TEXT: 'Además de la imagen, sube un vídeo con la expresión que deseas. Mira de frente, con los hombros relajados',
-    IMAGE_SRC: 'assets/images/3d-texture-demo.jpg',
+    ADDITIONAL_TEXT: 'Además de la imagen on el retrato, sube un vídeo con la expresión facial que deseas. La persona debe estar de frente y con los hombros relajados. Preferiblemente, el vídeo debe ser grabado en un entorno con buena iluminación y sin movimientos bruscos.',
+    IMAGE_SRC: 'assets/videos/portrait.mp4',
     IMAGE_ALT: 'Ejemplo de animar retrato',
     LINK: '/workspace/portrait-animation'
   },
@@ -42,8 +42,8 @@ export const FEATURE_CONTENT = {
     TITLE: 'Neural Style Transfer',
     SUBTITLE: 'Aplica el estilo de una imagen a otra',
     DESCRIPTION: 'Convierte tus fotos en obras de arte con nuestro generador de transferencia de estilo neural. Sube tu imagen y elige un estilo para aplicarlo.',
-    ADDITIONAL_TEXT: 'Además de la imagen, sube un vídeo con la expresión que deseas. Conviene que el vídeo sea de 512x512 o 256x256 y mires de frente, con los hombros relajados.',
-    IMAGE_SRC: 'assets/images/3d-texture-demo.jpg',
+    ADDITIONAL_TEXT: 'Combina tu imagen con un estilo artístico para crear algo único. Ideal para artistas, diseñadores y cualquier persona que quiera experimentar con el arte digital.',
+    IMAGE_SRC: 'assets/images/nst.webp',
     IMAGE_ALT: '3D Texture Generation Interface',
     LINK: '/workspace/nst'
   }
@@ -79,7 +79,8 @@ export class FeaturesDataService {
       additionalText: FEATURE_CONTENT.PORTRAIT.ADDITIONAL_TEXT,
       imageSrc: FEATURE_CONTENT.PORTRAIT.IMAGE_SRC,
       imageAlt: FEATURE_CONTENT.PORTRAIT.IMAGE_ALT,
-      link: FEATURE_CONTENT.PORTRAIT.LINK
+      link: FEATURE_CONTENT.PORTRAIT.LINK,
+      isVideo: true
     },
     [FEATURE_KEYS.NST]: {
       title: FEATURE_CONTENT.NST.TITLE,
