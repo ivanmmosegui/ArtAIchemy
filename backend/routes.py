@@ -124,3 +124,18 @@ def register_routes(app):
         except Exception as e:
             logger.error(f"Error in portrait animation: {str(e)}")
             return jsonify({'error': f'Portrait animation failed: {str(e)}'}), 500
+        
+    @app.route('/api/set_bg_color', methods=['POST', 'OPTIONS'])
+    def api_set_bg_color():
+        bg_editor = models.get_bg_editor()
+        data = request.get_json()
+        if not data or MAIN_IMAGE_NAME not in data or 'color' not in data:
+            return jsonify({'error': 'No image or color data provided'}), 400
+        try:
+            main_image_base64 = data[MAIN_IMAGE_NAME].split(",")[1]
+            color = data['color']
+            result = bg_editor.set_background_color(main_image_base64, color)
+            return jsonify({'base64': data[MAIN_IMAGE_NAME].split(",")[0] + "," + result})
+        except Exception as e:
+            logger.error(f"Error in set background color: {str(e)}")
+            return jsonify({'error': f'Set background color failed: {str(e)}'}), 500

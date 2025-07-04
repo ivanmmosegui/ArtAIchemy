@@ -73,14 +73,14 @@ describe('ImageService', () => {
     });
 
     it('debería hacer la llamada para aplicar upscaling y gestionar la respuesta adecuadamente', (done) => {
-        spectator.service.getUpscaledImage(MOCK_IMAGE).subscribe(res => {
+        spectator.service.getUpscaledImage(MOCK_IMAGE, 2).subscribe(res => {
             expect(res).toEqual(mockUpscaledResponse);
             done();
         });
 
         const req = httpMock.expectOne(ApiRoutes.upscaling());
         expect(req.request.method).toBe('POST');
-        expect(req.request.body).toEqual({ mainImage: MOCK_IMAGE });
+        expect(req.request.body).toEqual({ mainImage: MOCK_IMAGE, scale: 2 });
         req.flush(mockUpscaledResponse);
     });
 

@@ -1,6 +1,6 @@
-import { ChangeDetectorRef, Component, Input } from '@angular/core';
+import { ChangeDetectorRef, Component, EventEmitter, Input, Output } from '@angular/core';
 import { UploadComponent } from '../upload/upload.component';
-import { ProgressBarModule } from 'primeng/progressbar';
+import { ProgressSpinnerModule } from 'primeng/progressspinner';
 import { CommonModule } from '@angular/common';
 import { finalize, Observable } from 'rxjs';
 import { Image } from '../../models/image.model';
@@ -9,7 +9,7 @@ import { ButtonModule } from 'primeng/button';
 @Component({
   selector: 'app-file-container',
   standalone: true,
-  imports: [CommonModule, UploadComponent, ProgressBarModule, ButtonModule],
+  imports: [CommonModule, UploadComponent, ProgressSpinnerModule, ButtonModule],
   templateUrl: './file-container.component.html',
   styleUrl: './file-container.component.scss'
 })
@@ -17,22 +17,24 @@ export class FileContainerComponent {
   @Input() isVideo: boolean = false;
   @Input() testId?: string;
   @Input() altText: string = 'Imagen subida por el usuario';
+  @Output() onImageLoaded = new EventEmitter<string>();
+  @Output() onImageCleared = new EventEmitter<void>();
   currentBase64: string = '';
   loading: boolean = false;
 
   constructor(private cdr: ChangeDetectorRef) {}
-
   loadImage(imageBase64: string) {
     this.currentBase64 = imageBase64;
+    this.onImageLoaded.emit(imageBase64);
     this.cdr.detectChanges(); 
   }
 
   getImage(): string {
     return this.currentBase64; 
   }
-
   clearFile() {
     this.currentBase64 = '';
+    this.onImageCleared.emit();
     this.cdr.detectChanges(); 
   }
 

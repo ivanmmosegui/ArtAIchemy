@@ -24,29 +24,31 @@ app = Flask(__name__)
 CORS(app, resources={r"/api/*": {"origins": "*"}}, supports_credentials=True, allow_headers=["Content-Type"])
 
 # Conditional imports based on testing mode
-if not TESTING:
-
-    # Initialize as None first
+if not TESTING:    # Initialize as None first
     stereo_generator = None
     sticker_generator = None
     style_transfer = None
-    # upscaler = None
+    upscaler = None
     portrait_animator = None
-
+    bg_editor = None
+    image_filter = None
     def load_models_async():
-        global stereo_generator, sticker_generator, style_transfer, portrait_animator
+        global stereo_generator, sticker_generator, style_transfer, portrait_animator, bg_editor, upscaler, image_filter
         from options.stereo import StereoscopyGenerator
         from options.stickers import StickerGenerator
         from options.nst import StyleTransfer
         from options.upscaling import ImageUpscaler
-        # from options.bg_removing import remove
+        from options.bg_editor import BackgroundEditor
         from options.portrait_animation import PortraitAnimator
+        from options.filters import ImageFilterProcessor
         try:
             stereo_generator = StereoscopyGenerator()
             sticker_generator = StickerGenerator()
             style_transfer = StyleTransfer()
-            # upscaler = ImageUpscaler()  # Uncomment if needed
+            upscaler = ImageUpscaler()  # Enable upscaler
             portrait_animator = PortraitAnimator()
+            bg_editor = BackgroundEditor()
+            image_filter = ImageFilterProcessor()
             logger.info("All models initialized successfully (async)")
         except Exception as e:
             logger.error(f"Error initializing models asynchronously: {str(e)}")
@@ -104,18 +106,30 @@ else:
         def upscale(self, *args, **kwargs):
             """Mock image upscaling using dummy upscaled result"""
             return _load_dummy_asset_base64('test_anaglyph.png')
-    
     class PortraitAnimator:
         def animate(self, *args, **kwargs):
             """Mock portrait animation using dummy video"""
             return _load_dummy_asset_base64('test_portrait.mp4')
+    class BackgroundEditor:
+        def remove_background(self, *args, **kwargs):
+            """Mock background removal using dummy PNG"""
+            return _load_dummy_asset_base64('test_anaglyph.png')
+        
+        def set_background_color(self, *args, **kwargs):
+            """Mock background color change using dummy result"""
+            return _load_dummy_asset_base64('test_anaglyph.png')
     
-    # Initialize the mock objects
+    class ImageFilterProcessor:
+        def apply_filter(self, *args, **kwargs):
+            """Mock image filter using dummy result"""
+            return _load_dummy_asset_base64('test_anaglyph.png')      # Initialize the mock objects
     stereo_generator = StereoscopyGenerator()
     sticker_generator = StickerGenerator()
     style_transfer = StyleTransfer()
-    # upscaler = ImageUpscaler()  # Keep commented out to match real implementation
+    upscaler = ImageUpscaler()  # Enable upscaler
     portrait_animator = PortraitAnimator()
+    bg_editor = BackgroundEditor()
+    image_filter = ImageFilterProcessor()
 
 # Route definitions
 @app.route('/')
@@ -136,7 +150,9 @@ def health():
             stereo_generator is not None,
             sticker_generator is not None,
             style_transfer is not None,
-            portrait_animator is not None
+            upscaler is not None,
+            portrait_animator is not None,
+            bg_editor is not None
         ])
     return jsonify({
         'status': 'healthy',
@@ -153,7 +169,7 @@ def get_data():
 def api_bg_remove():
     if request.method == 'OPTIONS':
         return '', 204
-    if not TESTING and ("remove" not in globals() or stereo_generator is None):
+    if not TESTING and bg_editor is None:
         return jsonify({'error': 'Model is still loading, please try again later.'}), 503
     data = request.get_json()
     if not data or MAIN_IMAGE_NAME not in data:
@@ -161,11 +177,30 @@ def api_bg_remove():
 
     try:
         main_image_base64 = data[MAIN_IMAGE_NAME].split(",")[1]
-        result = remove(main_image_base64)
+        result = bg_editor.remove_background(main_image_base64)
         return jsonify({'base64': data[MAIN_IMAGE_NAME].split(",")[0] + "," + result})
     except Exception as e:
         logger.error(f"Error in background removal: {str(e)}")
         return jsonify({'error': f'Background removal failed: {str(e)}'}), 500
+
+@app.route('/api/set_bg_color', methods=['POST', 'OPTIONS'])
+def api_set_bg_color():
+    if request.method == 'OPTIONS':
+        return '', 204
+    if not TESTING and bg_editor is None:
+        return jsonify({'error': 'Model is still loading, please try again later.'}), 503
+    data = request.get_json()
+    if not data or MAIN_IMAGE_NAME not in data or 'color' not in data:
+        return jsonify({'error': 'No image or color data provided'}), 400
+
+    try:
+        main_image_base64 = data[MAIN_IMAGE_NAME].split(",")[1]
+        color = data['color']
+        result = bg_editor.set_background_color(main_image_base64, color)
+        return jsonify({'base64': data[MAIN_IMAGE_NAME].split(",")[0] + "," + result})
+    except Exception as e:
+        logger.error(f"Error in set background color: {str(e)}")
+        return jsonify({'error': f'Set background color failed: {str(e)}'}), 500
 
 @app.route('/api/nst', methods=['POST', 'OPTIONS'])
 def api_nst():
@@ -186,19 +221,24 @@ def api_nst():
         logger.error(f"Error in neural style transfer: {str(e)}")
         return jsonify({'error': f'Style transfer failed: {str(e)}'}), 500
             
-# @app.route('/api/ups', methods=['POST', 'OPTIONS'])
-# def api_upscaling():
-#     data = request.get_json()
-#     if not data or MAIN_IMAGE_NAME not in data:
-#         return jsonify({'error': 'No image data provided'}), 400
-#
-#     try:
-#         main_image_base64 = data[MAIN_IMAGE_NAME].split(",")[1]
-#         result = upscaler.upscale(main_image_base64)
-#         return jsonify({'base64': data[MAIN_IMAGE_NAME].split(",")[0] + "," + result})
-#     except Exception as e:
-#         logger.error(f"Error in image upscaling: {str(e)}")
-#         return jsonify({'error': f'Image upscaling failed: {str(e)}'}), 500
+@app.route('/api/ups', methods=['POST', 'OPTIONS'])
+def api_upscaling():
+    if request.method == 'OPTIONS':
+        return '', 204
+    if not TESTING and upscaler is None:
+        return jsonify({'error': 'Model is still loading, please try again later.'}), 503
+    data = request.get_json()
+    if not data or MAIN_IMAGE_NAME not in data:
+        return jsonify({'error': 'No image data provided'}), 400
+
+    try:
+        main_image_base64 = data[MAIN_IMAGE_NAME].split(",")[1]
+        scale = data.get('scale', 4)  # Default to 4x if not provided
+        result = upscaler.upscale(main_image_base64, scale=scale)
+        return jsonify({'base64': data[MAIN_IMAGE_NAME].split(",")[0] + "," + result})
+    except Exception as e:
+        logger.error(f"Error in image upscaling: {str(e)}")
+        return jsonify({'error': f'Image upscaling failed: {str(e)}'}), 500
 
 @app.route('/api/stickers', methods=['POST', 'OPTIONS'])
 def api_stickers():
@@ -263,6 +303,32 @@ def api_portrait_animation():
         logger.error(f"Error in portrait animation: {str(e)}")
         return jsonify({'error': f'Portrait animation failed: {str(e)}'}), 500
 
+@app.route('/api/filter', methods=['POST', 'OPTIONS'])
+def api_filter():
+    if request.method == 'OPTIONS':
+        return '', 204
+    if not TESTING and image_filter is None:
+        return jsonify({'error': 'Filter service is still loading, please try again later.'}), 503
+    data = request.get_json()
+    if not data or MAIN_IMAGE_NAME not in data or 'filterType' not in data:
+        return jsonify({'error': 'No image data or filter type provided'}), 400
+
+    try:
+        main_image_base64 = data[MAIN_IMAGE_NAME].split(",")[1]
+        filter_type = data['filterType']
+        value = data.get('value', None)  # Optional value for filters like brightness
+
+        result = image_filter.apply_filter(main_image_base64, filter_type, value)
+        if not result:
+            return jsonify({'error': 'Failed to apply filter'}), 500
+            
+        # Return with same prefix as input
+        prefix = data[MAIN_IMAGE_NAME].split(",")[0]
+        return jsonify({'base64': prefix + "," + result})
+    except Exception as e:
+        logger.error(f"Error in filter application: {str(e)}")
+        return jsonify({'error': f'Filter application failed: {str(e)}'}), 500
+
 def main(option):
     """Legacy test function"""
     images = load_images_from_folder('images')
@@ -286,13 +352,13 @@ def load_images_from_folder(folder):
             images[filename] = base64.b64encode(open(os.path.join(folder, filename), "rb").read()).decode('utf-8')
     return images
 
-#if __name__ == '__main__':
+if __name__ == '__main__':
     # Use PORT environment variable, default to 5000
-    # port = int(os.environ.get('PORT', 5000))
-    # if not TESTING:
-    #     threading.Thread(target=load_models_async, daemon=True).start()
-    # app.run(debug=False, port=port)
-    # # Produccion
-    # app.run(host='0.0.0.0', port=int(os.environ.get('PORT', 5000)), debug=False)
-    # # Testing: 
-    # main("stereoscopy")
+    port = int(os.environ.get('PORT', 5000))
+    if not TESTING:
+        threading.Thread(target=load_models_async, daemon=True).start()
+    app.run(debug=False, port=port)
+    # Produccion
+    app.run(host='0.0.0.0', port=int(os.environ.get('PORT', 5000)), debug=False)
+    # Testing: 
+    main("stereoscopy")

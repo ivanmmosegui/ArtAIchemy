@@ -33,15 +33,14 @@ def initialize_models():
         return _models
     
     if not TESTING:
-        # Real implementation with actual AI models
-        logger.info("models.py: Loading REAL models")
+        # Real implementation with actual AI models        logger.info("models.py: Loading REAL models")
         logger.info("Initializing AI models...")
         try:
             from options.stereo import StereoscopyGenerator
             from options.stickers import StickerGenerator
             from options.nst import StyleTransfer
             from options.upscaling import ImageUpscaler
-            # from options.bg_removing import remove
+            from options.bg_editor import BackgroundEditor
             from options.portrait_animation import PortraitAnimator
             
             _models = {
@@ -50,7 +49,7 @@ def initialize_models():
                 'style_transfer': StyleTransfer(),
                 # 'upscaler': ImageUpscaler(),  # Currently commented out
                 'portrait_animator': PortraitAnimator(),
-                'remove': None  # Will need to be implemented when bg_removing is available
+                'bg_editor': BackgroundEditor()
             }
             logger.info("All models initialized successfully")
             
@@ -59,12 +58,11 @@ def initialize_models():
             logger.error(f"Error initializing models: {str(e)}")
             raise
     else:
-        # Mock implementation for testing
-        logger.info("models.py: Loading MOCK models")
+        # Mock implementation for testing        logger.info("models.py: Loading MOCK models")
         logger.info("Running in test mode with mock implementations")
         try:
             from mock_models import (StereoscopyGenerator, StickerGenerator, 
-                                   StyleTransfer, PortraitAnimator, remove)
+                                   StyleTransfer, PortraitAnimator, remove, BackgroundEditor)
             
             _models = {
                 'stereo_generator': StereoscopyGenerator(),
@@ -72,6 +70,7 @@ def initialize_models():
                 'style_transfer': StyleTransfer(),
                 # 'upscaler': ImageUpscaler(),  # Keep commented out to match real implementation
                 'portrait_animator': PortraitAnimator(),
+                'bg_editor': BackgroundEditor(),
                 'remove': remove
             }
             print("models.py: Mock models loaded successfully")
@@ -119,6 +118,9 @@ def get_portrait_animator():
 
 def get_bg_remove():
     return get_model('remove')
+
+def get_bg_editor():
+    return get_model('bg_editor')
 
 def are_models_loaded():
     """Check if models are loaded and ready"""

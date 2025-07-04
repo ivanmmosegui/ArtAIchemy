@@ -1,26 +1,206 @@
-<div id="workspace" class="flex justify-center border-black border-solid border min-w-full min-h-full">
-
-  <!-- <div id="image-container" class="flex justify-center items-center">
-    <app-file-upload *ngIf="!currentBase64"
-      (onUploadSuccess)="loadImage($event.imageBase64)">
-    </app-file-upload>
-    <p-progressBar id="progress-overlay" *ngIf="loading" mode="indeterminate"></p-progressBar>
-    <img *ngIf="currentBase64" [src]="currentBase64" alt="Image" class="w-9/10" />
-    <p-image id="image" [src]="currentBase64" alt="Image" imageClass="workspace-image" [preview]="true" />
-  </div> -->
-  <app-file-container #imageContainer testId="editor-image-input" altText="Imagen para editar"/>
-  <p-menu class="flex min-h-[75vh]" [model]="items"></p-menu>
-
-  <!-- <app-stickers2 #stickersDialog></app-stickers2> -->
-
-  <p-popover #nstPopover [dismissable]="true">
-    <div class="flex flex-col gap-4">
-      <div>
-        <app-file-upload
-          (onUploadSuccess)="onNSTFileUpload($event)">
-        </app-file-upload>
+<div id="workspace" class="absolute inset-0 flex justify-center p-4 md:p-0">
+  <div class="flex flex-col md:flex-row max-w-7xl w-full shadow-2xl rounded-2xl overflow-hidden bg-white">
+    <!-- Image Container -->
+    <div class="flex-1 bg-gray-50 flex items-center justify-center rounded-t-2xl md:rounded-l-2xl md:rounded-tr-none p-2 h-full md:min-h-0">
+      <div class="w-[95%] h-[95%]">
+        <app-file-container 
+          #imageContainer 
+          id="editor-image-container"
+          testId="editor-image-input" 
+          altText="Imagen para editar" 
+          (onImageLoaded)="onImageLoaded($event)" 
+          (onImageCleared)="onImageCleared()"/>
+      </div>
+    </div>
+    
+    <!-- PrimeNG Accordion Menu -->
+    <div class="relative menu-container flex flex-col h-[50vh] md:h-full bg-[#1A6EF4] w-full md:w-80 shadow-lg rounded-b-2xl md:rounded-r-2xl md:rounded-bl-none">
+      <!-- Scrollable Accordion Container -->
+      <div class="h-[80%] md:h-[85%] overflow-y-auto">
+        <p-accordion 
+          id="editor-accordion"
+          [multiple]="true" 
+          expandIcon="pi pi-chevron-down" 
+          collapseIcon="pi pi-chevron-up">
+          <!-- Background Editing -->
+          <p-accordion-panel value="background">
+            <p-accordion-header>
+              <i class="pi pi-image mr-2 text-white"></i>
+              Editar fondo
+            </p-accordion-header>
+            <p-accordion-content>
+              <button 
+                id="remove-background-button"
+                class="menu-btn" 
+                (click)="imageContainer.updateImage(removeBackground)">
+                <i class="pi pi-trash mr-3 text-white"></i>
+                Quitar fondo
+              </button>
+              <button 
+                id="change-background-color-button"
+                class="menu-btn" 
+                (click)="colorPopover.toggle($event)">
+                <i class="pi pi-palette mr-3 text-white"></i>
+                Cambiar color de fondo
+              </button>
+            </p-accordion-content>
+          </p-accordion-panel>
+          
+          <!-- Image Enhancement -->
+          <p-accordion-panel value="enhancement">
+            <p-accordion-header>
+              <i class="pi pi-sparkles mr-2 text-white"></i>
+              <span class="text-white">Mejoras</span>
+            </p-accordion-header>
+            <p-accordion-content>
+              <div class="p-2 space-y-3">
+                <div class="flex items-center mb-3">
+                  <p-checkbox 
+                    id="upscaling-checkbox"
+                    [(ngModel)]="upscalingEnabled" 
+                    binary="true" 
+                    inputId="upscaling-checkbox"></p-checkbox>
+                  <label for="upscaling-checkbox" class="ml-2 text-white">Activar aumento de resolución</label>
+                </div>
+                <div [class.opacity-50]="!upscalingEnabled">
+                  <label class="block text-white text-sm mb-2">Factor de escala:</label>
+                  <p-selectButton 
+                    id="scale-selector"
+                    [(ngModel)]="selectedScale" 
+                    [options]="scaleOptions" 
+                    optionLabel="label" 
+                    optionValue="value" 
+                    [disabled]="!upscalingEnabled"></p-selectButton>
+                </div>
+              </div>
+            </p-accordion-content>
+          </p-accordion-panel>
+          
+          <!-- Image Filters -->
+          <p-accordion-panel value="filters">
+            <p-accordion-header>
+              <i class="pi pi-filter mr-2 text-white"></i>
+              <span class="text-white">Filtros</span>
+            </p-accordion-header>
+            <p-accordion-content>
+              <div>
+                <button 
+                  id="blur-filter-button"
+                  class="menu-btn" 
+                  (click)="applyFilter('blur')">
+                  <i class="pi pi-circle mr-3"></i>
+                  Desenfocar
+                </button>
+                <button 
+                  id="sharpen-filter-button"
+                  class="menu-btn" 
+                  (click)="applyFilter('sharpen')">
+                  <i class="pi pi-star mr-3"></i>
+                  Enfocar
+                </button>
+                <button 
+                  id="grayscale-filter-button"
+                  class="menu-btn" 
+                  (click)="applyFilter('grayscale')">
+                  <i class="pi pi-moon mr-3"></i>
+                  Escala de grises
+                </button>
+                <button 
+                  id="preset-filters-button"
+                  class="menu-btn" 
+                  (click)="presetsPopover.toggle($event)">
+                  <i class="pi pi-palette mr-3 text-white"></i>
+                  Filtros preestablecidos
+                </button>
+                <button 
+                  id="invert-filter-button"
+                  class="menu-btn" 
+                  (click)="applyFilter('invert')">
+                  <i class="pi pi-refresh mr-3"></i>
+                  Invertir colores
+                </button>
+              </div>
+            </p-accordion-content>
+          </p-accordion-panel>
+        </p-accordion>
+      </div>
+      
+      <!-- Generate Button at Bottom -->
+      <div class="h-[20%] md:h-[15%] bg-[#1557D6] flex items-center justify-center gap-2 p-4 border-t border-white border-opacity-20">
+        <!-- Reset Button (always present but disabled when no original image) -->
+        <button 
+          id="reset-button"
+          class="action-btn reset-btn" 
+          [disabled]="!hasOriginalImage()"
+          (click)="resetToOriginal()">
+          <i class="pi pi-undo mr-2"></i>
+          <span>Restaurar</span>
+        </button>
+        
+        <!-- Download Button -->
+        <button 
+          id="download-button"
+          class="action-btn download-btn" 
+          [disabled]="isProcessing"
+          [class.opacity-75]="isProcessing"
+          (click)="generateImage()">
+          <i class="pi mr-2" 
+             [class.pi-spin]="isProcessing" 
+             [class.pi-spinner]="isProcessing"
+             [class.pi-download]="!isProcessing"></i>
+          <span>{{ isProcessing ? 'Procesando...' : 'Descargar' }}</span>
+        </button>
+      </div>
+      
+      <!-- No Image Overlay -->
+      <div 
+        id="no-image-overlay"
+        class="absolute inset-0 px-4 bg-gradient-to-b from-[#1A6EF4] to-[#1557D6] bg-opacity-95 backdrop-blur-sm flex flex-col justify-center items-center text-white z-10" 
+        *ngIf="!imageContainer.currentBase64">
+        <i class="pi pi-cloud-upload text-4xl mb-4"></i>
+        <p class="text-xl font-bold text-center mb-2">Sube una imagen para comenzar</p>
+        <p class="text-sm text-center opacity-80">Las herramientas de edición aparecerán aquí</p>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Popovers -->
+  <p-popover #colorPopover id="color-popover">
+    <div class="p-4">
+      <h3 class="mb-3 text-lg font-semibold">Color de Fondo:</h3>
+      <p-colorpicker 
+        id="background-color-picker"
+        [(ngModel)]="selectedColor" 
+        format="rgb" 
+        [inline]="true"></p-colorpicker>
+      <div class="flex justify-end gap-2 mt-4">
+        <p-button 
+          id="cancel-color-button"
+          label="Cancelar" 
+          severity="secondary" 
+          (onClick)="colorPopover.hide()" 
+          styleClass="px-4 py-2" />
+        <button 
+          id="apply-color-button"
+          class="bg-[#1A6EF4] text-white px-4 py-2 rounded-md" 
+          (click)="applyBackgroundColor()">Aplicar</button>
       </div>
     </div>
   </p-popover>
-  
+
+  <p-popover #presetsPopover id="presets-popover">
+    <div class="p-3">
+      <h4 class="mb-2 text-sm font-medium text-gray-700">Filtros Preestablecidos:</h4>
+      <div class="grid grid-cols-4 gap-2">
+        <button 
+          *ngFor="let filter of presetFilters; let i = index" 
+          [id]="'preset-filter-button-' + i"
+          class="w-8 h-8 rounded border hover:scale-105"
+          [style.background]="'linear-gradient(135deg, ' + filter.darkColor + ' 0%, ' + filter.lightColor + ' 100%)'"
+          [title]="filter.name + ' - ' + filter.description"
+          (click)="applyPresetFilter(filter.value); presetsPopover.hide()">
+        </button>
+      </div>
+    </div>
+  </p-popover>
 </div>

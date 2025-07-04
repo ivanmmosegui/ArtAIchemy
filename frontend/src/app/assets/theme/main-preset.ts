@@ -17,14 +17,13 @@ const MyPreset = definePreset(Aura, {
             900: '{blue.900}',
             950: '{blue.950}'
         }
-    },
-    components: {
+    },    components: {
         menu: {
-            background: '{primary.500}',
+            background: '#1A6EF4',
             colorScheme: {
                 light: {
                     root: {
-                        background: '{primary.500}',
+                        background: '#1A6EF4',
                     },
                     submenu: {
                         label: {
@@ -33,6 +32,38 @@ const MyPreset = definePreset(Aura, {
                     },
                     item: {
                         color: '{primary.50}'
+                    }
+                }
+            }
+        },
+        accordion: {
+            colorScheme: {
+                light: {
+                    header: {
+                        background: '#1A6EF4',
+                        borderColor: 'rgba(255, 255, 255, 0.2)',
+                        color: '{primary.50}',
+                        hoverBackground: '{primary.600}',
+                        hoverColor: '{primary.50}',
+                        activeBackground: '#1A6EF4',
+                        activeColor: '{primary.50}',
+                        activeBorderColor: 'rgba(255, 255, 255, 0.2)',
+                        activeHoverBackground: '{primary.600}',
+                        focusRing: {
+                            color: '#1A6EF4',
+                            shadow: '0 0 0 0.2rem rgba(26, 110, 244, 0.2)'
+                        }
+                    },
+                    content: {
+                        background: '#1A6EF4',
+                        borderColor: 'rgba(255, 255, 255, 0.2)',
+                        color: '{primary.50}',
+                        padding: '0'
+                    },
+                    toggleIcon: {
+                        color: '{primary.50}',
+                        hoverColor: '{primary.50}',
+                        activeColor: '{primary.50}'
                     }
                 }
             }

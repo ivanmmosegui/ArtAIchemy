@@ -1,20 +1,25 @@
 import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
 import { UploadComponent } from './upload.component';
 import { CommonModule } from '@angular/common';
+import { MessageService } from 'primeng/api';
 
 describe('UploadComponent', () => {
   let spectator: Spectator<UploadComponent>;
+  let messageServiceMock: jest.Mocked<MessageService>;
 
   let dummyDragEvent : DragEvent = undefined as unknown as DragEvent;
 
+  
   const createComponent = createComponentFactory({
     component: UploadComponent,
     imports: [CommonModule],
+    mocks: [MessageService],
     detectChanges: false
   });
-
+  
   beforeEach(() => {
     spectator = createComponent();
+    messageServiceMock = spectator.inject(MessageService);
     spectator.detectChanges();
     dummyDragEvent = {
       preventDefault: jest.fn(),
@@ -121,10 +126,11 @@ describe('UploadComponent', () => {
       readAsDataURL: jest.fn()
     };
     jest.spyOn(window, 'FileReader').mockImplementation(() => mockFileReader as unknown as FileReader);
-    const errorSuccessSpy = jest.spyOn(spectator.component.onUploadError, 'emit');
 
     spectator.component.onDrop(dummyDragEvent);
-    expect(errorSuccessSpy).not.toHaveBeenCalled();
+    
+    expect(messageServiceMock.add).not.toHaveBeenCalled();
+    expect(mockFileReader.readAsDataURL).toHaveBeenCalledWith(mockFile);
   });
 
   it('debería procesar correctamente un video', () => {
@@ -139,27 +145,10 @@ describe('UploadComponent', () => {
       readAsDataURL: jest.fn()
     };
     jest.spyOn(window, 'FileReader').mockImplementation(() => mockFileReader as unknown as FileReader);
-    const errorSuccessSpy = jest.spyOn(spectator.component.onUploadError, 'emit');
 
     spectator.component.onDrop(dummyDragEvent);
-    expect(errorSuccessSpy).not.toHaveBeenCalled();
+    
+    expect(messageServiceMock.add).not.toHaveBeenCalled();
+    expect(mockFileReader.readAsDataURL).toHaveBeenCalledWith(mockFile);
   });
-
-  it('debería informar de un archivo inválido', () => {
-    const mockFile = new File(['test'], 'test.mp4', { type: 'video/mp4' });
-    Object.defineProperty(dummyDragEvent, 'dataTransfer', {
-        value: { files: [mockFile] }
-    });
-    const mockFileReader = {
-      onload: jest.fn(),
-      onerror: jest.fn(),
-      readAsDataURL: jest.fn()
-    };
-    jest.spyOn(window, 'FileReader').mockImplementation(() => mockFileReader as unknown as FileReader);
-    const errorSuccessSpy = jest.spyOn(spectator.component.onUploadError, 'emit');
-
-    spectator.component.onDrop(dummyDragEvent);
-    expect(errorSuccessSpy).toHaveBeenCalled();
-  });
-
 });

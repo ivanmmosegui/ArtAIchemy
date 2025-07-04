@@ -33,9 +33,8 @@ export class ImageService {
       catchError(error => throwError(() => error))
     );
   }
-
-  getUpscaledImage(image: string): Observable<FileResponse> {
-    const body: BaseImageRequest = { mainImage: image };
+  getUpscaledImage(image: string, scale: number = 4): Observable<FileResponse> {
+    const body: BaseImageRequest & { scale: number } = { mainImage: image, scale };
     return this.http.post<FileResponse>(ApiRoutes.upscaling(), body).pipe(
       catchError(error => throwError(() => error))
     );
@@ -58,6 +57,24 @@ export class ImageService {
   generatePortraitAnimation(image: string, video: string): Observable<FileResponse> {
     const body : PortraitAnimationRequest = { mainImage: image, animationVideo: video };
     return this.http.post<FileResponse>(ApiRoutes.portraitAnimation(), body).pipe(
+      catchError(error => throwError(() => error))
+    );
+  }
+  
+  setBackgroundColor(image: string, color: string = '255,255,255'): Observable<FileResponse> {
+    const body: BaseImageRequest & { color: string } = { mainImage: image, color };
+    return this.http.post<FileResponse>(ApiRoutes.setBackgroundColor(), body).pipe(
+      catchError(error => throwError(() => error))
+    );
+  }
+
+  applyFilter(image: string, filterType: string, value?: number): Observable<FileResponse> {
+    const body: BaseImageRequest & { filterType: string, value?: number } = { 
+      mainImage: image, 
+      filterType, 
+      ...(value !== undefined && { value }) 
+    };
+    return this.http.post<FileResponse>(ApiRoutes.applyFilter(), body).pipe(
       catchError(error => throwError(() => error))
     );
   }
