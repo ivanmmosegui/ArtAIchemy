@@ -1,4 +1,4 @@
-<div id="workspace" class="absolute inset-0 flex justify-center p-4 md:p-0">
+<div id="workspace" data-testid="workspace" class="absolute inset-0 flex justify-center p-4 md:p-0">
   <div class="flex flex-col md:flex-row max-w-7xl w-full shadow-2xl rounded-2xl overflow-hidden bg-white">
     <!-- Image Container -->
     <div class="flex-1 bg-gray-50 flex items-center justify-center rounded-t-2xl md:rounded-l-2xl md:rounded-tr-none p-2 h-full md:min-h-0">
@@ -6,6 +6,7 @@
         <app-file-container 
           #imageContainer 
           id="editor-image-container"
+          data-testid="editor-image-container"
           testId="editor-image-input" 
           altText="Imagen para editar" 
           (onImageLoaded)="onImageLoaded($event)" 
@@ -19,18 +20,20 @@
       <div class="h-[80%] md:h-[85%] overflow-y-auto">
         <p-accordion 
           id="editor-accordion"
+          data-testid="editor-accordion"
           [multiple]="true" 
           expandIcon="pi pi-chevron-down" 
           collapseIcon="pi pi-chevron-up">
           <!-- Background Editing -->
-          <p-accordion-panel value="background">
-            <p-accordion-header>
+          <p-accordion-panel value="background" data-testid="background-accordion-panel">
+            <p-accordion-header data-testid="background-accordion-header">
               <i class="pi pi-image mr-2 text-white"></i>
               Editar fondo
             </p-accordion-header>
             <p-accordion-content>
               <button 
                 id="remove-background-button"
+                data-testid="remove-background-button"
                 class="menu-btn" 
                 (click)="imageContainer.updateImage(removeBackground)">
                 <i class="pi pi-trash mr-3 text-white"></i>
@@ -38,6 +41,7 @@
               </button>
               <button 
                 id="change-background-color-button"
+                data-testid="change-background-color-button"
                 class="menu-btn" 
                 (click)="colorPopover.toggle($event)">
                 <i class="pi pi-palette mr-3 text-white"></i>
@@ -47,8 +51,8 @@
           </p-accordion-panel>
           
           <!-- Image Enhancement -->
-          <p-accordion-panel value="enhancement">
-            <p-accordion-header>
+          <p-accordion-panel value="enhancement" data-testid="enhancement-accordion-panel">
+            <p-accordion-header data-testid="enhancement-accordion-header">
               <i class="pi pi-sparkles mr-2 text-white"></i>
               <span class="text-white">Mejoras</span>
             </p-accordion-header>
@@ -57,6 +61,7 @@
                 <div class="flex items-center mb-3">
                   <p-checkbox 
                     id="upscaling-checkbox"
+                    data-testid="upscaling-checkbox"
                     [(ngModel)]="upscalingEnabled" 
                     binary="true" 
                     inputId="upscaling-checkbox"></p-checkbox>
@@ -66,6 +71,7 @@
                   <label class="block text-white text-sm mb-2">Factor de escala:</label>
                   <p-selectButton 
                     id="scale-selector"
+                    data-testid="scale-selector"
                     [(ngModel)]="selectedScale" 
                     [options]="scaleOptions" 
                     optionLabel="label" 
@@ -77,8 +83,8 @@
           </p-accordion-panel>
           
           <!-- Image Filters -->
-          <p-accordion-panel value="filters">
-            <p-accordion-header>
+          <p-accordion-panel value="filters" data-testid="filters-accordion-panel">
+            <p-accordion-header data-testid="filters-accordion-header">
               <i class="pi pi-filter mr-2 text-white"></i>
               <span class="text-white">Filtros</span>
             </p-accordion-header>
@@ -86,6 +92,7 @@
               <div>
                 <button 
                   id="blur-filter-button"
+                  data-testid="blur-filter-button"
                   class="menu-btn" 
                   (click)="applyFilter('blur')">
                   <i class="pi pi-circle mr-3"></i>
@@ -93,6 +100,7 @@
                 </button>
                 <button 
                   id="sharpen-filter-button"
+                  data-testid="sharpen-filter-button"
                   class="menu-btn" 
                   (click)="applyFilter('sharpen')">
                   <i class="pi pi-star mr-3"></i>
@@ -100,6 +108,7 @@
                 </button>
                 <button 
                   id="grayscale-filter-button"
+                  data-testid="grayscale-filter-button"
                   class="menu-btn" 
                   (click)="applyFilter('grayscale')">
                   <i class="pi pi-moon mr-3"></i>
@@ -107,6 +116,7 @@
                 </button>
                 <button 
                   id="preset-filters-button"
+                  data-testid="preset-filters-button"
                   class="menu-btn" 
                   (click)="presetsPopover.toggle($event)">
                   <i class="pi pi-palette mr-3 text-white"></i>
@@ -114,6 +124,7 @@
                 </button>
                 <button 
                   id="invert-filter-button"
+                  data-testid="invert-filter-button"
                   class="menu-btn" 
                   (click)="applyFilter('invert')">
                   <i class="pi pi-refresh mr-3"></i>
@@ -130,6 +141,7 @@
         <!-- Reset Button (always present but disabled when no original image) -->
         <button 
           id="reset-button"
+          data-testid="reset-button"
           class="action-btn reset-btn" 
           [disabled]="!hasOriginalImage()"
           (click)="resetToOriginal()">
@@ -140,6 +152,7 @@
         <!-- Download Button -->
         <button 
           id="download-button"
+          data-testid="download-button"
           class="action-btn download-btn" 
           [disabled]="isProcessing"
           [class.opacity-75]="isProcessing"
@@ -155,6 +168,7 @@
       <!-- No Image Overlay -->
       <div 
         id="no-image-overlay"
+        data-testid="no-image-overlay"
         class="absolute inset-0 px-4 bg-gradient-to-b from-[#1A6EF4] to-[#1557D6] bg-opacity-95 backdrop-blur-sm flex flex-col justify-center items-center text-white z-10" 
         *ngIf="!imageContainer.currentBase64">
         <i class="pi pi-cloud-upload text-4xl mb-4"></i>
@@ -165,36 +179,40 @@
   </div>
   
   <!-- Popovers -->
-  <p-popover #colorPopover id="color-popover">
+  <p-popover #colorPopover id="color-popover" data-testid="color-popover">
     <div class="p-4">
       <h3 class="mb-3 text-lg font-semibold">Color de Fondo:</h3>
       <p-colorpicker 
         id="background-color-picker"
+        data-testid="background-color-picker"
         [(ngModel)]="selectedColor" 
         format="rgb" 
         [inline]="true"></p-colorpicker>
       <div class="flex justify-end gap-2 mt-4">
         <p-button 
           id="cancel-color-button"
+          data-testid="cancel-color-button"
           label="Cancelar" 
           severity="secondary" 
           (onClick)="colorPopover.hide()" 
           styleClass="px-4 py-2" />
         <button 
           id="apply-color-button"
+          data-testid="apply-color-button"
           class="bg-[#1A6EF4] text-white px-4 py-2 rounded-md" 
           (click)="applyBackgroundColor()">Aplicar</button>
       </div>
     </div>
   </p-popover>
 
-  <p-popover #presetsPopover id="presets-popover">
+  <p-popover #presetsPopover id="presets-popover" data-testid="presets-popover">
     <div class="p-3">
       <h4 class="mb-2 text-sm font-medium text-gray-700">Filtros Preestablecidos:</h4>
       <div class="grid grid-cols-4 gap-2">
         <button 
           *ngFor="let filter of presetFilters; let i = index" 
-          [id]="'preset-filter-button-' + i"
+          [id]="'preset-filter-button-' + (i + 1)"
+          [attr.data-testid]="'preset-filter-button-' + (i + 1)"
           class="w-8 h-8 rounded border hover:scale-105"
           [style.background]="'linear-gradient(135deg, ' + filter.darkColor + ' 0%, ' + filter.lightColor + ' 100%)'"
           [title]="filter.name + ' - ' + filter.description"

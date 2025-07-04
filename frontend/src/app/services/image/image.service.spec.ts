@@ -84,6 +84,31 @@ describe('ImageService', () => {
         req.flush(mockUpscaledResponse);
     });
 
+    it('debería hacer la llamada para cambiar color de fondo y gestionar la respuesta adecuadamente', (done) => {
+        spectator.service.setBackgroundColor(MOCK_IMAGE, '255,0,0').subscribe(res => {
+            expect(res).toEqual(mockUpscaledResponse);
+            done();
+        });
+
+        const req = httpMock.expectOne(ApiRoutes.setBackgroundColor());
+        expect(req.request.method).toBe('POST');
+        expect(req.request.body).toEqual({ mainImage: MOCK_IMAGE, color: '255,0,0' });
+        req.flush(mockUpscaledResponse);
+    });
+
+    it('debería hacer la llamada para aplicar filtro y gestionar la respuesta adecuadamente', (done) => {
+        spectator.service.applyFilter(MOCK_IMAGE, 'grayscale').subscribe(res => {
+            expect(res).toEqual(mockUpscaledResponse);
+            done();
+        });
+
+        const req = httpMock.expectOne(ApiRoutes.applyFilter());
+        expect(req.request.method).toBe('POST');
+        expect(req.request.body).toEqual({ mainImage: MOCK_IMAGE, filterType: 'grayscale' });
+        req.flush(mockUpscaledResponse);
+    });
+
+
     it('debería hacer la llamada para generar stickers y gestionar la respuesta adecuadamente', (done) => {
         const stickersRequest = {
             mainImage: MOCK_IMAGE,

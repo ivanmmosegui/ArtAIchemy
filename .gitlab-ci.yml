@@ -119,44 +119,44 @@ variables:
   #   - main
 
 # Deploy backend to Render
-deploy-backend-to-render:
-  stage: deploy
-  image: curlimages/curl
-  script:
-    - echo "🚀 Starting Render deployment process..."
-    - |
-      # Check if required environment variables are set
-      if [ -z "$RENDER_DEPLOY_HOOK" ]; then
-        echo "❌ ERROR: RENDER_DEPLOY_HOOK environment variable is not set"
-        echo "Please configure this variable in GitLab CI/CD Settings > Variables"
-        echo "Example: https://api.render.com/deploy/srv-xxxxxxxxxxxxxxxxx?key=xxxxxxxxxxxxxxxxx"
-        exit 1
-      fi
-    - |
-      echo "✅ RENDER_DEPLOY_HOOK is configured"
-      echo "📡 Triggering Render deployment..."
-      response=$(curl -s -w "%{http_code}" -X POST "$RENDER_DEPLOY_HOOK" \
-        -H "Content-Type: application/json" \
-        -d '{"deploy": true}' \
-        -o /tmp/response_body)
-      echo "📊 HTTP Response Code: $response"
+# deploy-backend-to-render:
+#   stage: deploy
+#   image: curlimages/curl
+#   script:
+#     - echo "🚀 Starting Render deployment process..."
+#     - |
+#       # Check if required environment variables are set
+#       if [ -z "$RENDER_DEPLOY_HOOK" ]; then
+#         echo "❌ ERROR: RENDER_DEPLOY_HOOK environment variable is not set"
+#         echo "Please configure this variable in GitLab CI/CD Settings > Variables"
+#         echo "Example: https://api.render.com/deploy/srv-xxxxxxxxxxxxxxxxx?key=xxxxxxxxxxxxxxxxx"
+#         exit 1
+#       fi
+#     - |
+#       echo "✅ RENDER_DEPLOY_HOOK is configured"
+#       echo "📡 Triggering Render deployment..."
+#       response=$(curl -s -w "%{http_code}" -X POST "$RENDER_DEPLOY_HOOK" \
+#         -H "Content-Type: application/json" \
+#         -d '{"deploy": true}' \
+#         -o /tmp/response_body)
+#       echo "📊 HTTP Response Code: $response"
       
-      if [ "$response" -eq 200 ] || [ "$response" -eq 201 ] || [ "$response" -eq 204 ]; then
-        echo "✅ Render deployment triggered successfully"
-        if [ -f /tmp/response_body ]; then
-          echo "📄 Response body:"
-          cat /tmp/response_body
-        fi
-      else
-        echo "❌ Failed to trigger Render deployment"
-        if [ -f /tmp/response_body ]; then
-          echo "📄 Error response:"
-          cat /tmp/response_body
-        fi
-        exit 1
-      fi
-  environment:
-    name: backend-production
-    url: $RENDER_SERVICE_URL
+#       if [ "$response" -eq 200 ] || [ "$response" -eq 201 ] || [ "$response" -eq 204 ]; then
+#         echo "✅ Render deployment triggered successfully"
+#         if [ -f /tmp/response_body ]; then
+#           echo "📄 Response body:"
+#           cat /tmp/response_body
+#         fi
+#       else
+#         echo "❌ Failed to trigger Render deployment"
+#         if [ -f /tmp/response_body ]; then
+#           echo "📄 Error response:"
+#           cat /tmp/response_body
+#         fi
+#         exit 1
+#       fi
+#   environment:
+#     name: backend-production
+#     url: $RENDER_SERVICE_URL
   # only:
   #   - main
