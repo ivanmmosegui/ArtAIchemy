@@ -101,15 +101,17 @@ else:
         def apply_style(self, *args, **kwargs):
             """Mock style transfer using dummy NST result"""
             return _load_dummy_asset_base64('test_nst.jpg')
+        
+    class PortraitAnimator:
+        def animate(self, *args, **kwargs):
+            """Mock portrait animation using dummy video"""
+            return _load_dummy_asset_base64('test_portrait.mp4')
     
     class ImageUpscaler:
         def upscale(self, *args, **kwargs):
             """Mock image upscaling using dummy upscaled result"""
             return _load_dummy_asset_base64('test_anaglyph.png')
-    class PortraitAnimator:
-        def animate(self, *args, **kwargs):
-            """Mock portrait animation using dummy video"""
-            return _load_dummy_asset_base64('test_portrait.mp4')
+        
     class BackgroundEditor:
         def remove_background(self, *args, **kwargs):
             """Mock background removal using dummy PNG"""
@@ -122,11 +124,12 @@ else:
     class ImageFilterProcessor:
         def apply_filter(self, *args, **kwargs):
             """Mock image filter using dummy result"""
-            return _load_dummy_asset_base64('test_anaglyph.png')      # Initialize the mock objects
+            return _load_dummy_asset_base64('test_anaglyph.png')
+        
     stereo_generator = StereoscopyGenerator()
     sticker_generator = StickerGenerator()
     style_transfer = StyleTransfer()
-    upscaler = ImageUpscaler()  # Enable upscaler
+    upscaler = ImageUpscaler()
     portrait_animator = PortraitAnimator()
     bg_editor = BackgroundEditor()
     image_filter = ImageFilterProcessor()

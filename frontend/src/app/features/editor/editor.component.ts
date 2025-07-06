@@ -124,9 +124,11 @@ export class EditorComponent {
 
   private downloadCurrentImage() {
     if (this.imageContainer && this.imageContainer.currentBase64) {
+      const isPng = this.imageContainer.currentBase64.startsWith('data:image/png');
+      const extension = isPng ? 'png' : 'jpg';
       const link = document.createElement('a');
       link.href = this.imageContainer.currentBase64;
-      link.download = `imagen-editada.png`;
+      link.download = `imagen-editada.${extension}`;
       link.click();
     }
   }

@@ -110,7 +110,8 @@
                                 id="change-images-button"
                                 aria-label="Cambiar imágenes"
                                 class="btn-danger" 
-                                (click)="showFileUpload = true" data-testid="change-images-button"><i class="pi pi-trash"></i> Cambiar imágenes</button>
+                                (click)="showFileUpload = true" data-testid="change-images-button"
+                            ><i class="pi pi-trash"></i> Cambiar imágenes</button>
                             <button
                                 id="step1-next-button"
                                 aria-label="Siguiente"
@@ -156,7 +157,7 @@
                             </fieldset>
                         
                             <label for="borderWidth">Grosor del borde:</label>
-                            <p-inputnumber [showButtons]="true" formControlName="borderWidth" inputId="borderWidth" buttonLayout="horizontal" spinnerMode="horizontal" [min]="0" [max]="5" [step]="0.1" mode="decimal" suffix=" px" [maxFractionDigits]="2" [inputStyle]="{ 'max-width': '4.5rem', height: '2rem' }">
+                            <p-inputnumber [showButtons]="true" formControlName="borderWidth" inputId="borderWidth" buttonLayout="horizontal" spinnerMode="horizontal" [min]="0" [max]="5" [step]="1" mode="decimal" suffix=" px" [maxFractionDigits]="0" [inputStyle]="{ 'max-width': '4.5rem', height: '2rem' }">
                                 <ng-template #incrementbuttonicon>
                                     <span class="pi pi-plus"></span>
                                 </ng-template>
@@ -288,6 +289,8 @@
     [executeService]="serviceCall"
     dialogTitle="Estereograma generado"
     [fileType]="finalStepGroup.value.outputFormat"
+    [filename]="finalStepGroup.value.outputFilename"
+    [isFilenameGiven] = "false"
     width="80vw"
     height="80vh"
     (resultGenerated)="serviceCall = null">

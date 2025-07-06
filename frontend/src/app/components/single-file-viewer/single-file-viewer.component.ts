@@ -13,12 +13,18 @@ import { PickableFile, ResultFileType } from '../../api/types';
 export class SingleFileViewerComponent implements OnInit{
   @Input() file!: PickableFile;
   @Input() fileType: ResultFileType = ResultFileType.PNG;
+  @Input() inputFilename?: string;
+  @Input() isFilenameGiven : boolean = false;
   filename: string = 'imagen';
   isVideo: boolean = false;
 
   ngOnInit() {
     if (this.file) {
       this.isVideo = this.fileType === ResultFileType.MP4;
+    }
+    if (this.inputFilename) {
+      console.log("Inputfilename: ", this.inputFilename)
+      this.filename = this.inputFilename;
     }
   }
 

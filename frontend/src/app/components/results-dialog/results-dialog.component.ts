@@ -19,6 +19,8 @@ export class ResultsDialogComponent {
   @Input() dialogTitle: string = 'Resultado';
   @Input() width: string = '80vw';
   @Input() height: string = '80vh';
+  @Input() filename: string = 'archivo';
+  @Input() isFilenameGiven: boolean = false;
   
   @Output() visibleChange = new EventEmitter<boolean>();
   @Output() resultGenerated = new EventEmitter<string | string[]>();

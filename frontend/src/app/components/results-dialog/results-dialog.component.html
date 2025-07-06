@@ -14,10 +14,6 @@
                 </div>
             </div>
         </div>
-        <app-file-selector-wrapper *ngIf="!loading && !errorMessage && resultBase64List.length > 0" [files]="resultBase64List" [fileType]="fileType"></app-file-selector-wrapper>
+        <app-file-selector-wrapper *ngIf="!loading && !errorMessage && resultBase64List.length > 0" [files]="resultBase64List" [fileType]="fileType" [filename]="filename" [isFilenameGiven] = "isFilenameGiven"></app-file-selector-wrapper>
     </div>
-    <!-- <ng-template pTemplate="footer">
-        <p-button label="Cancelar" severity="secondary" (onClick)="closeDialog()" />
-        <p-button label="Confirmar" styleClass="bg-gradient-to-r from-blue-500 to-emerald-500 border-none" (onClick)="confirmDialog()" />
-    </ng-template> -->
 </p-dialog>

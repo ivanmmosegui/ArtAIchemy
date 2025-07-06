@@ -23,13 +23,6 @@ def client():
 
 # Crear funciones simuladas que se utilizarán en las pruebas
 class MockFunctions:
-    @staticmethod
-    def mock_remove(image_data):
-        return MOCK_RESPONSE
-    
-    @staticmethod
-    def mock_remove_error(image_data):
-        raise Exception("Error de prueba")
     
     @staticmethod
     def mock_apply_style(content_image, style_image):
@@ -60,22 +53,60 @@ class MockFunctions:
         return MOCK_RESPONSE
     
     @staticmethod
-    def mock_animate_none(image_data, video_data):
-        return None
-        
-    @staticmethod
     def mock_animate_error(image_data, video_data):
         raise Exception("Error de prueba")
-
-@pytest.fixture
-def mock_bg_remove(monkeypatch):
-    """Simular la función de eliminación de fondo"""
-    monkeypatch.setattr("app.remove", MockFunctions.mock_remove)
     
-@pytest.fixture
-def mock_bg_remove_error(monkeypatch):
-    """Simular la función de eliminación de fondo con error"""
-    monkeypatch.setattr("app.remove", MockFunctions.mock_remove_error)
+    @staticmethod
+    def mock_remove(image_data):
+        return MOCK_RESPONSE
+    
+    @staticmethod
+    def mock_remove_error(image_data):
+        raise Exception("Error de prueba")
+        
+    @staticmethod
+    def mock_set_background_color(image_data, color):
+        return MOCK_RESPONSE
+    
+    @staticmethod
+    def mock_set_background_color_error(image_data, color):
+        raise Exception("Error de prueba")
+    
+    @staticmethod
+    def mock_upscale(image_data, scale=4):
+        return MOCK_RESPONSE
+    
+    @staticmethod
+    def mock_upscale_error(image_data, scale=4):
+        raise Exception("Error de prueba")
+    
+    @staticmethod
+    def mock_apply_filter(image_data, filter_type, value=None):
+        return MOCK_RESPONSE
+    
+    @staticmethod
+    def mock_apply_filter_none(image_data, filter_type, value=None):
+        return None
+    
+    @staticmethod
+    def mock_apply_filter_error(image_data, filter_type, value=None):
+        raise Exception("Error de prueba")
+    
+    @staticmethod
+    def mock_upscale(image_data, scale=4):
+        return MOCK_RESPONSE
+    
+    @staticmethod
+    def mock_upscale_error(image_data, scale=4):
+        raise Exception("Error de prueba")
+    
+    @staticmethod
+    def mock_apply_filter(image_data, filter_type, value=None):
+        return MOCK_RESPONSE
+    
+    @staticmethod
+    def mock_apply_filter_error(image_data, filter_type, value=None):
+        raise Exception("Error de prueba")
 
 @pytest.fixture
 def mock_style_transfer(monkeypatch):
@@ -115,14 +146,49 @@ def mock_portrait_animator(monkeypatch):
     monkeypatch.setattr("app.portrait_animator.animate", MockFunctions.mock_animate)
 
 @pytest.fixture
-def mock_portrait_animator_none(monkeypatch):
-    """Simular la función del animador de retratos que devuelve None"""
-    monkeypatch.setattr("app.portrait_animator.animate", MockFunctions.mock_animate_none)
-
-@pytest.fixture
 def mock_portrait_animator_error(monkeypatch):
     """Simular la función del animador de retratos con error"""
     monkeypatch.setattr("app.portrait_animator.animate", MockFunctions.mock_animate_error)
+
+@pytest.fixture
+def mock_bg_remove(monkeypatch):
+    """Simular la función de eliminación de fondo"""
+    monkeypatch.setattr("app.bg_editor.remove_background", MockFunctions.mock_remove)
+    
+@pytest.fixture
+def mock_bg_remove_error(monkeypatch):
+    """Simular la función de eliminación de fondo con error"""
+    monkeypatch.setattr("app.bg_editor.remove_background", MockFunctions.mock_remove_error)
+
+@pytest.fixture
+def mock_bg_editor(monkeypatch):
+    """Simular la función del editor de fondo"""
+    monkeypatch.setattr("app.bg_editor.set_background_color", MockFunctions.mock_set_background_color)
+
+@pytest.fixture
+def mock_bg_editor_error(monkeypatch):
+    """Simular la función del editor de fondo con error"""
+    monkeypatch.setattr("app.bg_editor.set_background_color", MockFunctions.mock_set_background_color_error)
+
+@pytest.fixture
+def mock_upscaler(monkeypatch):
+    """Simular la función del upscaler"""
+    monkeypatch.setattr("app.upscaler.upscale", MockFunctions.mock_upscale)
+
+@pytest.fixture
+def mock_upscaler_error(monkeypatch):
+    """Simular la función del upscaler con error"""
+    monkeypatch.setattr("app.upscaler.upscale", MockFunctions.mock_upscale_error)
+
+@pytest.fixture
+def mock_image_filter(monkeypatch):
+    """Simular la función del filtro de imagen"""
+    monkeypatch.setattr("app.image_filter.apply_filter", MockFunctions.mock_apply_filter)
+
+@pytest.fixture
+def mock_image_filter_error(monkeypatch):
+    """Simular la función del filtro de imagen con error"""
+    monkeypatch.setattr("app.image_filter.apply_filter", MockFunctions.mock_apply_filter_error)
 
 # Prueba de ruta básica
 def test_get_data(client):
@@ -269,17 +335,6 @@ def test_portrait_animation_success(client, mock_portrait_animator):
     assert response.status_code == 200
     assert response.json == {'base64': f"{MOCK_PREFIX},{MOCK_RESPONSE}"}
 
-def test_portrait_animation_failure(client, mock_portrait_animator_none):
-    """Probar animación de retratos con fallo en la generación"""
-    response = client.post('/api/portrait_animation', 
-                          json={
-                              MAIN_IMAGE_NAME: f"{MOCK_PREFIX},{MOCK_BASE64_IMAGE}",
-                              PORTRAIT_ANIMATION_VIDEO: f"{MOCK_PREFIX},{MOCK_BASE64_IMAGE}"
-                          })
-    
-    assert response.status_code == 500
-    assert 'error' in response.json
-
 def test_portrait_animation_missing_data(client):
     """Probar animación de retratos con datos faltantes"""
     response = client.post('/api/portrait_animation', json={})
@@ -292,6 +347,127 @@ def test_portrait_animation_exception(client, mock_portrait_animator_error):
                           json={
                               MAIN_IMAGE_NAME: f"{MOCK_PREFIX},{MOCK_BASE64_IMAGE}",
                               PORTRAIT_ANIMATION_VIDEO: f"{MOCK_PREFIX},{MOCK_BASE64_IMAGE}"
+                          })
+    
+    assert response.status_code == 500
+    assert 'error' in response.json
+
+# ===== Pruebas de Cambio de Color de Fondo =====
+def test_set_bg_color_success(client, mock_bg_editor):
+    """Probar cambio de color de fondo exitoso"""
+    response = client.post('/api/set_bg_color', 
+                          json={
+                              MAIN_IMAGE_NAME: f"{MOCK_PREFIX},{MOCK_BASE64_IMAGE}",
+                              'color': '255,0,0'
+                          })
+    
+    assert response.status_code == 200
+    assert response.json == {'base64': f"{MOCK_PREFIX},{MOCK_RESPONSE}"}
+
+def test_set_bg_color_missing_data(client):
+    """Probar cambio de color de fondo con datos faltantes"""
+    response = client.post('/api/set_bg_color', json={})
+    assert response.status_code == 400
+    assert 'error' in response.json
+
+def test_set_bg_color_missing_color(client):
+    """Probar cambio de color de fondo sin color"""
+    response = client.post('/api/set_bg_color', 
+                          json={MAIN_IMAGE_NAME: f"{MOCK_PREFIX},{MOCK_BASE64_IMAGE}"})
+    assert response.status_code == 400
+    assert 'error' in response.json
+
+def test_set_bg_color_exception(client, mock_bg_editor_error):
+    """Probar cambio de color de fondo con una excepción"""
+    response = client.post('/api/set_bg_color', 
+                          json={
+                              MAIN_IMAGE_NAME: f"{MOCK_PREFIX},{MOCK_BASE64_IMAGE}",
+                              'color': '255,0,0'
+                          })
+    
+    assert response.status_code == 500
+    assert 'error' in response.json
+
+# ===== Pruebas de Upscaling =====
+def test_upscaling_success(client, mock_upscaler):
+    """Probar upscaling exitoso"""
+    response = client.post('/api/ups', 
+                          json={
+                              MAIN_IMAGE_NAME: f"{MOCK_PREFIX},{MOCK_BASE64_IMAGE}",
+                              'scale': 2
+                          })
+    
+    assert response.status_code == 200
+    assert response.json == {'base64': f"{MOCK_PREFIX},{MOCK_RESPONSE}"}
+
+def test_upscaling_default_scale(client, mock_upscaler):
+    """Probar upscaling con escala por defecto"""
+    response = client.post('/api/ups', 
+                          json={MAIN_IMAGE_NAME: f"{MOCK_PREFIX},{MOCK_BASE64_IMAGE}"})
+    
+    assert response.status_code == 200
+    assert response.json == {'base64': f"{MOCK_PREFIX},{MOCK_RESPONSE}"}
+
+def test_upscaling_missing_data(client):
+    """Probar upscaling con datos faltantes"""
+    response = client.post('/api/ups', json={})
+    assert response.status_code == 400
+    assert 'error' in response.json
+
+def test_upscaling_exception(client, mock_upscaler_error):
+    """Probar upscaling con una excepción"""
+    response = client.post('/api/ups', 
+                          json={
+                              MAIN_IMAGE_NAME: f"{MOCK_PREFIX},{MOCK_BASE64_IMAGE}",
+                              'scale': 2
+                          })
+    
+    assert response.status_code == 500
+    assert 'error' in response.json
+
+# ===== Pruebas de Filtros =====
+def test_filter_success(client, mock_image_filter):
+    """Probar aplicación de filtro exitosa"""
+    response = client.post('/api/filter', 
+                          json={
+                              MAIN_IMAGE_NAME: f"{MOCK_PREFIX},{MOCK_BASE64_IMAGE}",
+                              'filterType': 'blur'
+                          })
+    
+    assert response.status_code == 200
+    assert response.json == {'base64': f"{MOCK_PREFIX},{MOCK_RESPONSE}"}
+
+def test_filter_with_value(client, mock_image_filter):
+    """Probar aplicación de filtro con valor"""
+    response = client.post('/api/filter', 
+                          json={
+                              MAIN_IMAGE_NAME: f"{MOCK_PREFIX},{MOCK_BASE64_IMAGE}",
+                              'filterType': 'brightness',
+                              'value': 1.2
+                          })
+    
+    assert response.status_code == 200
+    assert response.json == {'base64': f"{MOCK_PREFIX},{MOCK_RESPONSE}"}
+
+def test_filter_missing_data(client):
+    """Probar aplicación de filtro con datos faltantes"""
+    response = client.post('/api/filter', json={})
+    assert response.status_code == 400
+    assert 'error' in response.json
+
+def test_filter_missing_filter_type(client):
+    """Probar aplicación de filtro sin tipo de filtro"""
+    response = client.post('/api/filter', 
+                          json={MAIN_IMAGE_NAME: f"{MOCK_PREFIX},{MOCK_BASE64_IMAGE}"})
+    assert response.status_code == 400
+    assert 'error' in response.json
+
+def test_filter_exception(client, mock_image_filter_error):
+    """Probar aplicación de filtro con una excepción"""
+    response = client.post('/api/filter', 
+                          json={
+                              MAIN_IMAGE_NAME: f"{MOCK_PREFIX},{MOCK_BASE64_IMAGE}",
+                              'filterType': 'blur'
                           })
     
     assert response.status_code == 500

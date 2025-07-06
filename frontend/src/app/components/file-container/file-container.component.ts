@@ -5,11 +5,13 @@ import { CommonModule } from '@angular/common';
 import { finalize, Observable } from 'rxjs';
 import { Image } from '../../models/image.model';
 import { ButtonModule } from 'primeng/button';
+import { MessageService } from 'primeng/api';
 
 @Component({
   selector: 'app-file-container',
   standalone: true,
   imports: [CommonModule, UploadComponent, ProgressSpinnerModule, ButtonModule],
+  providers: [MessageService],
   templateUrl: './file-container.component.html',
   styleUrl: './file-container.component.scss'
 })
@@ -22,7 +24,8 @@ export class FileContainerComponent {
   currentBase64: string = '';
   loading: boolean = false;
 
-  constructor(private cdr: ChangeDetectorRef) {}
+  constructor(private cdr: ChangeDetectorRef, private messageService: MessageService) {}
+
   loadImage(imageBase64: string) {
     this.currentBase64 = imageBase64;
     this.onImageLoaded.emit(imageBase64);
@@ -32,6 +35,7 @@ export class FileContainerComponent {
   getImage(): string {
     return this.currentBase64; 
   }
+
   clearFile() {
     this.currentBase64 = '';
     this.onImageCleared.emit();
@@ -52,8 +56,8 @@ export class FileContainerComponent {
         next: (response) => {
           this.currentBase64 = response.base64; // Assuming the backend returns a base64 string
         },
-        error: (err) => {
-          console.error('Error loading image:', err);
+        error: (err) => { 
+          this.messageService.add({severity: 'error', summary: 'Error en el procesamiento', detail: `Por favor, inténtelo de nuevo más tarde'}`})
         }
       });
   }

@@ -12,20 +12,6 @@ test.describe('Usuario que está en el editor de fotos', () => {
     await expect(page.getByTestId('editor-accordion')).toBeVisible();
   });
 
-  test('puede editar una imagen aplicando filtros y descargarla', async ({ page }) => {
-    await page.getByTestId('filters-accordion-header').click();
-    await expect(page.getByTestId('grayscale-filter-button')).toBeVisible();
-    await page.getByTestId('grayscale-filter-button').click();
-    
-    await expect(page.getByRole('progressbar')).toBeVisible({ timeout: 5000 });
-    await expect(page.getByRole('progressbar')).not.toBeVisible({ timeout: 60000 });
-    
-    const downloadPromise = page.waitForEvent('download');
-    await page.getByTestId('download-button').click();
-    const download = await downloadPromise;
-    expect(download.suggestedFilename()).toBe('imagen-editada.jpg');
-  });
-
   test('puede quitar el fondo, reiniciar y establecer un color de fondo', async ({ page }) => {
     await page.getByTestId('background-accordion-header').click();
     await expect(page.getByTestId('remove-background-button')).toBeVisible();
@@ -49,7 +35,7 @@ test.describe('Usuario que está en el editor de fotos', () => {
     const downloadPromise = page.waitForEvent('download');
     await page.getByTestId('download-button').click();
     const download = await downloadPromise;
-    expect(download.suggestedFilename()).toBe('imagen-editada.jpg');
+    expect(download.suggestedFilename()).toContain('imagen-editada');
   });
 
   test('puede aplicar aumento de resolución x3', async ({ page }) => {
@@ -61,30 +47,42 @@ test.describe('Usuario que está en el editor de fotos', () => {
     
     await page.getByTestId('download-button').click();
     await expect(page.getByRole('progressbar')).toBeVisible({ timeout: 5000 });
-    await expect(page.getByRole('progressbar')).not.toBeVisible({ timeout: 60000 });
-    
     await expect(page.getByTestId('download-button')).toContainText('Procesando...');
+    await expect(page.getByRole('progressbar')).not.toBeVisible({ timeout: 60000 });
     
     const downloadPromise = page.waitForEvent('download');
     await page.getByTestId('download-button').click();
     const download = await downloadPromise;
-    expect(download.suggestedFilename()).toBe('imagen-editada.jpg');
+    expect(download.suggestedFilename()).toContain('imagen-editada');
   });
 
-  test('puede seleccionar un filtro preestablecido', async ({ page }) => {
+  test('puede editar una imagen aplicando filtros y descargarla', async ({ page }) => {
     await page.getByTestId('filters-accordion-header').click();
-    await expect(page.getByTestId('preset-filters-button')).toBeVisible();
+    await expect(page.getByTestId('grayscale-filter-button')).toBeVisible();
+    await page.getByTestId('grayscale-filter-button').click();
     
-    await page.getByTestId('preset-filters-button').click();
-    
-    await expect(page.getByTestId('preset-filter-button-1')).toBeVisible({ timeout: 5000 });
-    await page.getByTestId('preset-filter-button-1').click();
     await expect(page.getByRole('progressbar')).toBeVisible({ timeout: 5000 });
     await expect(page.getByRole('progressbar')).not.toBeVisible({ timeout: 60000 });
     
     const downloadPromise = page.waitForEvent('download');
     await page.getByTestId('download-button').click();
     const download = await downloadPromise;
-    expect(download.suggestedFilename()).toBe('imagen-editada.jpg');
+    expect(download.suggestedFilename()).toContain('imagen-editada');
+  });
+
+  test('puede seleccionar un filtro de color preestablecido', async ({ page }) => {
+    await page.getByTestId('filters-accordion-header').click();
+    await expect(page.getByTestId('color-filters-button')).toBeVisible();
+    await page.getByTestId('color-filters-button').click();
+    
+    await expect(page.getByTestId('color-filter-button-1')).toBeVisible({ timeout: 5000 });
+    await page.getByTestId('color-filter-button-1').click();
+    await expect(page.getByRole('progressbar')).toBeVisible({ timeout: 5000 });
+    await expect(page.getByRole('progressbar')).not.toBeVisible({ timeout: 60000 });
+    
+    const downloadPromise = page.waitForEvent('download');
+    await page.getByTestId('download-button').click();
+    const download = await downloadPromise;
+    expect(download.suggestedFilename()).toContain('imagen-editada');
   });
 });

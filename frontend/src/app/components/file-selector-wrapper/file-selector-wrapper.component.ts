@@ -14,7 +14,9 @@ export class FileSelectorWrapperComponent implements OnChanges {
   
   @Input() files: string[] = [];
   @Input() fileType: ResultFileType = ResultFileType.PNG;
-  mappedFiles: PickableFile[] = []; // Adjust type as needed
+  @Input() filename = "";
+  @Input() isFilenameGiven: boolean = false;
+  mappedFiles: PickableFile[] = [];
 
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['files'] && changes['files'].currentValue) {

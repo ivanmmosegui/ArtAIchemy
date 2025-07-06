@@ -4,16 +4,45 @@
     height: 100%;
 }
 
-img {
+img, video {
     max-width: 100%;
     max-height: 100%;
     object-fit: contain;
+    
+    // Mobile devices (up to 640px)
+    @media (max-width: 640px) {
+        max-width: 90vw;
+        max-height: 30vh;
+    }
+    
+    // Tablets (641px to 768px)
+    @media (min-width: 641px) and (max-width: 768px) {
+        max-width: 80vw;
+        max-height: 40vh;
+    }
+    
+    // Small desktops (769px to 1024px)
+    @media (min-width: 769px) and (max-width: 1024px) {
+        max-width: 70vw;
+        max-height: 50vh;
+    }
+    
+    // Large desktops (1025px and up)
+    @media (min-width: 1025px) {
+        max-width: 60vw;
+        max-height: 60vh;
+    }
 }
 
-video {
-    max-width: 100%;
+.wide-image-center {
+    // For wide images that need vertical centering while keeping absolute positioning
+    top: 50%;
+    transform: translateY(-50%);
+    left: 0;
+    right: 0;
+    width: 100%;
+    height: auto;
     max-height: 100%;
-    object-fit: contain;
 }
 
 #progress-overlay {

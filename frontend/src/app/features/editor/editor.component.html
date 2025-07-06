@@ -1,5 +1,5 @@
 <div id="workspace" data-testid="workspace" class="absolute inset-0 flex justify-center p-4 md:p-0">
-  <div class="flex flex-col md:flex-row max-w-7xl w-full shadow-2xl rounded-2xl overflow-hidden bg-white">
+  <div class="flex flex-col md:flex-row w-full shadow-2xl rounded-2xl overflow-hidden bg-white">
     <!-- Image Container -->
     <div class="flex-1 bg-gray-50 flex items-center justify-center rounded-t-2xl md:rounded-l-2xl md:rounded-tr-none p-2 h-full md:min-h-0">
       <div class="w-[95%] h-[95%]">
@@ -28,7 +28,7 @@
           <p-accordion-panel value="background" data-testid="background-accordion-panel">
             <p-accordion-header data-testid="background-accordion-header">
               <i class="pi pi-image mr-2 text-white"></i>
-              Editar fondo
+              <span class="text-white">Editar fondo</span>
             </p-accordion-header>
             <p-accordion-content>
               <button 
@@ -37,7 +37,7 @@
                 class="menu-btn" 
                 (click)="imageContainer.updateImage(removeBackground)">
                 <i class="pi pi-trash mr-3 text-white"></i>
-                Quitar fondo
+                <span class="text-white">Quitar fondo</span>
               </button>
               <button 
                 id="change-background-color-button"
@@ -68,10 +68,11 @@
                   <label for="upscaling-checkbox" class="ml-2 text-white">Activar aumento de resolución</label>
                 </div>
                 <div [class.opacity-50]="!upscalingEnabled">
-                  <label class="block text-white text-sm mb-2">Factor de escala:</label>
+                  <span id="scale-selector-label" class="block text-white text-sm mb-2">Factor de escala:</span>
                   <p-selectButton 
                     id="scale-selector"
                     data-testid="scale-selector"
+                    aria-labelledby="scale-selector-label"
                     [(ngModel)]="selectedScale" 
                     [options]="scaleOptions" 
                     optionLabel="label" 
@@ -115,12 +116,12 @@
                   Escala de grises
                 </button>
                 <button 
-                  id="preset-filters-button"
-                  data-testid="preset-filters-button"
+                  id="color-filters-button"
+                  data-testid="color-filters-button"
                   class="menu-btn" 
                   (click)="presetsPopover.toggle($event)">
                   <i class="pi pi-palette mr-3 text-white"></i>
-                  Filtros preestablecidos
+                  Filtros de color
                 </button>
                 <button 
                   id="invert-filter-button"
@@ -146,7 +147,7 @@
           [disabled]="!hasOriginalImage()"
           (click)="resetToOriginal()">
           <i class="pi pi-undo mr-2"></i>
-          <span>Restaurar</span>
+          <span>Reiniciar</span>
         </button>
         
         <!-- Download Button -->
@@ -172,7 +173,7 @@
         class="absolute inset-0 px-4 bg-gradient-to-b from-[#1A6EF4] to-[#1557D6] bg-opacity-95 backdrop-blur-sm flex flex-col justify-center items-center text-white z-10" 
         *ngIf="!imageContainer.currentBase64">
         <i class="pi pi-cloud-upload text-4xl mb-4"></i>
-        <p class="text-xl font-bold text-center mb-2">Sube una imagen para comenzar</p>
+        <h2 class="text-xl font-bold text-center mb-2">Sube una imagen para comenzar</h2>
         <p class="text-sm text-center opacity-80">Las herramientas de edición aparecerán aquí</p>
       </div>
     </div>
@@ -205,14 +206,14 @@
     </div>
   </p-popover>
 
-  <p-popover #presetsPopover id="presets-popover" data-testid="presets-popover">
+  <p-popover #presetsPopover id="color-filters-popover" data-testid="color-filters-popover">
     <div class="p-3">
       <h4 class="mb-2 text-sm font-medium text-gray-700">Filtros Preestablecidos:</h4>
       <div class="grid grid-cols-4 gap-2">
         <button 
           *ngFor="let filter of presetFilters; let i = index" 
-          [id]="'preset-filter-button-' + (i + 1)"
-          [attr.data-testid]="'preset-filter-button-' + (i + 1)"
+          [id]="'color-filter-button-' + (i + 1)"
+          [attr.data-testid]="'color-filter-button-' + (i + 1)"
           class="w-8 h-8 rounded border hover:scale-105"
           [style.background]="'linear-gradient(135deg, ' + filter.darkColor + ' 0%, ' + filter.lightColor + ' 100%)'"
           [title]="filter.name + ' - ' + filter.description"

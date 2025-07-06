@@ -44,24 +44,24 @@ class StyleTransfer:
         """Mock style transfer using dummy NST result"""
         return _load_dummy_asset_base64('test_nst.jpg')
 
-class ImageUpscaler:
-    def upscale(self, *args, **kwargs):
-        """Mock image upscaling using dummy upscaled result"""
-        return _load_dummy_asset_base64('test_anaglyph.png')
-
 class PortraitAnimator:
     def animate(self, *args, **kwargs):
         """Mock portrait animation using dummy video"""
         return _load_dummy_asset_base64('test_portrait.mp4')
+
+class ImageUpscaler:
+    def upscale(self, *args, **kwargs):
+        """Mock image upscaling using dummy upscaled result"""
+        return _load_dummy_asset_base64('test_nst.jpg')
 
 class BackgroundEditor:
     """Mock background editor for testing."""
     
     def remove_background(self, image_data):
         """Mock background removal function."""
-        return _load_dummy_asset_base64('test_anaglyph.png')
+        return _load_dummy_asset_base64('test_nst.jpg')
     
     def set_background_color(self, image_data, color='255,255,255'):
         """Mock background color change function."""
         logger.info(f"Mock: Setting background color to {color}")
-        return _load_dummy_asset_base64('test_anaglyph.png')
+        return _load_dummy_asset_base64('test_nst.jpg')
