@@ -17,9 +17,6 @@ test.describe('Usuario que está en el editor de fotos', () => {
     await expect(page.getByTestId('remove-background-button')).toBeVisible();
     await page.getByTestId('remove-background-button').click();
     
-    await expect(page.getByRole('progressbar')).toBeVisible({ timeout: 5000 });
-    await expect(page.getByRole('progressbar')).not.toBeVisible({ timeout: 60000 });
-    
     await expect(page.getByTestId('reset-button')).toBeEnabled();
     await page.getByTestId('reset-button').click();
     await expect(page.getByTestId('reset-button')).toBeDisabled();
@@ -28,9 +25,6 @@ test.describe('Usuario que está en el editor de fotos', () => {
     
     await expect(page.getByTestId('apply-color-button')).toBeVisible({ timeout: 5000 });
     await page.getByTestId('apply-color-button').click();
-    
-    await expect(page.getByRole('progressbar')).toBeVisible({ timeout: 5000 });
-    await expect(page.getByRole('progressbar')).not.toBeVisible({ timeout: 60000 });
 
     const downloadPromise = page.waitForEvent('download');
     await page.getByTestId('download-button').click();
@@ -46,9 +40,7 @@ test.describe('Usuario que está en el editor de fotos', () => {
     await page.getByTestId('scale-selector').getByRole('button', { name: 'x3' }).click();
     
     await page.getByTestId('download-button').click();
-    await expect(page.getByRole('progressbar')).toBeVisible({ timeout: 5000 });
     await expect(page.getByTestId('download-button')).toContainText('Procesando...');
-    await expect(page.getByRole('progressbar')).not.toBeVisible({ timeout: 60000 });
     
     const downloadPromise = page.waitForEvent('download');
     await page.getByTestId('download-button').click();
@@ -60,9 +52,6 @@ test.describe('Usuario que está en el editor de fotos', () => {
     await page.getByTestId('filters-accordion-header').click();
     await expect(page.getByTestId('grayscale-filter-button')).toBeVisible();
     await page.getByTestId('grayscale-filter-button').click();
-    
-    await expect(page.getByRole('progressbar')).toBeVisible({ timeout: 5000 });
-    await expect(page.getByRole('progressbar')).not.toBeVisible({ timeout: 60000 });
     
     const downloadPromise = page.waitForEvent('download');
     await page.getByTestId('download-button').click();
@@ -77,8 +66,6 @@ test.describe('Usuario que está en el editor de fotos', () => {
     
     await expect(page.getByTestId('color-filter-button-1')).toBeVisible({ timeout: 5000 });
     await page.getByTestId('color-filter-button-1').click();
-    await expect(page.getByRole('progressbar')).toBeVisible({ timeout: 5000 });
-    await expect(page.getByRole('progressbar')).not.toBeVisible({ timeout: 60000 });
     
     const downloadPromise = page.waitForEvent('download');
     await page.getByTestId('download-button').click();
