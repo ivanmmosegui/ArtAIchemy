@@ -59,15 +59,15 @@ describe('SidebarComponent', () => {
   it('debería renderizar los enlaces de la sección Favoritos correctamente', () => {
     const favoritesSection = spectator.queryAll('section')[0];
     const links = favoritesSection.querySelectorAll('app-sidebar-link');
-    expect(links.length).toBe(3);
+    expect(links.length).toBe(2);
 
     const homeLink = links[0];
     expect(homeLink.getAttribute('routerLink')).toBe('/home');
     expect(homeLink.getAttribute('label')).toBe('Página Principal');
 
     const aboutLink = links[1];
-    expect(aboutLink.getAttribute('routerLink')).toBe('/about');
-    expect(aboutLink.getAttribute('label')).toBe('About');
+    expect(aboutLink.getAttribute('routerLink')).toBe('/workspace/editor');
+    expect(aboutLink.getAttribute('label')).toBe('Editor de fotos');
   });
 
   it('debería renderizar los enlaces de la sección Operaciones con IA correctamente', () => {
