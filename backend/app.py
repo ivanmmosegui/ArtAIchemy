@@ -351,13 +351,13 @@ def load_images_from_folder(folder):
             images[filename] = base64.b64encode(open(os.path.join(folder, filename), "rb").read()).decode('utf-8')
     return images
 
-if __name__ == '__main__':
-    # Usar variable de entorno PORT, por defecto 5000
-    port = int(os.environ.get('PORT', 5000))
-    if not TESTING:
-        threading.Thread(target=load_models_async, daemon=True).start()
-    app.run(debug=False, port=port)
-    # Producción
-    app.run(host='0.0.0.0', port=int(os.environ.get('PORT', 5000)), debug=False)
-    # Pruebas: 
-    main("stereoscopy")
+# if __name__ == '__main__':
+#     # Usar variable de entorno PORT, por defecto 5000
+#     port = int(os.environ.get('PORT', 5000))
+#     if not TESTING:
+#         threading.Thread(target=load_models_async, daemon=True).start()
+#     app.run(debug=False, port=port)
+#     # Producción
+#     app.run(host='0.0.0.0', port=int(os.environ.get('PORT', 5000)), debug=False)
+#     # Pruebas: 
+#     main("stereoscopy")

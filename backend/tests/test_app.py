@@ -2,7 +2,7 @@ import pytest
 import sys
 import os
 
-# Asegurar que la variable de entorno TESTING esté establecida como true antes de importar app
+# Make sure TESTING environment variable is set to true before importing app
 if os.environ.get('TESTING', 'False').lower() != 'true':
     os.environ['TESTING'] = 'true'
 
@@ -195,7 +195,7 @@ def test_get_data(client):
     """Probar el endpoint básico de la API de datos"""
     response = client.get('/api/data')
     assert response.status_code == 200
-    assert response.json == {'message': 'Hello from Python backend!'}
+    assert response.json == {'message': 'Hola desde el backend de Python!'}
 
 # ===== Pruebas de Eliminación de Fondo =====
 def test_bg_remove_success(client, mock_bg_remove):
