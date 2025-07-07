@@ -73,10 +73,10 @@ describe('EditorComponent', () => {
       expect(accordion).toBeTruthy();
     });
 
-    it('debería renderizar el botón de restaurar', () => {
+    it('debería renderizar el botón de reiniciar', () => {
       const resetButton = spectator.query('#reset-button');
       expect(resetButton).toBeTruthy();
-      expect(resetButton).toContainText('Restaurar');
+      expect(resetButton).toContainText('Reiniciar');
     });
 
     it('debería renderizar el botón de descargar', () => {
