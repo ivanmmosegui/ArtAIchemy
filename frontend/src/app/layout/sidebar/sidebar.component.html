@@ -14,18 +14,10 @@
                             icon="pi pi-home"
                             label="Página Principal"
                         ></app-sidebar-link>
-                    </li>
-                    <li>
-                        <app-sidebar-link
-                            routerLink="/about"
-                            icon="pi pi-info-circle"
-                            label="About"
-                        ></app-sidebar-link>
-                    </li>
-                    <li>
+                    </li>                    <li>
                         <app-sidebar-link
                             routerLink="/workspace/editor"
-                            icon="pi pi-image"
+                            icon="pi pi-palette"
                             label="Editor de fotos"
                             (click)="fireLinkClicked()"
                         ></app-sidebar-link>
@@ -36,11 +28,10 @@
                 <!-- Operaciones Section -->
             <section>
                 <h3 class="nav-section-title">Operaciones con IA</h3>
-                <ul>
-                    <li>
+                <ul>                    <li>
                         <app-sidebar-link
                             routerLink="/workspace/stickers"
-                            icon="pi pi-image"
+                            icon="pi pi-star"
                             label="Stickers"
                             (click)="fireLinkClicked()"
                         ></app-sidebar-link>
@@ -64,7 +55,7 @@
                     <li>
                         <app-sidebar-link
                             routerLink="/workspace/nst"
-                            icon="pi pi-image"
+                            icon="pi pi-sparkles"
                             label="NST"
                             (click)="fireLinkClicked()"
                         ></app-sidebar-link>
@@ -73,9 +64,16 @@
             </section>
         </nav>
     </main>
-    <footer class="flex-grow-0 flex-shrink-0 basis-1/8 border-t border-white/20 p-4 text-sm opacity-80">
-        <p class="font-semibold">HP-SCDS</p>
-        <p>Universidad de Oviedo</p>
+    <footer class="border-t border-white/20">
+        <app-sidebar-link
+            routerLink="/about"
+            icon="pi pi-info-circle"
+            label="Acerca de"
+        ></app-sidebar-link>
+        <div class="flex-grow-0 flex-shrink-0 basis-1/8 p-4 text-sm opacity-80">
+            <p class="font-semibold">HP-SCDS</p>
+            <p>Universidad de Oviedo</p>
+        </div>
     </footer>
 </aside>
 <!-- <p-menu class="flex h-full" [model]="items">
