@@ -45,13 +45,40 @@ class ArtAlchemyUser(HttpUser):
         
         return images
     
-    # @task()
-    # def bg_remove_test(self):
-    #     """Test background removal with actual test image."""
-    #     payload = {
-    #         "mainImage": self.test_images['main_image']
-    #     }
-    #     self.client.post("/api/bg_remove", json=payload)
+    @task()
+    def bg_remove_test(self):
+        """Test background removal with actual test image."""
+        payload = {
+            "mainImage": self.test_images['portrait_image']
+        }
+        self.client.post("/api/bg_remove", json=payload)
+
+    @task()
+    def set_bg_color_test(self):
+        """Test background edit with actual test image."""
+        payload = {
+            "mainImage": self.test_images['portrait_image'],
+            "color": "255,0,0"
+        }
+        self.client.post("/api/set_bg_color", json=payload)
+
+    @task()
+    def upscaling_test(self):
+        """Test upscaling with actual test image."""
+        payload = {
+            "mainImage": self.test_images['portrait_image'],
+            "scale": 4
+        }
+        self.client.post("/api/ups", json=payload)
+
+    @task()
+    def edit_filter_test(self):
+        """Test image filter edition with actual test image."""
+        payload = {
+            "mainImage": self.test_images['portrait_image'],
+            "filterType": "grayscale"
+        }
+        self.client.post("/api/filter", json=payload)
     
     @task()
     def nst_test(self):

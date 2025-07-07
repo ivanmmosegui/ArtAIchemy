@@ -1,162 +1,157 @@
 stages:
-  # - test
-  # - e2e
+  - test
+  - e2e
   - build
   - deploy
 
 variables:
   PYTHON_VERSION: "3.11"
   NODE_VERSION: "20"
-  # Docker
-  DOCKER_DRIVER: overlay2
-  DOCKER_TLS_CERTDIR: ""
 
 # Backend Jobs
-# backend-test:
-#   stage: test
-#   image: python:${PYTHON_VERSION}
-#   before_script:
-#     - pip install -r backend/requirements-test.txt
-#   script:
-#     - cd backend
-#     - pytest --cov=. tests/
-#   coverage: '/TOTAL.+?(\d+\%)/'
-#   artifacts:
-#     paths:
-#       - backend/coverage/
-#     expire_in: 1 week
-#   only:
-#     changes:
-#       - backend/**/*
-#       - .gitlab-ci.yml
+backend-test:
+  stage: test
+  image: python:${PYTHON_VERSION}
+  before_script:
+    - pip install -r backend/requirements-test.txt
+  script:
+    - cd backend
+    - pytest --cov=. tests/
+  coverage: '/TOTAL.+?(\d+\%)/'
+  artifacts:
+    paths:
+      - backend/coverage/
+    expire_in: 1 week
+  only:
+    changes:
+      - backend/**/*
+      - .gitlab-ci.yml
 
 # Frontend Jobs
-# frontend-test:
-#   stage: test
-#   image: node:${NODE_VERSION}
-#   before_script:
-#     - cd frontend
-#     - npm ci --no-optional
-#   script:
-#     - npm test -- --coverage
-#   coverage: '/All files[^|]*\|[^|]*\s+([\d\.]+)/'
-#   artifacts:
-#     paths:
-#       - frontend/coverage/
-#     expire_in: 1 week
-#   only:
-#     changes:
-#       - frontend/**/*
-#       - .gitlab-ci.yml
+frontend-test:
+  stage: test
+  image: node:${NODE_VERSION}
+  before_script:
+    - cd frontend
+    - npm ci --no-optional
+  script:
+    - npm test -- --coverage
+  coverage: '/All files[^|]*\|[^|]*\s+([\d\.]+)/'
+  artifacts:
+    paths:
+      - frontend/coverage/
+    expire_in: 1 week
+  only:
+    changes:
+      - frontend/**/*
+      - .gitlab-ci.yml
 
-# test_e2e:
-#   stage: e2e
-#   image: mcr.microsoft.com/playwright:v1.52.0-jammy
-#   script:
-#     - apt-get update && apt-get install -y python3 python3-pip python3-venv
-#     - cd backend
-#     - python3 -m venv venv
-#     - source venv/bin/activate
-#     - pip install -r requirements-render.txt
-#     - cd ../frontend
-#     - npm ci
-#     - npx playwright test
-#   artifacts:
-#     when: always
-#     paths:
-#       - frontend/playwright-report/
-#     expire_in: 1 week
+test_e2e:
+  stage: e2e
+  image: mcr.microsoft.com/playwright:v1.52.0-jammy
+  script:
+    - apt-get update && apt-get install -y python3 python3-pip python3-venv
+    - cd backend
+    - python3 -m venv venv
+    - source venv/bin/activate
+    - pip install -r requirements-render.txt
+    - cd ../frontend
+    - npm ci
+    - npx playwright test
+  artifacts:
+    when: always
+    paths:
+      - frontend/playwright-report/
+    expire_in: 1 week
 
-# frontend-build:
-#   stage: build
-#   image: node:${NODE_VERSION}
-#   before_script:
-#     - cd frontend
-#     - npm ci --no-optional
-#   script:
-#     - npm run build
-#   artifacts:
-#     paths:
-#       - frontend/dist/
-#     expire_in: 1 week
+frontend-build:
+  stage: build
+  image: node:${NODE_VERSION}
+  before_script:
+    - cd frontend
+    - npm ci --no-optional
+  script:
+    - npm run build
+  artifacts:
+    paths:
+      - frontend/dist/
+    expire_in: 1 week
   # only:
-  #   - main  # Always build frontend on main branch for deployment
+  #   - main
 
-# Docker Build Jobs - Keep for the backend
-# backend-docker-build:
-#   stage: build
-#   image: docker:latest
-#   services:
-#     - docker:dind
-#   before_script:
-#     - echo "$CI_REGISTRY_PASSWORD" | docker login -u "$CI_REGISTRY_USER" --password-stdin $CI_REGISTRY
-#   script:
-#     - cd backend
-#     - docker build -t $CI_REGISTRY_IMAGE/backend:$CI_COMMIT_SHA -t $CI_REGISTRY_IMAGE/backend:latest .
-#     - docker push $CI_REGISTRY_IMAGE/backend:$CI_COMMIT_SHA
-#     - docker push $CI_REGISTRY_IMAGE/backend:latest
-#   only:
-#     - main
-#     - tags
+backend-docker-build:
+  stage: build
+  image: docker:latest
+  services:
+    - docker:dind
+  before_script:
+    - echo "$CI_REGISTRY_PASSWORD" | docker login -u "$CI_REGISTRY_USER" --password-stdin $CI_REGISTRY
+  script:
+    - cd backend
+    - docker build -t $CI_REGISTRY_IMAGE/backend:$CI_COMMIT_SHA -t $CI_REGISTRY_IMAGE/backend:latest .
+    - docker push $CI_REGISTRY_IMAGE/backend:$CI_COMMIT_SHA
+    - docker push $CI_REGISTRY_IMAGE/backend:latest
+  # only:
+  #   - main
+  #   - tags
 
-# Deploy frontend to Netlify - Using direct deploy approach
-# deploy-frontend-to-netlify:
-#   stage: deploy
-#   image: node:${NODE_VERSION}
-#   dependencies:
-#     - frontend-build
-#   before_script:
-#     - npm install -g netlify-cli
-#   script:
-#     - cd frontend
-#     - mkdir -p .netlify
-#     - cp netlify_state.json .netlify/state.json
-#     - netlify deploy --dir=./dist/frontend/browser --prod --site=$NETLIFY_SITE_ID --auth=$NETLIFY_AUTH_TOKEN --json --no-build
-#   environment:
-#     name: frontend-production
-#     url: $NETLIFY_SITE_URL
+deploy-frontend-to-netlify:
+  stage: deploy
+  image: node:${NODE_VERSION}
+  dependencies:
+    - frontend-build
+  before_script:
+    - npm install -g netlify-cli
+  script:
+    - cd frontend
+    - mkdir -p .netlify
+    - cp netlify_state.json .netlify/state.json
+    - netlify deploy --dir=./dist/frontend/browser --prod --site=$NETLIFY_SITE_ID --auth=$NETLIFY_AUTH_TOKEN --json --no-build
+  environment:
+    name: frontend-production
+    url: $NETLIFY_SITE_URL
   # only:
   #   - main
 
 # Deploy backend to Render
-# deploy-backend-to-render:
-#   stage: deploy
-#   image: curlimages/curl
-#   script:
-#     - echo "🚀 Starting Render deployment process..."
-#     - |
-#       # Check if required environment variables are set
-#       if [ -z "$RENDER_DEPLOY_HOOK" ]; then
-#         echo "❌ ERROR: RENDER_DEPLOY_HOOK environment variable is not set"
-#         echo "Please configure this variable in GitLab CI/CD Settings > Variables"
-#         echo "Example: https://api.render.com/deploy/srv-xxxxxxxxxxxxxxxxx?key=xxxxxxxxxxxxxxxxx"
-#         exit 1
-#       fi
-#     - |
-#       echo "✅ RENDER_DEPLOY_HOOK is configured"
-#       echo "📡 Triggering Render deployment..."
-#       response=$(curl -s -w "%{http_code}" -X POST "$RENDER_DEPLOY_HOOK" \
-#         -H "Content-Type: application/json" \
-#         -d '{"deploy": true}' \
-#         -o /tmp/response_body)
-#       echo "📊 HTTP Response Code: $response"
+deploy-backend-to-render:
+  stage: deploy
+  image: curlimages/curl
+  script:
+    - echo "🚀 Starting Render deployment process..."
+    - |
+      # Check if required environment variables are set
+      if [ -z "$RENDER_DEPLOY_HOOK" ]; then
+        echo "❌ ERROR: RENDER_DEPLOY_HOOK environment variable is not set"
+        echo "Please configure this variable in GitLab CI/CD Settings > Variables"
+        echo "Example: https://api.render.com/deploy/srv-xxxxxxxxxxxxxxxxx?key=xxxxxxxxxxxxxxxxx"
+        exit 1
+      fi
+    - |
+      echo "✅ RENDER_DEPLOY_HOOK is configured"
+      echo "📡 Triggering Render deployment..."
+      response=$(curl -s -w "%{http_code}" -X POST "$RENDER_DEPLOY_HOOK" \
+        -H "Content-Type: application/json" \
+        -d '{"deploy": true}' \
+        -o /tmp/response_body)
+      echo "📊 HTTP Response Code: $response"
       
-#       if [ "$response" -eq 200 ] || [ "$response" -eq 201 ] || [ "$response" -eq 204 ]; then
-#         echo "✅ Render deployment triggered successfully"
-#         if [ -f /tmp/response_body ]; then
-#           echo "📄 Response body:"
-#           cat /tmp/response_body
-#         fi
-#       else
-#         echo "❌ Failed to trigger Render deployment"
-#         if [ -f /tmp/response_body ]; then
-#           echo "📄 Error response:"
-#           cat /tmp/response_body
-#         fi
-#         exit 1
-#       fi
-#   environment:
-#     name: backend-production
-#     url: $RENDER_SERVICE_URL
+      if [ "$response" -eq 200 ] || [ "$response" -eq 201 ] || [ "$response" -eq 204 ]; then
+        echo "✅ Render deployment triggered successfully"
+        if [ -f /tmp/response_body ]; then
+          echo "📄 Response body:"
+          cat /tmp/response_body
+        fi
+      else
+        echo "❌ Failed to trigger Render deployment"
+        if [ -f /tmp/response_body ]; then
+          echo "📄 Error response:"
+          cat /tmp/response_body
+        fi
+        exit 1
+      fi
+  environment:
+    name: backend-production
+    url: $RENDER_SERVICE_URL
   # only:
   #   - main

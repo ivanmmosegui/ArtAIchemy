@@ -17,7 +17,9 @@ import { mapStereoscopyFormToDto } from '../../features/stereoscopy/stereoscopy.
   providedIn: 'root'
 })
 export class ImageService {
+
   constructor(private http: HttpClient) {}
+
   getCroppedImage(image: string): Observable<FileResponse> {
     const body: BaseImageRequest = { mainImage: image };
     return this.http.post<FileResponse>(ApiRoutes.backgroundRemoval(), body);
@@ -53,11 +55,10 @@ export class ImageService {
     return this.http.post<FileResponse>(ApiRoutes.setBackgroundColor(), body);
   }
   
-  applyFilter(image: string, filterType: string, value?: number): Observable<FileResponse> {
-    const body: BaseImageRequest & { filterType: string, value?: number } = { 
+  applyFilter(image: string, filterType: string): Observable<FileResponse> {
+    const body: BaseImageRequest & { filterType: string } = { 
       mainImage: image, 
-      filterType, 
-      ...(value !== undefined && { value }) 
+      filterType
     };
     return this.http.post<FileResponse>(ApiRoutes.applyFilter(), body);
   }
