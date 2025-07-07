@@ -20,22 +20,17 @@
       </div>
     </div>
     
-    <!-- Container -->
     <div class="w-full max-w-md mx-auto flex items-center justify-center">
 
-      <!-- Outer wrapper -->
       <div class="relative rounded-xl overflow-hidden w-full max-h-[60vh] sm:h-full flex items-center justify-center">
 
-        <!-- Background + padding wrapper -->
         <div class="p-4 sm:p-6 bg-gradient-to-r from-blue-500 to-green-400 rounded-xl flex items-center justify-center">
 
-          <!-- Video -->
           <video *ngIf="content.isVideo"
                 [src]="content.imageSrc"
                 autoplay muted loop
                 class="object-contain max-w-full max-h-[20vh] md:max-h-[60vh] sm:max-h-full block" ></video>
 
-          <!-- Image -->
           <img *ngIf="!content.isVideo"
               [src]="content.imageSrc"
               [alt]="content.imageAlt"

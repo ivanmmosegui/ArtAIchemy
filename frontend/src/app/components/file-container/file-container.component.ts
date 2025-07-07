@@ -54,7 +54,7 @@ export class FileContainerComponent {
       .pipe(finalize(() => (this.loading = false)))
       .subscribe({
         next: (response) => {
-          this.currentBase64 = response.base64; // Assuming the backend returns a base64 string
+          this.currentBase64 = response.base64;
         },
         error: (err) => { 
           this.messageService.add({severity: 'error', summary: 'Error en el procesamiento', detail: `Por favor, inténtelo de nuevo más tarde'}`})

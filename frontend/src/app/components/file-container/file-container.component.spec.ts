@@ -21,7 +21,7 @@ describe('FileContainerComponent', () => {
     spectator.component.loadImage(mockImage);
   });
 
-  it('should create', () => {
+  it('deberia crearse', () => {
     expect(spectator.component).toBeTruthy();
   });
 

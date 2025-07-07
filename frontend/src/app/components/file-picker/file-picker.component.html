@@ -20,33 +20,6 @@
     [preview]="true"
     alt="Imagen generada número {{i + 1}}"
     />
-    <!-- <video
-    *ngIf="file.isVideo"
-    [src]="file.base64"
-    [title]="'Video ' + (file.name || 'desconocido')"
-    class="basis-[50%] p-8 border-b border-primary-500 rounded-t-xl"
-    controls autoplay loop
-    controlsList="nodownload"
-    ></video> -->
-
-    <!-- <div
-      *ngIf="file.selected"
-      class="absolute inset-0 bg-blue-600/60 flex items-center justify-center"
-    >
-      <svg
-        class="w-10 h-10 text-white"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        viewBox="0 0 24 24"
-      >
-        <path
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          d="M5 13l4 4L19 7"
-        />
-      </svg>
-    </div> -->
 
     <input
     [(ngModel)]="file.name"
@@ -75,10 +48,4 @@
     >
       Descargar seleccionados
     </button>
-    <!-- <button
-        class="px-4 bg-blue-600 text-white rounded-xl hover:bg-blue-700 transition-all"
-        (click)="confirmPick()"
-    >
-        Confirmar selección
-    </button> -->
 </div>  

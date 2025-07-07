@@ -4,10 +4,10 @@
             (onUploadSuccess)="loadImage($event.imageBase64)">
         </app-file-upload>
         
-        <!-- Loading overlay with centered spinner -->
         <div *ngIf="loading" class="absolute inset-0 bg-white bg-opacity-70 flex items-center justify-center z-50">
             <p-progressSpinner strokeWidth="8" fill="transparent" animationDuration=".5s" [style]="{ width: '50px', height: '50px' }" />
-        </div>        <div *ngIf="!isVideo && currentBase64" class="flex items-center justify-center w-full h-full">
+        </div>
+        <div *ngIf="!isVideo && currentBase64" class="flex items-center justify-center w-full h-full">
             <div class="relative group w-full h-full">
                 <img [src]="currentBase64" [alt]="altText" class="object-contain absolute inset-0 wide-image-center" />
                 <div (click)="clearFile()" class="absolute inset-0 group-hover:bg-red-600/60 transition-colors duration-300 flex items-center justify-center">
@@ -26,6 +26,5 @@
                 </div>
             </div>
         </div>
-        <!-- <p-image id="image" [src]="currentBase64" alt="Image" imageClass="workspace-image" [preview]="true" /> -->
     </div>
 </div>

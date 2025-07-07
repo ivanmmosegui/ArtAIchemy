@@ -21,10 +21,10 @@ export class CanvasComponent implements AfterViewChecked {
   initialized = false;
   
   @ViewChild('canvas', { static: false }) canvasRef!: ElementRef<HTMLCanvasElement>;
-  @Input() imageBase64!: string; // Imagen en base64
+  @Input() imageBase64!: string;
   isPointsMode = true;
 
-  canvas!: Canvas; // Objeto del Canvas
+  canvas!: Canvas;
   points: Circle[] = [];
   boxes: Rect[] = [];
   canvasObjects: FabricObject[] = [];
