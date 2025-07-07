@@ -1,5 +1,5 @@
 import { Component, EventEmitter, OnInit, Output } from '@angular/core';
-import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
+import {NavigationEnd, Router } from '@angular/router';
 import { filter, map } from 'rxjs/operators';
 
 @Component({

@@ -15,6 +15,10 @@ import tempfile
 logger = logging.getLogger(__name__)
 
 class StyleTransfer:
+    """
+    Clase para aplicar Transferencia de estilo neural
+    """
+    
     def __init__(self):
         logger.info("Inicializando modelo StyleTransfer...")
         # Establecer directorio caché por defecto
@@ -47,10 +51,6 @@ class StyleTransfer:
         content_image = self._load_img(content_image_base64)
         style_image = self._load_img(style_image_base64)
         
-        # Convertir a tensores
-        # content_image = self._preprocess_image(content_img)
-        # style_image = self._preprocess_image(style_img, target_size=(256, 256))
-        
         # Aplicar transferencia de estilo
         stylized_image = self.model(tf.constant(content_image), tf.constant(style_image))[0]
         
@@ -82,25 +82,11 @@ class StyleTransfer:
         img = img[tf.newaxis, :]
         return img
     
-    def _preprocess_image(self, img, target_size=None):
-        """
-        Convertir imagen a tensor adecuado para el modelo
-        """
-        if target_size:
-            img = img.resize(target_size)
-        
-        # Convertir a array numpy y normalizar
-        img_array = np.array(img) / 255.0
-        
-        # Añadir dimensión de lote
-        return img_array[np.newaxis, ...].astype(np.float32)
-    
     def _image_to_base64(self, image_array):
         """
         Convertir array numpy a cadena base64
         """
-        print("Convirtiendo imagen a base64")
-        # Remove batch dimension if it exists
+        # Eliminar dimensión extra si existe
         if len(image_array.shape) > 3:
             image_array = np.squeeze(image_array, axis=0)
         img = Image.fromarray(image_array)

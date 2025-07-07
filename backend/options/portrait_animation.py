@@ -13,6 +13,10 @@ import logging
 logger = logging.getLogger(__name__)
 
 class PortraitAnimator:
+    """
+    Clase para aplicar Transferencia de estilo neural
+    """
+
     def __init__(self):
         # Inicializar rutas y configuraciones al crear el objeto
         logger.info("Inicializando PortraitAnimator...")
@@ -177,9 +181,3 @@ class PortraitAnimator:
                 shutil.rmtree(temp_dir, ignore_errors=True)
             except Exception as e:
                 print(f"Error limpiando archivos temporales: {str(e)}")
-
-
-# Para compatibilidad hacia atrás
-def portrait_animation(portrait_base64, animation_video_base64):
-    animator = PortraitAnimator()
-    return animator.animate(portrait_base64, animation_video_base64)

@@ -8,8 +8,8 @@ import { RouterModule } from '@angular/router';
   imports: [RouterModule]
 })
 export class SidebarLinkComponent {
-  @Input() routerLink!: string; // The route to navigate to
-  @Input() routerLinkActive: string = 'bg-primary-700 text-white'; // Active state classes
-  @Input() icon!: string; // Icon class (e.g., 'pi pi-home')
-  @Input() label!: string; // Link label (e.g., 'Página Principal')
+  @Input() routerLink!: string;
+  @Input() routerLinkActive: string = 'bg-primary-700 text-white';
+  @Input() icon!: string;
+  @Input() label!: string;
 }

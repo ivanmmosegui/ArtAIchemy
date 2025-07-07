@@ -17,7 +17,8 @@ const MyPreset = definePreset(Aura, {
             900: '{blue.900}',
             950: '{blue.950}'
         }
-    },    components: {
+    },
+    components: {
         menu: {
             background: '#1A6EF4',
             colorScheme: {

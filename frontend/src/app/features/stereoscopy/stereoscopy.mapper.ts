@@ -1,4 +1,3 @@
-// stereoscopy.mapper.ts
 import { StereoscopyForm } from '../../api/types';
 
 export function mapStereoscopyFormToDto(form: StereoscopyForm): any {

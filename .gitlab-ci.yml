@@ -8,7 +8,6 @@ variables:
   PYTHON_VERSION: "3.11"
   NODE_VERSION: "20"
 
-# Backend Jobs
 backend-test:
   stage: test
   image: python:${PYTHON_VERSION}
@@ -27,7 +26,6 @@ backend-test:
       - backend/**/*
       - .gitlab-ci.yml
 
-# Frontend Jobs
 frontend-test:
   stage: test
   image: node:${NODE_VERSION}
@@ -54,7 +52,7 @@ test_e2e:
     - cd backend
     - python3 -m venv venv
     - source venv/bin/activate
-    - pip install -r requirements-render.txt
+    - pip install -r requirements-playwright.txt
     - cd ../frontend
     - npm ci
     - npx playwright test
@@ -97,39 +95,38 @@ deploy-frontend-to-netlify:
   # only:
   #   - main
 
-# Deploy backend to Render
 deploy-backend-to-render:
   stage: deploy
   image: curlimages/curl
   script:
-    - echo "🚀 Starting Render deployment process..."
+    - echo "🚀 Iniciando proceso de despliegue en Render..."
     - |
-      # Check if required environment variables are set
+      # Verificar si las variables de entorno requeridas están configuradas
       if [ -z "$RENDER_DEPLOY_HOOK" ]; then
-        echo "❌ ERROR: RENDER_DEPLOY_HOOK environment variable is not set"
-        echo "Please configure this variable in GitLab CI/CD Settings > Variables"
-        echo "Example: https://api.render.com/deploy/srv-xxxxxxxxxxxxxxxxx?key=xxxxxxxxxxxxxxxxx"
+        echo "❌ ERROR: La variable de entorno RENDER_DEPLOY_HOOK no está configurada"
+        echo "Por favor configure esta variable en GitLab CI/CD Settings > Variables"
+        echo "Ejemplo: https://api.render.com/deploy/srv-xxxxxxxxxxxxxxxxx?key=xxxxxxxxxxxxxxxxx"
         exit 1
       fi
     - |
-      echo "✅ RENDER_DEPLOY_HOOK is configured"
-      echo "📡 Triggering Render deployment..."
+      echo "✅ RENDER_DEPLOY_HOOK está configurado"
+      echo "📡 Activando despliegue en Render..."
       response=$(curl -s -w "%{http_code}" -X POST "$RENDER_DEPLOY_HOOK" \
         -H "Content-Type: application/json" \
         -d '{"deploy": true}' \
         -o /tmp/response_body)
-      echo "📊 HTTP Response Code: $response"
+      echo "📊 Código de Respuesta HTTP: $response"
       
       if [ "$response" -eq 200 ] || [ "$response" -eq 201 ] || [ "$response" -eq 204 ]; then
-        echo "✅ Render deployment triggered successfully"
+        echo "✅ Despliegue en Render activado exitosamente"
         if [ -f /tmp/response_body ]; then
-          echo "📄 Response body:"
+          echo "📄 Cuerpo de respuesta:"
           cat /tmp/response_body
         fi
       else
-        echo "❌ Failed to trigger Render deployment"
+        echo "❌ Falló la activación del despliegue en Render"
         if [ -f /tmp/response_body ]; then
-          echo "📄 Error response:"
+          echo "📄 Respuesta de error:"
           cat /tmp/response_body
         fi
         exit 1

@@ -1,5 +1,3 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-
 import { ResultsDialogComponent } from './results-dialog.component';
 import { FileSelectorWrapperComponent } from '../file-selector-wrapper/file-selector-wrapper.component';
 import { CommonModule } from '@angular/common';

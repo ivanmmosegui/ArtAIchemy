@@ -8,6 +8,10 @@ import os
 
 class ImageUpscaler:
     def __init__(self):
+        """
+        Inicializar el ImageUpscaler.
+        """
+
         print("Inicializando modelos de ImageUpscaler...")
         self.load_models()
         print("Modelos de ImageUpscaler inicializados")
@@ -16,6 +20,7 @@ class ImageUpscaler:
         """
         Carga modelos de ampliación una sola vez durante la inicialización
         """
+
         # Definir el directorio con modelos
         models_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), os.pardir, "misc"))
         
@@ -34,7 +39,7 @@ class ImageUpscaler:
     
     def upscale(self, image_base64, model_name="EDSR", scale=4):
         """
-        Amplía una imagen usando super-resolución
+        Amumentar la resolución de una imagen
         
         Args:
             image_base64: Imagen codificada en Base64
@@ -42,8 +47,9 @@ class ImageUpscaler:
             scale: Factor de escala (2, 3, o 4)
             
         Returns:
-            Imagen amplificada codificada en Base64
+            Imagen con resolución aumentada, codificada en Base64
         """
+
         # Decodificar cadena base64 a imagen
         img_data = base64.b64decode(image_base64)
         img = Image.open(BytesIO(img_data))

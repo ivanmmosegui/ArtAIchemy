@@ -1,3 +1,4 @@
+### Windows setup
 
 # conda create -n conda-artaichemy python=3.11
 # conda activate conda-artaichemy

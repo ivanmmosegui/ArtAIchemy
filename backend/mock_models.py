@@ -1,3 +1,8 @@
+"""
+Modelos Mock para ArtAlchemy.
+
+Este módulo contiene implementaciones mock de todos los modelos para pruebas.
+"""
 import os
 import base64
 import logging
@@ -5,22 +10,24 @@ import logging
 logger = logging.getLogger(__name__)
 
 def _load_dummy_asset_base64(filename):
-    """Load a dummy asset file as base64"""
+    """Cargar un archivo de asset ficticio como base64"""
     asset_path = os.path.join(os.path.dirname(__file__), 'tests', 'assets', filename)
     try:
         with open(asset_path, 'rb') as f:
             return base64.b64encode(f.read()).decode('utf-8')
     except FileNotFoundError:
-        logger.warning(f"Dummy asset {filename} not found, returning mock data")
+        logger.warning(f"Asset ficticio {filename} no encontrado, devolviendo datos mock")
         return "mock_base64_data"
 
 def remove(image_data):
-    """Mock background removal function using dummy PNG"""
+    """Función mock de eliminación de fondo usando PNG de prueba"""
     return _load_dummy_asset_base64('test_anaglyph.png')
 
 class StereoscopyGenerator:
+    """StereoscopyGenerator para pruebas."""
+    
     def generate_stereo(self, *args, **kwargs):
-        """Mock stereoscopy generation using appropriate dummy asset"""
+        """Generación mock de estereoscopía usando asset de prueba apropiado"""
         settings = args[2] if len(args) > 2 else kwargs.get('settings', {})
         file_type = settings.get('fileType', 'side-by-side')
         
@@ -32,36 +39,44 @@ class StereoscopyGenerator:
             return _load_dummy_asset_base64('test_sidebyside.jpg')
 
 class StickerGenerator:
+    """StickerGenerator para pruebas."""
+    
     def generate_stickers(self, *args, **kwargs):
-        """Mock sticker generation using dummy sticker assets"""
+        """Generación mock de stickers usando assets de stickers de prueba"""
         return [
             _load_dummy_asset_base64('test_sticker_1.png'),
             _load_dummy_asset_base64('test_sticker_2.png')
         ]
 
 class StyleTransfer:
+    """StyleTransfer mock para pruebas."""
+    
     def apply_style(self, *args, **kwargs):
-        """Mock style transfer using dummy NST result"""
+        """Transferencia de estilo mock usando resultado NST de prueba"""
         return _load_dummy_asset_base64('test_nst.jpg')
 
 class PortraitAnimator:
+    """PortraitAnimator mock para pruebas."""
+    
     def animate(self, *args, **kwargs):
-        """Mock portrait animation using dummy video"""
+        """Animación de retrato mock usando video de prueba"""
         return _load_dummy_asset_base64('test_portrait.mp4')
 
 class ImageUpscaler:
+    """ImageUpscaler mock para pruebas."""
+    
     def upscale(self, *args, **kwargs):
-        """Mock image upscaling using dummy upscaled result"""
+        """Aumento de resolución de imagen mock usando resultado de prueba"""
         return _load_dummy_asset_base64('test_nst.jpg')
 
 class BackgroundEditor:
-    """Mock background editor for testing."""
+    """BackgroundEditor mock para pruebas."""
     
     def remove_background(self, image_data):
-        """Mock background removal function."""
+        """Función mock de eliminación de fondo."""
         return _load_dummy_asset_base64('test_nst.jpg')
     
     def set_background_color(self, image_data, color='255,255,255'):
-        """Mock background color change function."""
-        logger.info(f"Mock: Setting background color to {color}")
+        """Función mock de cambio de color de fondo."""
+        logger.info(f"Mock: Estableciendo color de fondo a {color}")
         return _load_dummy_asset_base64('test_nst.jpg')

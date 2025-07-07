@@ -9,7 +9,6 @@ import { CommonModule } from '@angular/common';
   styleUrl: './welcome.component.scss'
 })
 export class WelcomeComponent {
-  // Properties for the welcome component
   welcomeTitle = '¡Es hora de crear!';
   welcomeSubtitle = 'Usa nuestras herramientas para generar, editar y transformar imágenes con inteligencia artificial.';
   instructionsTitle = 'Comenzar es muy fácil';

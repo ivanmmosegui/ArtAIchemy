@@ -1,8 +1,3 @@
-"""
-Editor de Fondo para ArtAlchemy Backend.
-
-Este módulo proporciona funcionalidad para la eliminación de fondo y modificación de color de fondo.
-"""
 import base64
 import io
 import logging
@@ -90,7 +85,7 @@ class BackgroundEditor:
             # Paso 5: Crear nueva imagen con fondo coloreado
             result = Image.new("RGBA", image.size)
             result.putdata(new_data)
-            result = result.convert("RGB")  # Remover canal alfa
+            result = result.convert("RGB")  # Eliminar canal alfa
             
             # Paso 6: Convertir de vuelta a base64
             output_buffer = io.BytesIO()
@@ -117,5 +112,5 @@ class BackgroundEditor:
             rgb_values = rgb_string.split(',')
             return tuple(int(value.strip()) for value in rgb_values)
         except (ValueError, AttributeError) as e:
-            logger.warning(f"Error parsing RGB string '{rgb_string}', using white as default: {e}")
+            logger.warning(f"Error analizando cadena RGB '{rgb_string}', usando blanco como predeterminado: {e}")
             return (255, 255, 255)  # Default to white if parsing fails

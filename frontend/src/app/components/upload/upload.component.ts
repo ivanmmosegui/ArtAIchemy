@@ -68,10 +68,6 @@ export class UploadComponent implements OnInit {
 			} 
 			else {
 				this.messageService.add({severity: 'error', summary: 'Tipo de archivo inválido', detail: `Por favor, suba ${this.isVideo ? 'un video' : 'una imagen'}`});
-				// this.onUploadError.emit({
-				// 	error: 'Invalid file type',
-				// 	message: 'Please upload an ' + (this.isVideo ? 'video' : 'image') + ' file.'
-				// });
 			}
 		}
 	}

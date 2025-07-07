@@ -1,93 +1,265 @@
-# UNIOVI-ArtAIchemy
+# ArtAlchemy 🎨✨
 
+Una aplicación web de procesamiento de imágenes con inteligencia artificial que ofrece múltiples herramientas de manipulación y edición de imágenes usando modelos de deep learning de última generación.
 
+## 🌟 Características
 
-## Getting started
+### 🖼️ Procesamiento de Imágenes
+- **Eliminación de Fondo**: Elimina automáticamente el fondo de las imágenes usando rembg
+- **Cambio de Color de Fondo**: Cambia el color de fondo a cualquier color personalizado
+- **Filtros de Imagen**: Aplica diversos filtros como desenfoque, nitidez, escala de grises, sepia, inversión y filtros de color temáticos
+- **Escalado de Imagen**: Mejora la resolución de imágenes usando modelos EDSR y ESPCN
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+### 🎭 Generación de Contenido con IA
+- **Transferencia de Estilo Neural (NST)**: Aplica el estilo artístico de una imagen a otra usando TensorFlow
+- **Generación de Stickers**: Crea stickers automáticamente usando SAM2 (Segment Anything Model 2) para segmentación inteligente
+- **Animación de Retratos**: Anima retratos usando LivePortrait para crear videos realistas
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+### 📸 Estereoscopía
+- **Side-by-Side**: Crea imágenes estereoscópicas lado a lado con múltiples modos de visualización
+- **Anaglifos**: Genera imágenes 3D con filtros de color rojo-cian
+- **GIFs Wiggle**: Produce animaciones estereoscópicas que crean efecto 3D
 
-## Add your files
+## 🏗️ Arquitectura
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/ee/gitlab-basics/add-file.html#add-a-file-using-the-command-line) or push an existing Git repository with the following command:
+### Backend (Python/Flask)
+- **Framework**: Flask con CORS habilitado
+- **Modelos de IA**: 
+  - SAM2 para segmentación
+  - LivePortrait para animación
+  - TensorFlow para NST
+  - OpenCV para procesamiento de imágenes
+- **Gestión de Assets**: Codificación/decodificación Base64 para transferencia de imágenes
+- **Modo de Pruebas**: Implementaciones mock para desarrollo y testing
 
+### Frontend (Angular)
+- **Framework**: Angular con TypeScript
+- **Estilos**: Tailwind CSS
+- **Testing**: Playwright para pruebas E2E
+- **Build**: Optimizado para producción
+
+## 🚀 Instalación y Configuración
+
+### Prerrequisitos
+- Python 3.11+
+- Node.js 20+
+- Git
+
+### Configuración del Backend
+
+```bash
+cd backend
+
+# Crear entorno virtual
+python -m venv venv
+
+# Activar entorno virtual
+# En Windows:
+venv\Scripts\activate
+# En Linux/Mac:
+source venv/bin/activate
+
+# Instalar dependencias
+pip install -r requirements.txt
+
+# Configurar modelos (opcional para desarrollo)
+bash setup.sh
+
+# Ejecutar en modo desarrollo
+python app.py
 ```
-cd existing_repo
-git remote add origin https://gitlab.com/HP-SCDS/Observatorio/2024-2025/artaichemy/uniovi-artaichemy.git
-git branch -M main
-git push -uf origin main
+
+### Configuración del Frontend
+
+```bash
+cd frontend
+
+# Instalar dependencias
+npm install
+
+# Ejecutar en modo desarrollo
+npm start
+
+# Construir para producción
+npm run build
 ```
 
-## Integrate with your tools
+## 🔧 Configuración de Entorno
 
-- [ ] [Set up project integrations](https://gitlab.com/HP-SCDS/Observatorio/2024-2025/artaichemy/uniovi-artaichemy/-/settings/integrations)
+### Variables de Entorno
 
-## Collaborate with your team
+```bash
+# Backend
+TESTING=false          # Habilitar modo de pruebas
+PORT=5000             # Puerto del servidor
+REFDIR=/path/to/root  # Directorio de referencia para modelos
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/ee/user/project/merge_requests/merge_when_pipeline_succeeds.html)
+# Para despliegue
+RENDER_DEPLOY_HOOK=your_render_hook_url
+NETLIFY_SITE_ID=your_netlify_site_id
+NETLIFY_AUTH_TOKEN=your_netlify_token
+```
 
-## Test and Deploy
+## 🧪 Testing
 
-Use the built-in continuous integration in GitLab.
+### Backend
+```bash
+cd backend
+pytest --cov=. tests/
+```
 
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/index.html)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+### Frontend
+```bash
+cd frontend
+npm test
+```
 
-***
+### Pruebas E2E
+```bash
+cd frontend
+npx playwright test
+```
 
-# Editing this README
+### Pruebas de Carga
+```bash
+cd backend
+# Instalar Locust
+pip install locust
+# Ejecutar pruebas de carga
+locust -f tests/locustfile.py
+```
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+## 📦 Despliegue
 
-## Suggestions for a good README
+### Producción
+- **Backend**: Desplegado en Render con configuración automática
+- **Frontend**: Desplegado en Netlify con CI/CD
+- **CI/CD**: GitLab CI/CD con pipelines automatizados
+```
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+## 🛠️ Desarrollo
 
-## Name
-Choose a self-explaining name for your project.
+### Estructura del Proyecto
+```
+├── backend/                 # API Flask
+│   ├── options/            # Módulos de procesamiento
+│   │   ├── bg_editor.py    # Edición de fondo
+│   │   ├── filters.py      # Filtros de imagen
+│   │   ├── nst.py          # Transferencia de estilo
+│   │   ├── stickers.py     # Generación de stickers
+│   │   ├── stereo.py       # Estereoscopía
+│   │   └── upscaling.py    # Escalado de imagen
+│   ├── tests/              # Pruebas unitarias y E2E
+│   └── app.py              # Aplicación principal
+├── frontend/               # Aplicación Angular
+│   ├── src/                # Código fuente
+│   ├── e2e/                # Pruebas E2E
+│   └── public/             # Assets estáticos
+└── .gitlab-ci.yml          # Configuración CI/CD
+```
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+### APIs Disponibles
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+#### Endpoints Principales
+- `POST /api/bg_remove` - Eliminar fondo
+- `POST /api/set_bg_color` - Cambiar color de fondo
+- `POST /api/filter` - Aplicar filtros
+- `POST /api/ups` - Escalar imagen
+- `POST /api/nst` - Transferencia de estilo neural
+- `POST /api/stickers` - Generar stickers
+- `POST /api/stereoscopy` - Crear estereoscopía
+- `POST /api/portrait_animation` - Animar retrato
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+#### Endpoints de Estado
+- `GET /` - Verificación de salud
+- `GET /health` - Estado detallado del servicio
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+## 🤝 Contribución
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+1. Fork el proyecto
+2. Crea una rama para tu feature (`git checkout -b feature/nueva-caracteristica`)
+3. Commit tus cambios (`git commit -am 'Agregar nueva característica'`)
+4. Push a la rama (`git push origin feature/nueva-caracteristica`)
+5. Abre un Pull Request
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+### Guías de Desarrollo
+- Usa TypeScript para el frontend
+- Sigue PEP 8 para el código Python
+- Escribe pruebas para nuevas características
+- Documenta las funciones en español
+- Mantén los commits descriptivos
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+## 📋 Dependencias Principales
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+### Backend
+- Flask - Framework web
+- SAM2 - Segmentación de imágenes
+- LivePortrait - Animación de retratos
+- TensorFlow - Machine learning
+- OpenCV - Procesamiento de imágenes
+- Pillow - Manipulación de imágenes
+- rembg - Eliminación de fondo
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+### Frontend
+- Angular - Framework frontend
+- TypeScript - Lenguaje principal
+- Tailwind CSS - Framework CSS
+- Playwright - Testing E2E
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+## 🐛 Solución de Problemas
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+### Problemas Comunes
 
-## License
-For open source projects, say how it is licensed.
+**Error de modelos no encontrados:**
+```bash
+cd backend
+bash setup.sh  # Descarga modelos necesarios
+```
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+**Error de CORS:**
+- Verificar configuración CORS en `app.py`
+- Asegurar que el frontend esté ejecutándose en el puerto correcto
+
+**Error de memoria:**
+- Usar modo CPU para modelos grandes: `device="cpu"`
+- Reducir tamaño de imágenes de entrada
+
+## 📄 Licencia
+
+Este proyecto está licenciado bajo la Licencia MIT - ver el archivo [LICENSE](LICENSE) para detalles.
+
+## 👥 Autor
+
+- **Iván Menéndez Mosegui** - Universidad de Oviedo
+
+## 🙏 Agradecimientos
+
+- Meta por SAM2
+- KwaiVGI por LivePortrait
+- TensorFlow team por los modelos NST
+- Comunidad open source por las librerías utilizadas
+
+### 📚 Citaciones
+
+Aquí se citan los proyectos correspondientes a los modelos empleados:
+
+**SAM2:**
+```bibtex
+@article{ravi2024sam2,
+  title={SAM 2: Segment Anything in Images and Videos},
+  author={Ravi, Nikhila and Gabeur, Valentin and Hu, Yuan-Ting and Hu, Ronghang and Ryali, Chaitanya and Ma, Tengyu and Khedr, Haitham and R{\"a}dle, Roman and Rolland, Chloe and Gustafson, Laura and Mintun, Eric and Pan, Junting and Alwala, Kalyan Vasudev and Carion, Nicolas and Wu, Chao-Yuan and Girshick, Ross and Doll{\'a}r, Piotr and Feichtenhofer, Christoph},
+  journal={arXiv preprint arXiv:2408.00714},
+  url={https://arxiv.org/abs/2408.00714},
+  year={2024}
+}
+```
+
+**LivePortrait:**
+```bibtex
+@article{guo2024liveportrait,
+  title   = {LivePortrait: Efficient Portrait Animation with Stitching and Retargeting Control},
+  author  = {Guo, Jianzhu and Zhang, Dingyun and Liu, Xiaoqiang and Zhong, Zhizhou and Zhang, Yuan and Wan, Pengfei and Zhang, Di},
+  journal = {arXiv preprint arXiv:2407.03168},
+  year    = {2024}
+}
+```

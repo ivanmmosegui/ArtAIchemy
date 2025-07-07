@@ -1,8 +1,5 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-
 import { FilePickerComponent } from './file-picker.component';
 import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
-import { generateAsync } from 'jszip';
 import { createTestPickableFile } from '../../api/types';
 import { saveAs } from 'file-saver';
 
@@ -11,8 +8,8 @@ jest.mock('file-saver', () => ({
 }));
 
 const mockJSZipInstance = {
-  file: jest.fn().mockReturnThis(), // Return this to allow chaining
-  generateAsync: jest.fn().mockResolvedValue(new Blob(['test'])) // Return a Promise resolving to a Blob
+  file: jest.fn().mockReturnThis(),
+  generateAsync: jest.fn().mockResolvedValue(new Blob(['test']))
 };
 
 jest.mock('jszip', () => {
@@ -40,7 +37,6 @@ describe('ImagePickerComponent', () => {
   beforeEach(async () => {
     spectator = createComponent();
     spectator.component.files = mockPickableFiles();
-    spectator.component.fileType = mockFileType;
   });
 
   it('debería crearse', () => {

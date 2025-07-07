@@ -1,6 +1,4 @@
-import cv2
-import numpy as np
-from PIL import Image, ImageEnhance, ImageFilter, ImageOps
+from PIL import Image, ImageFilter, ImageOps
 import base64
 import io
 import logging
@@ -8,31 +6,33 @@ import logging
 logger = logging.getLogger(__name__)
 
 class ImageFilterProcessor:
-    """Class for applying various image filters"""
+    """
+    Clase para aplicar varios filtros de imagen
+    """
     
     def __init__(self):
-        logger.info("ImageFilter initialized")
+        logger.info("ImageFilter inicializado")
     
     def apply_filter(self, image_base64, filter_type, value=None):
         """
-        Apply a filter to the image
+        Aplicar un filtro a la imagen
         
         Args:
-            image_base64: Base64 encoded image
-            filter_type: Type of filter ('blur', 'sharpen', 'grayscale', 'sepia', 'invert')
+            image_base64: Imagen codificada en Base64
+            filter_type: Tipo de filtro ('blur', 'sharpen', 'grayscale', 'sepia', 'invert')
         
         Returns:
-            Base64 encoded filtered image
+            Imagen filtrada codificada en Base64
         """
         try:
-            # Decode the base64 image
+            # Decodificar la imagen base64
             image_data = base64.b64decode(image_base64)
             image = Image.open(io.BytesIO(image_data))
-              # Ensure image is in RGB mode
+              # Asegurar que la imagen esté en modo RGB
             if image.mode != 'RGB':
                 image = image.convert('RGB')
             
-            # Apply the requested filter
+            # Aplicar el filtro solicitado
             if filter_type == 'blur':
                 filtered_image = image.filter(ImageFilter.BLUR)
             elif filter_type == 'sharpen':
@@ -58,25 +58,23 @@ class ImageFilterProcessor:
             elif filter_type == 'invert':
                 filtered_image = ImageOps.invert(image)
             else:
-                raise ValueError(f"Unknown filter type: {filter_type}")
+                raise ValueError(f"Tipo de filtro desconocido: {filter_type}")
             
-            # Convert back to base64
+            # Convertir de vuelta a base64
             output_buffer = io.BytesIO()
             filtered_image.save(output_buffer, format='PNG')
             output_buffer.seek(0)
-            
             result_base64 = base64.b64encode(output_buffer.getvalue()).decode('utf-8')
-            logger.info(f"Successfully applied {filter_type} filter")
+            logger.info(f"Filtro {filter_type} aplicado exitosamente")
             return result_base64
             
         except Exception as e:
-            logger.error(f"Error applying filter {filter_type}: {str(e)}")
-            raise    
-    
+            logger.error(f"Error aplicando el filtro {filter_type}: {str(e)}")
+            raise
+
     def _apply_color_tint(self, image, dark_color, light_color):
-        """Apply color tint filter to image using ImageOps.colorize"""
-        # Convert image to grayscale first
-        gray_image = image.convert('L')
+        """Aplicar filtro de tinte de color a la imagen usando ImageOps.colorize"""
+        gray_image = image.convert('L') # Convertir imagen a escala de grises primero
         tinted_image = ImageOps.colorize(gray_image, dark_color, light_color)
         
         return tinted_image

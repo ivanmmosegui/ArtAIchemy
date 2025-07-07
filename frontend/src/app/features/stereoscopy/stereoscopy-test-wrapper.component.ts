@@ -8,7 +8,7 @@ import { Observable } from 'rxjs';
 @Component({
   standalone: true,
   selector: 'app-stereoscopy-test-wrapper',
-  template: '', // No need to render anything for testing
+  template: '',
   imports: [ReactiveFormsModule],
 })
 export class StereoscopyTestWrapperComponent extends StereoscopyComponent {
@@ -42,12 +42,12 @@ export class StereoscopyTestWrapperComponent extends StereoscopyComponent {
     return {
       firstStep: {
         fileType: formValue.firstStep.fileType,
-        borderColor: formValue.firstStep.borderColor,
-        borderColorAlpha: formValue.firstStep.borderColorAlpha,
-        borderWidth: formValue.firstStep.borderWidth,
       },
       sideBySide: formValue.sideBySide ? {
         type: formValue.sideBySide.type,
+        borderColor: formValue.sideBySide.borderColor,
+        borderColorAlpha: formValue.sideBySide.borderColorAlpha,
+        borderWidth: formValue.sideBySide.borderWidth,
         squash: formValue.sideBySide.squash,
         dividerWidth: formValue.sideBySide.dividerWidth,
       } : undefined,

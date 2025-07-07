@@ -1,3 +1,8 @@
+"""
+Generador de Estereoscopía para ArtAlchemy.
+
+Este módulo proporciona funcionalidad para crear imágenes estereoscópicas incluyendo side-by-side, anaglifos y GIFs wiggle.
+"""
 import cv2
 import numpy as np
 import base64
@@ -6,16 +11,31 @@ from io import BytesIO
 
 import logging
 
-from stereoscopy import AnaglyphMethod, create_side_by_side_image, fix_orientation, auto_align, create_anaglyph, squash
+from stereoscopy import create_side_by_side_image, fix_orientation, auto_align, create_anaglyph, squash
 
 logger = logging.getLogger(__name__)
 
 class StereoscopyGenerator:
-    def __init__(self):
-        logger.info("Creando StereoscopyGenerator...")
-        logger.info("StereoscopyGenerator listo")
+    """
+    Una clase para generar diferentes tipos de imágenes estereoscópicas.
+    """
     
+    def __init__(self):
+        """Inicializar el StereoscopyGenerator (simplemente avisa de que se puede usar)."""
+        logger.info("StereoscopyGenerator listo")
+
     def generate_stereo(self, image_base64, pair_image_base64, settings):
+        """
+        Generar imagen estereoscópica a partir de dos imágenes.
+        
+        Args:
+            image_base64 (str): Primera imagen codificada en base64
+            pair_image_base64 (str): Segunda imagen codificada en base64
+            settings (dict): Configuración para el tipo de estereoscopía
+            
+        Returns:
+            str: Imagen estereoscópica codificada en base64
+        """
         print("Ajustes:", settings)
         
         img1_data = base64.b64decode(image_base64)
@@ -27,6 +47,17 @@ class StereoscopyGenerator:
         return self.merge_pair(img1, img2, settings)
 
     def merge_pair(self, left_image : Image, right_image : Image, settings: dict):
+        """
+        Combinar par de imágenes según la configuración especificada.
+        
+        Args:
+            left_image (Image): Imagen izquierda
+            right_image (Image): Imagen derecha
+            settings (dict): Configuración del tipo de combinación
+            
+        Returns:
+            str: Imagen combinada codificada en base64
+        """
         result: Image = None
         fileType = settings.get("fileType")
 
@@ -58,7 +89,6 @@ class StereoscopyGenerator:
             method = settings.get("method")
             colorScheme = settings.get("colorScheme")
             lumaCoding = settings.get("lumaCoding")
-            # anaglyph_instance = AnaglyphMethod(AnaglyphMethod._DUBOIS[colorScheme])
             anaglyph_image = create_anaglyph(images=(left_image, right_image), method=method, color_scheme=colorScheme, luma_coding=lumaCoding)
             
             buffered = BytesIO()
@@ -98,17 +128,28 @@ class StereoscopyGenerator:
         result.save(buffered, format="PNG")
         result_base64 = base64.b64encode(buffered.getvalue()).decode("utf-8")
         return result_base64
-
+    
     @staticmethod
     def create_stereo_pair(image, shift_ratio=0.01, vertical_shift_ratio=0.005):
+        """
+        Crear par estereoscópico a partir de una sola imagen.
+        
+        Args:
+            image: Imagen base
+            shift_ratio (float): Ratio de desplazamiento horizontal
+            vertical_shift_ratio (float): Ratio de desplazamiento vertical
+            
+        Returns:
+            Image: Imagen derecha generada
+        """
         # Mover imagen a la izquierda
         image_np = np.array(image)
         rows, cols, _ = image_np.shape
         shift_pixels = int(cols * shift_ratio)
-        vertical_shift_pixels = int(rows * vertical_shift_ratio) 
-        # Matriz de transformacion (Open CV requiere 2x3 para simplificar, ya que la ultima fila no afecta)
+        vertical_shift_pixels = int(rows * vertical_shift_ratio)
+        # Matriz de transformación (OpenCV requiere 2x3 para simplificar, ya que la última fila no afecta)
         M = np.float32([[1, 0, -shift_pixels], [0, 1, -vertical_shift_pixels]])
-        # Aplicar transformacion (tamaño de la imagen es igual al original)
+        # Aplicar transformación (tamaño de la imagen es igual al original)
         right_image_np = cv2.warpAffine(image_np, M, (cols, rows), borderMode=cv2.BORDER_REPLICATE)
         right_image = Image.fromarray(right_image_np)
 
@@ -116,6 +157,18 @@ class StereoscopyGenerator:
 
     @staticmethod
     def create_divided_side_by_side_image(images, mode, div_width, borderColorRGBA):
+        """
+        Crear imagen side-by-side con divisor según el modo especificado.
+        
+        Args:
+            images (list): Lista de imágenes
+            mode (str): Modo de visualización ('cross-eye', 'parallel', 'over-under', 'under-over')
+            div_width (int): Ancho del divisor
+            borderColorRGBA (tuple): Color del borde en formato RGBA
+            
+        Returns:
+            Image: Imagen side-by-side resultante
+        """
         expand_border = (0,0,0,0)
         arg_images = images.copy()
         reverse = True
@@ -144,6 +197,19 @@ class StereoscopyGenerator:
 
     @staticmethod
     def get_common_crop_box(images):
+        """
+        Para los gifs, obtiene la interseccion entre ambas imagenes
+        para evitar ver franjas negras intermitentes.
+        
+        Args:
+            images (list): Lista de imágenes (dos)
+            
+        Returns:
+            tuple: Coordenadas de la caja de recorte (x0, y0, x1, y1)
+            
+        Raises:
+            ValueError: Si las imágenes no tienen regiones comunes
+        """
         common_mask = np.ones_like(np.array(images[0].convert('L')), dtype=bool)
 
         for img in images:
@@ -152,8 +218,9 @@ class StereoscopyGenerator:
             common_mask &= mask
 
         coords = np.argwhere(common_mask)
+        
         if coords.size == 0:
-            raise ValueError("Las imagenes no tienen regiones comunes")
+            raise ValueError("Las imágenes no tienen regiones comunes")
 
         y0, x0 = coords.min(axis=0)
         y1, x1 = coords.max(axis=0) + 1

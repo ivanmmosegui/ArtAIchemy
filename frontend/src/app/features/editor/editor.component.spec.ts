@@ -333,5 +333,6 @@ describe('EditorComponent', () => {
       spectator.component.applyPresetFilter(null as any);
       
       expect(spectator.component.applyFilter).not.toHaveBeenCalled();
-    });  });
+    });
+  });
 });

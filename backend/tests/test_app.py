@@ -2,7 +2,7 @@ import pytest
 import sys
 import os
 
-# Make sure TESTING environment variable is set to true before importing app
+# Asegurar que la variable de entorno TESTING esté establecida como true antes de importar app
 if os.environ.get('TESTING', 'False').lower() != 'true':
     os.environ['TESTING'] = 'true'
 

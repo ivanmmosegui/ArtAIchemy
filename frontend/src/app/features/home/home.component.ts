@@ -10,7 +10,7 @@ import { RouterModule, ActivatedRoute } from '@angular/router';
   templateUrl: './home.component.html',
   styleUrls: ["./home.component.scss"],
   standalone: true,
-  imports: [CommonModule, FeatureSectionComponent, ScrollTopModule, RouterModule]
+  imports: [CommonModule, FeatureSectionComponent, RouterModule]
 })
 export class HomeComponent implements OnInit {
   @ViewChild('featuresSection') featuresSection!: ElementRef;

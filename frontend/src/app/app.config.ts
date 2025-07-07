@@ -4,7 +4,7 @@ import { providePrimeNG } from 'primeng/config';
 import { routes } from './app.routes';
 import { HttpClientModule } from '@angular/common/http';
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
-import MyPreset from './assets/theme/main-preset';
+import MyPreset from '../assets/presets/main-preset';
 
 export const appConfig: ApplicationConfig = {
   providers: [

@@ -99,9 +99,6 @@ describe('SteroscopyComponent', () => {
     
     const firstStep = spectator.component.firstStepGroup.value;
     expect(firstStep.fileType).toBe(literalData.form.firstStep.fileType);
-    expect(firstStep.borderColor).toBe(literalData.form.firstStep.borderColor);
-    expect(firstStep.borderColorAlpha).toBe(literalData.form.firstStep.borderColorAlpha);
-    expect(firstStep.borderWidth).toBe(literalData.form.firstStep.borderWidth);
     
     const sideBySide = spectator.component.sideBySideGroup.value;
     expect(sideBySide.type).toBe(literalData.form.sideBySide.type);

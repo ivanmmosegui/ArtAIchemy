@@ -1,8 +1,7 @@
 <ng-container *ngIf="files.length > 1; else singleResultView">
     <app-file-picker
-        [files]="mappedFiles" [fileType]="fileType"></app-file-picker>
-       <!--  (seleccionConfirmada)="onPickConfirmed($event)"
-    </app-file-picker> -->
+        [files]="mappedFiles" [fileType]="fileType">
+    </app-file-picker>
 </ng-container>
 
 <ng-template #singleResultView>

@@ -1,7 +1,7 @@
 import os
 import pytest
 
-# Set the TESTING environment variable to True
+# Poner TESTING a true
 os.environ['TESTING'] = 'true'
 
 exitcode = pytest.main([

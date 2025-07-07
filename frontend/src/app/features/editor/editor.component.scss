@@ -58,7 +58,7 @@
 .download-btn {
     background: rgba(16, 185, 129, 0.3);
     border: 2px solid #10b981;
-    transition: all 0.3s ease; // Override base transition for smoother effect
+    transition: all 0.3s ease;
     
     &:hover:not(:disabled) {
         background: rgba(16, 185, 129, 0.6);

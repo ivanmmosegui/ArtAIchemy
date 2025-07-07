@@ -1,7 +1,6 @@
 import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
 import { CanvasComponent } from './canvas.component';
 import { FabricImage } from 'fabric';
-import { CanvasObject } from '../../models/canvas-object.model';
 
 jest.mock('fabric', () => {
   const mockFabricImage = {
@@ -112,7 +111,6 @@ describe('CanvasComponent', () => {
     });
     
     it('debería rehacer la última acción deshecha', () => {
-      // Perform undo first
       spectator.component.undo();
       expect(spectator.component.canvasObjects.length).toBe(1);
       expect(spectator.component.removedObjects.length).toBe(1);

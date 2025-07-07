@@ -1,21 +1,28 @@
+"""
+Archivo de pruebas de carga para ArtAlchemy usando Locust.
+
+Este módulo contiene pruebas de carga para los endpoints de la API que se corresponden con
+las funcionalidadesrincipales (stickers, estereoscopia, animación de retratos y nst).
+"""
 import base64
 import json
 import os
 from locust import HttpUser, task, between
 
 class ArtAlchemyUser(HttpUser):
+    """Usuario de prueba para simular carga en la API de ArtAlchemy."""
     wait_time = between(1, 3)
     
     def on_start(self):
-        """Load test images from assets folder when user starts."""
+        """Cargar imágenes de prueba desde la carpeta de assets cuando el usuario inicia."""
         self.test_images = self._load_test_assets()
     
     def _load_test_assets(self):
-        """Load actual test assets as base64 encoded data."""
+        """Cargar assets de prueba reales como datos codificados en base64."""
         assets_dir = os.path.join(os.path.dirname(__file__), 'locust_inputs')
         images = {}
         
-        # Load different test images
+        # Cargar diferentes imágenes de prueba
         asset_files = {
             'stickers_image': 'locust_stereo_left.png',
             'left_stereo': 'locust_stereo_left.png', 
@@ -46,43 +53,8 @@ class ArtAlchemyUser(HttpUser):
         return images
     
     @task()
-    def bg_remove_test(self):
-        """Test background removal with actual test image."""
-        payload = {
-            "mainImage": self.test_images['portrait_image']
-        }
-        self.client.post("/api/bg_remove", json=payload)
-
-    @task()
-    def set_bg_color_test(self):
-        """Test background edit with actual test image."""
-        payload = {
-            "mainImage": self.test_images['portrait_image'],
-            "color": "255,0,0"
-        }
-        self.client.post("/api/set_bg_color", json=payload)
-
-    @task()
-    def upscaling_test(self):
-        """Test upscaling with actual test image."""
-        payload = {
-            "mainImage": self.test_images['portrait_image'],
-            "scale": 4
-        }
-        self.client.post("/api/ups", json=payload)
-
-    @task()
-    def edit_filter_test(self):
-        """Test image filter edition with actual test image."""
-        payload = {
-            "mainImage": self.test_images['portrait_image'],
-            "filterType": "grayscale"
-        }
-        self.client.post("/api/filter", json=payload)
-    
-    @task()
     def nst_test(self):
-        """Test Neural Style Transfer with actual test images."""
+        """Probar Transferencia de Estilo Neural con imágenes de prueba reales."""
         payload = {
             "mainImage": self.test_images['nst_content_image'],
             "styleImage": self.test_images['nst_style_image']
@@ -91,7 +63,7 @@ class ArtAlchemyUser(HttpUser):
     
     @task()
     def stereoscopy_sidebyside_test(self):
-        """Test stereoscopy with actual test images."""
+        """Probar estereoscopía (lado a lado) con imágenes de prueba reales."""
         payload = {
             "mainImage": self.test_images['left_stereo'],
             "pairImage": self.test_images['right_stereo'],
@@ -112,10 +84,9 @@ class ArtAlchemyUser(HttpUser):
             'dividerWidth': 0
             }
         self.client.post("/api/stereoscopy", json=payload)
-    
     @task()
     def stereoscopy_anaglyph_test(self):
-        """Test stereoscopy with actual test images."""
+        """Probar estereoscopía (anaglifos) con imágenes de prueba reales."""
         payload = {
             "mainImage": self.test_images['left_stereo'],
             "pairImage": self.test_images['right_stereo'],
@@ -131,7 +102,7 @@ class ArtAlchemyUser(HttpUser):
     
     @task()
     def stereoscopy_wigglygif_test(self):
-        """Test stereoscopy with actual test images."""
+        """Probar estereoscopía (wiggly gifs) con imágenes de prueba reales."""
         payload = {
             "mainImage": self.test_images['left_stereo'],
             "pairImage": self.test_images['right_stereo'],
@@ -144,7 +115,7 @@ class ArtAlchemyUser(HttpUser):
     
     @task()
     def stickers_test(self):
-        """Test stickers with actual test image."""
+        """Probar generación de stickers con imagen de prueba real."""
         payload = {
             "mainImage": self.test_images['stickers_image'],
             "boxes": [[73, 656, 309, 943], [1334, 309, 1769, 596]],
@@ -155,7 +126,7 @@ class ArtAlchemyUser(HttpUser):
     
     @task()
     def portrait_animation_test(self):
-        """Test portrait animation with actual test files."""
+        """Probar animación de retratos con archivos de prueba reales."""
         payload = {
             "mainImage": self.test_images['portrait_image'],
             "animationVideo": self.test_images['animation_video']

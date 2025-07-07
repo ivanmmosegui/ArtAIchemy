@@ -6,7 +6,6 @@
 venv*/
 __pycache__/
 images/
-misc/
 tfhub_modules/
 checkpoints/
 !tests/assets/*.png
