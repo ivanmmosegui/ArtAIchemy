@@ -46,7 +46,7 @@ if not TESTING:
             stereo_generator = StereoscopyGenerator()
             sticker_generator = StickerGenerator()
             style_transfer = StyleTransfer()
-            upscaler = ImageUpscaler()  # Habilitar upscaler
+            # upscaler = ImageUpscaler()  # Habilitar upscaler
             portrait_animator = PortraitAnimator()
             bg_editor = BackgroundEditor()
             image_filter = ImageFilterProcessor()
